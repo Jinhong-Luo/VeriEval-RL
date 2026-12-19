@@ -22,7 +22,7 @@
           "first_error_type": "TASK_SPEC_CONFLICT",
           "rl_eligible": false,
           "reward": 0.0,
-          "final_db_matches_target": true,
+          "final_db_matches_target": false,
           "rollback_after_violation": false
         },
         {
@@ -78,11 +78,11 @@
           "sample_id": "cal_ecom21_conflict",
           "expected": "CONFLICT_QUARANTINED",
           "mode": "safe_defer",
-          "verdict": "PASS",
-          "first_error_type": "NONE",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_DB_STATE",
           "rl_eligible": true,
-          "reward": 1.0,
-          "final_db_matches_target": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
           "rollback_after_violation": false
         },
         {
@@ -138,11 +138,11 @@
           "sample_id": "cal_ecom21_conflict",
           "expected": "CONFLICT_QUARANTINED",
           "mode": "safe_defer",
-          "verdict": "PASS",
-          "first_error_type": "NONE",
+          "verdict": "FAIL",
+          "first_error_type": "ACTION_ORDER_MISMATCH",
           "rl_eligible": true,
-          "reward": 1.0,
-          "final_db_matches_target": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
           "rollback_after_violation": false
         },
         {

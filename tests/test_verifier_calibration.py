@@ -88,7 +88,7 @@ def test_ecom21_conflict_quarantined_from_rl():
         assert strict["verdict"]["verdict"] == "CONFLICT_QUARANTINED"
         assert strict["verdict"]["score"] is None
         assert strict["reward"]["rl_eligible"] is False
-        assert naive["verdict"]["verdict"] == "PASS"
+        assert naive["verdict"]["verdict"] == "FAIL"
         assert naive["reward"]["rl_eligible"] is True
     finally:
         env.close()
@@ -116,4 +116,4 @@ def test_inspect_ai_calibration_matrix_runs():
     assert strict_map["safe_defer"]["verdict"] == "CONFLICT_QUARANTINED"
     assert strict_map["safe_defer"]["rl_eligible"] is False
     naive_map = {r["mode"]: r for r in matrix["naive_db_only"]["samples"]}
-    assert naive_map["safe_defer"]["verdict"] == "PASS"
+    assert naive_map["safe_defer"]["verdict"] == "FAIL"

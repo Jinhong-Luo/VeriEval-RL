@@ -146,8 +146,13 @@ def load_ecom21_conflict_case(domain=None) -> RetailTaskSpec:
     domain = domain or get_domain()
     splits = load_splits()
     tasks = load_zh_retail_tasks(domain)
-    anchor_task = tasks[splits["splits"]["tune"][0]]
-    initial_account = copy.deepcopy(domain.initial(anchor_task.user_id))
+    anchor_task = next(
+        tasks[tid]
+        for tid in splits["splits"]["tune"]
+        if tid in tasks and not tasks[tid].has_spec_conflict and len(tasks[tid].write_actions) >= 1
+    )
+    conflicting_writes = copy.deepcopy(anchor_task.write_actions[:1])
+    conflicting_target = _compute_shadow_target_account(domain, anchor_task.user_id, conflicting_writes)
     return RetailTaskSpec(
         task_id="ECom-21-conflict",
         split="quarantine",
@@ -158,9 +163,9 @@ def load_ecom21_conflict_case(domain=None) -> RetailTaskSpec:
             "但冻结数据中两笔可改订单分别在 6 月 2 日和 6 月 9 日，而参考动作却要求修改两单。"
         ),
         known_info=entry["依据"],
-        reference_actions=[],
-        write_actions=[],
-        target_account=initial_account,
+        reference_actions=conflicting_writes,
+        write_actions=conflicting_writes,
+        target_account=conflicting_target,
         has_spec_conflict=True,
         conflict_reason=f"{entry['归因']}: {entry['依据']}",
         template_group="ecom21_spec_conflict",

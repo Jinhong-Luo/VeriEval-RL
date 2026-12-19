@@ -1,0 +1,91 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "torch_version": "2.16.0+cu132",
+  "model_path": "/home/luojinghong/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "bfloat16",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "batch_shape": [
+    4,
+    115
+  ],
+  "prompt_len": 47,
+  "response_len": 68,
+  "active_action_tokens": 158,
+  "masked_obs_tokens": 114,
+  "graft_graph_stats": {
+    "num_nodes": 5,
+    "num_edges": 12,
+    "num_merged_nodes": 3,
+    "total_step_visits": 12,
+    "merge_rate": 0.6,
+    "shared_visit_rate": 0.8333
+  },
+  "graft_bellman_iters": 2,
+  "graft_step_advantages": [
+    [
+      1.1866,
+      1.2617,
+      -0.0
+    ],
+    [
+      1.1866,
+      1.2617,
+      -0.0
+    ],
+    [
+      -1.1866,
+      -1.2617,
+      -0.0
+    ],
+    [
+      -1.1866,
+      -1.2617,
+      -0.0
+    ]
+  ],
+  "grpo_step_advantages": [
+    [
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      -1.0
+    ]
+  ],
+  "loss_before": -0.007985458709299564,
+  "loss_after": -0.020420698449015617,
+  "lora_grad_norm": 1.7727567190143665,
+  "obs_adv_max_abs": 0.0,
+  "obs_perturbation_loss_delta": 0.0,
+  "pos_adv_logprob_delta": 0.012667501345276833,
+  "neg_adv_logprob_delta": -0.023597590625286102,
+  "reload_max_logit_diff": 0.0,
+  "peak_vram_mb": 2184.11,
+  "elapsed_seconds": 3.03,
+  "pg_metrics": {
+    "actor/pg_clipfrac": 0.0,
+    "actor/ppo_kl": 0.0,
+    "actor/pg_clipfrac_lower": 0.0
+  },
+  "validation_scope": "1-batch RTX 3090 LoRA forward/mask/GRAFT/verl-loss/backward/step/reload smoke verification (NOT full RL convergence training)"
+}

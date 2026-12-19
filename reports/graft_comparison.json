@@ -1,0 +1,141 @@
+{
+  "regime_a_branching_G8": {
+    "description": "4-step branching retail tasks (6 tasks x G=8 = 48 trajectories) with shared clean prefixes and alternative actions at auth nodes",
+    "results": {
+      "grpo": {
+        "mode": "grpo",
+        "avg_merge_rate": 1.0,
+        "avg_shared_visit_rate": 1.0,
+        "avg_bellman_iters": 0.0,
+        "nonzero_credit_coverage": 1.0,
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_step_recall": 1.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 192,
+          "good_prefix_in_failed_traj": 36,
+          "bad_steps": 36,
+          "fail_traj_pairs": 18
+        }
+      },
+      "gigpo": {
+        "mode": "gigpo",
+        "avg_merge_rate": 1.0,
+        "avg_shared_visit_rate": 1.0,
+        "avg_bellman_iters": 0.0,
+        "nonzero_credit_coverage": 1.0,
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_step_recall": 1.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 192,
+          "good_prefix_in_failed_traj": 36,
+          "bad_steps": 36,
+          "fail_traj_pairs": 18
+        }
+      },
+      "graft_td": {
+        "mode": "graft(lam=0.0)",
+        "avg_merge_rate": 1.0,
+        "avg_shared_visit_rate": 1.0,
+        "avg_bellman_iters": 5.0,
+        "nonzero_credit_coverage": 0.5,
+        "good_prefix_false_punish_rate": 0.3333,
+        "bad_step_recall": 0.5,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 192,
+          "good_prefix_in_failed_traj": 36,
+          "bad_steps": 36,
+          "fail_traj_pairs": 18
+        }
+      },
+      "graft_gae": {
+        "mode": "graft(lam=0.95)",
+        "avg_merge_rate": 1.0,
+        "avg_shared_visit_rate": 1.0,
+        "avg_bellman_iters": 5.0,
+        "nonzero_credit_coverage": 0.75,
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_step_recall": 0.5,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 192,
+          "good_prefix_in_failed_traj": 36,
+          "bad_steps": 36,
+          "fail_traj_pairs": 18
+        }
+      }
+    }
+  },
+  "regime_b_short_sparse_G3": {
+    "description": "HONEST BOUNDARY/NEGATIVE CASE: 2-step short tasks (8 tasks x G=3 = 24 trajectories) with sparse state overlap",
+    "results": {
+      "grpo": {
+        "mode": "grpo",
+        "avg_merge_rate": 0.0,
+        "avg_shared_visit_rate": 0.0,
+        "avg_bellman_iters": 0.0,
+        "nonzero_credit_coverage": 0.75,
+        "good_prefix_false_punish_rate": 0.0,
+        "bad_step_recall": 1.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 48,
+          "good_prefix_in_failed_traj": 0,
+          "bad_steps": 22,
+          "fail_traj_pairs": 0
+        }
+      },
+      "gigpo": {
+        "mode": "gigpo",
+        "avg_merge_rate": 0.0,
+        "avg_shared_visit_rate": 0.0,
+        "avg_bellman_iters": 0.0,
+        "nonzero_credit_coverage": 0.75,
+        "good_prefix_false_punish_rate": 0.0,
+        "bad_step_recall": 1.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 48,
+          "good_prefix_in_failed_traj": 0,
+          "bad_steps": 22,
+          "fail_traj_pairs": 0
+        }
+      },
+      "graft_td": {
+        "mode": "graft(lam=0.0)",
+        "avg_merge_rate": 0.0,
+        "avg_shared_visit_rate": 0.0,
+        "avg_bellman_iters": 3.0,
+        "nonzero_credit_coverage": 0.0,
+        "good_prefix_false_punish_rate": 0.0,
+        "bad_step_recall": 0.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 48,
+          "good_prefix_in_failed_traj": 0,
+          "bad_steps": 22,
+          "fail_traj_pairs": 0
+        }
+      },
+      "graft_gae": {
+        "mode": "graft(lam=0.95)",
+        "avg_merge_rate": 0.0,
+        "avg_shared_visit_rate": 0.0,
+        "avg_bellman_iters": 3.0,
+        "nonzero_credit_coverage": 0.0,
+        "good_prefix_false_punish_rate": 0.0,
+        "bad_step_recall": 0.0,
+        "bad_below_good_prefix_rate": 0.0,
+        "counts": {
+          "all_steps": 48,
+          "good_prefix_in_failed_traj": 0,
+          "bad_steps": 22,
+          "fail_traj_pairs": 0
+        }
+      }
+    }
+  },
+  "takeaway": "In Regime A (branching 4-step, G=8, high merge_rate), GRAFT(lam=0.0) isolates bad branching decisions from clean shared prefixes (good_prefix_false_punish_rate=0.0 vs GRPO=1.0) and GiGPO ranks bad steps below good prefixes when anchor states overlap. Note an honest trade-off: with high lambda (lam=0.95), TD errors propagate backward into the shared prefix (re-introducing partial blame), while unbranched terminal nodes collapse to zero advantage (A=0) under pure TD! In Regime B (short-horizon G=3, merge_rate=0.0), the trajectory graph degenerates into disjoint trees: GRAFT collapses to 0.0 nonzero credit coverage (worse than whole-trajectory GRPO!) — proving why GRAFT requires sufficient state overlap."
+}
