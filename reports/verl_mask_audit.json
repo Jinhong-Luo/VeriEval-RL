@@ -1,0 +1,81 @@
+{
+  "model_tokenizer": "/home/luojinghong/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "sft_loss_mask": {
+    "sample_keys": [
+      "input_ids",
+      "loss_mask",
+      "position_ids"
+    ],
+    "seq_len": 130,
+    "total_loss_tokens": 36,
+    "total_ignored_tokens": 94,
+    "shapes_match": true,
+    "role_stats": [
+      {
+        "index": 0,
+        "role": "system",
+        "num_tokens": 17,
+        "masked_in_loss": 0,
+        "masked_out_zero": 17
+      },
+      {
+        "index": 1,
+        "role": "user",
+        "num_tokens": 25,
+        "masked_in_loss": 0,
+        "masked_out_zero": 25
+      },
+      {
+        "index": 2,
+        "role": "assistant",
+        "num_tokens": 12,
+        "masked_in_loss": 9,
+        "masked_out_zero": 3
+      },
+      {
+        "index": 3,
+        "role": "tool",
+        "num_tokens": 32,
+        "masked_in_loss": 0,
+        "masked_out_zero": 32
+      },
+      {
+        "index": 4,
+        "role": "assistant",
+        "num_tokens": 20,
+        "masked_in_loss": 17,
+        "masked_out_zero": 3
+      },
+      {
+        "index": 5,
+        "role": "user",
+        "num_tokens": 11,
+        "masked_in_loss": 0,
+        "masked_out_zero": 11
+      },
+      {
+        "index": 6,
+        "role": "assistant",
+        "num_tokens": 13,
+        "masked_in_loss": 10,
+        "masked_out_zero": 3
+      }
+    ],
+    "unmasked_preview": "好的，先查询订单详情。<|im_end|>\n已查询到待处理订单，拟定第1版方案请确认。<|im_end|>\n收到确认，执行第1版。<|im_end|>\n"
+  },
+  "rl_response_mask": {
+    "loss": -0.022097071632742882,
+    "metrics_keys": [
+      "actor/pg_clipfrac",
+      "actor/pg_clipfrac_lower",
+      "actor/ppo_kl"
+    ],
+    "obs_token_count": 56,
+    "act_token_count": 64,
+    "obs_grad_max_abs": 0.0,
+    "act_grad_l2_norm": 0.08838828653097153,
+    "obs_perturbation_loss_delta": 0.0,
+    "obs_adv_max_abs": 0.0,
+    "strictly_isolated": true
+  }
+}
