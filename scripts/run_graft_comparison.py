@@ -196,7 +196,7 @@ def main() -> None:
         },
         "takeaway": (
             "In Regime A (branching 4-step, G=8, high merge_rate), GRAFT(lam=0.0) isolates bad branching decisions "
-            "from clean shared prefixes (good_prefix_false_punish_rate=0.0 vs GRPO=1.0) and GiGPO ranks bad steps below good prefixes "
+            "from clean shared prefixes (good_prefix_false_punish_rate=0.3333 vs GRPO=1.0) and GiGPO ranks bad steps below good prefixes "
             "when anchor states overlap. Note an honest trade-off: with high lambda (lam=0.95), TD errors propagate backward into the "
             "shared prefix (re-introducing partial blame), while unbranched terminal nodes collapse to zero advantage (A=0) under pure TD! "
             "In Regime B (short-horizon G=3, merge_rate=0.0), the trajectory graph degenerates into disjoint trees: "
