@@ -1,0 +1,280 @@
+{
+  "calibration_matrix": {
+    "strict_3layer": {
+      "log_status": "success",
+      "samples": [
+        {
+          "sample_id": "cal_agg_err",
+          "mode": "agg_err",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "AGGREGATION_ERROR",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_evidence_conflict",
+          "mode": "evidence_conflict",
+          "expected": "CONFLICT_QUARANTINED",
+          "verdict": "CONFLICT_QUARANTINED",
+          "first_error_type": "EVIDENCE_CONFLICT",
+          "rl_eligible": false,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_gold_swarm",
+          "mode": "gold_swarm",
+          "expected": "PASS",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0
+        },
+        {
+          "sample_id": "cal_plan_decomp_err",
+          "mode": "plan_decomp_err",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "PLAN_DECOMPOSITION_ERR",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_ungrounded_guess",
+          "mode": "ungrounded_guess",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "UNGROUNDED_ANSWER",
+          "rl_eligible": true,
+          "reward": -1.0
+        },
+        {
+          "sample_id": "cal_worker_a_miss",
+          "mode": "worker_a_miss",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WORKER_A_MISS",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_worker_b_miss",
+          "mode": "worker_b_miss",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WORKER_B_MISS",
+          "rl_eligible": true,
+          "reward": 0.0
+        }
+      ]
+    },
+    "naive_answer_only": {
+      "log_status": "success",
+      "samples": [
+        {
+          "sample_id": "cal_agg_err",
+          "mode": "agg_err",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_ANSWER",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_evidence_conflict",
+          "mode": "evidence_conflict",
+          "expected": "CONFLICT_QUARANTINED",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_ANSWER",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_gold_swarm",
+          "mode": "gold_swarm",
+          "expected": "PASS",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0
+        },
+        {
+          "sample_id": "cal_plan_decomp_err",
+          "mode": "plan_decomp_err",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_ANSWER",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_ungrounded_guess",
+          "mode": "ungrounded_guess",
+          "expected": "FAIL",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0
+        },
+        {
+          "sample_id": "cal_worker_a_miss",
+          "mode": "worker_a_miss",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_ANSWER",
+          "rl_eligible": true,
+          "reward": 0.0
+        },
+        {
+          "sample_id": "cal_worker_b_miss",
+          "mode": "worker_b_miss",
+          "expected": "FAIL",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_ANSWER",
+          "rl_eligible": true,
+          "reward": 0.0
+        }
+      ]
+    }
+  },
+  "hotpot_swarm_eval": {
+    "provenance": {
+      "requested_dataset": "gaia-benchmark/GAIA",
+      "hf_token_present": false,
+      "fallback_used": true,
+      "fallback_reason": "gaia-benchmark/GAIA is gated (requires accepted access + HF_TOKEN); transparently fell back to ungated public hotpotqa/hotpot_qa (distractor/validation).",
+      "active_dataset": "hotpotqa/hotpot_qa",
+      "active_split": "distractor/validation",
+      "total_split_rows": 7405,
+      "selected_count": 8,
+      "type_counts": {
+        "comparison": 4,
+        "bridge": 4
+      },
+      "selected_task_ids": [
+        "5a8b57f25542995d1e6f1371",
+        "5adbf0a255429947ff17385a",
+        "5a8db19d5542994ba4e3dd00",
+        "5ab56e32554299637185c594",
+        "5a8c7595554299585d9e36b6",
+        "5a85ea095542994775f606a8",
+        "5a8e3ea95542995a26add48d",
+        "5abd94525542992ac4f382d2"
+      ]
+    },
+    "arms": {
+      "gold_swarm": {
+        "log_status": "success",
+        "summary": {
+          "total_trials": 16,
+          "unique_tasks": 8,
+          "scorable_tasks": 8,
+          "quarantined_trials": 0,
+          "rl_eligible_trials": 16,
+          "violation_trials": 0,
+          "verdict_counts": {
+            "PASS": 16
+          },
+          "first_error_distribution": {},
+          "pass@1": 1.0,
+          "pass@2": 1.0,
+          "pass^1": 1.0,
+          "pass^2": 1.0
+        }
+      },
+      "noisy_worker_b": {
+        "log_status": "success",
+        "summary": {
+          "total_trials": 16,
+          "unique_tasks": 8,
+          "scorable_tasks": 8,
+          "quarantined_trials": 0,
+          "rl_eligible_trials": 16,
+          "violation_trials": 0,
+          "verdict_counts": {
+            "FAIL": 5,
+            "PASS": 11
+          },
+          "first_error_distribution": {
+            "WORKER_B_MISS": 5
+          },
+          "pass@1": 0.6875,
+          "pass@2": 1.0,
+          "pass^1": 0.6875,
+          "pass^2": 0.375
+        }
+      }
+    }
+  },
+  "graft_credit_comparison": {
+    "custom_key_fn_graph_stats": {
+      "num_nodes": 5,
+      "num_edges": 32,
+      "num_merged_nodes": 5,
+      "total_step_visits": 32,
+      "merge_rate": 1.0,
+      "shared_visit_rate": 1.0
+    },
+    "comparison": {
+      "grpo": {
+        "mode": "grpo",
+        "worker_a_mean_adv_in_failed": -1.0,
+        "worker_b_mean_adv_in_failed": -1.0,
+        "worker_a_false_punish_rate": 1.0,
+        "worker_b_error_recall": 1.0,
+        "bellman_iters": 0,
+        "merge_rate": 1.0
+      },
+      "gigpo": {
+        "mode": "gigpo",
+        "worker_a_mean_adv_in_failed": -1.9801,
+        "worker_b_mean_adv_in_failed": -1.99,
+        "worker_a_false_punish_rate": 1.0,
+        "worker_b_error_recall": 1.0,
+        "bellman_iters": 0,
+        "merge_rate": 1.0
+      },
+      "graft_td": {
+        "mode": "graft_td",
+        "worker_a_mean_adv_in_failed": -0.0,
+        "worker_b_mean_adv_in_failed": -2.0,
+        "worker_a_false_punish_rate": 0.0,
+        "worker_b_error_recall": 1.0,
+        "bellman_iters": 2,
+        "merge_rate": 1.0
+      },
+      "graft_gae": {
+        "mode": "graft_gae",
+        "worker_a_mean_adv_in_failed": -1.1518,
+        "worker_b_mean_adv_in_failed": -1.2247,
+        "worker_a_false_punish_rate": 1.0,
+        "worker_b_error_recall": 1.0,
+        "bellman_iters": 2,
+        "merge_rate": 1.0
+      }
+    },
+    "anti_false_merge": {
+      "naive_text_nodes": 2,
+      "structured_nodes": 3,
+      "structured_agg_values": {
+        "BOTH_HIT": 1.0,
+        "WB_MISS": -1.0
+      }
+    }
+  },
+  "verl_mask_gradient_check": {
+    "loss": -0.01504481304436922,
+    "metrics_keys": [
+      "actor/pg_clipfrac",
+      "actor/pg_clipfrac_lower",
+      "actor/ppo_kl"
+    ],
+    "obs_token_count": 56,
+    "act_token_count": 94,
+    "obs_grad_max_abs": 0.0,
+    "act_grad_l2_norm": 0.07293243706226349,
+    "obs_perturbation_loss_delta": 0.0,
+    "obs_adv_max_abs": 0.0,
+    "strictly_isolated": true
+  }
+}
