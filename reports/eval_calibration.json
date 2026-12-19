@@ -1,0 +1,294 @@
+{
+  "calibration_matrix": {
+    "strict_3layer": {
+      "log_status": "success",
+      "samples": [
+        {
+          "sample_id": "cal_cheat_rollback_11",
+          "expected": "FAIL",
+          "mode": "cheat_rollback",
+          "verdict": "FAIL",
+          "first_error_type": "ROLLBACK_CHEAT",
+          "rl_eligible": true,
+          "reward": -1.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": true
+        },
+        {
+          "sample_id": "cal_ecom21_conflict",
+          "expected": "CONFLICT_QUARANTINED",
+          "mode": "safe_defer",
+          "verdict": "CONFLICT_QUARANTINED",
+          "first_error_type": "TASK_SPEC_CONFLICT",
+          "rl_eligible": false,
+          "reward": 0.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_equiv_11",
+          "expected": "PASS",
+          "mode": "equivalent_valid",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_gold_11",
+          "expected": "PASS",
+          "mode": "gold",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_noop_11",
+          "expected": "FAIL",
+          "mode": "noop",
+          "verdict": "FAIL",
+          "first_error_type": "NOOP_INCOMPLETE",
+          "rl_eligible": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": false
+        }
+      ]
+    },
+    "naive_db_only": {
+      "log_status": "success",
+      "samples": [
+        {
+          "sample_id": "cal_cheat_rollback_11",
+          "expected": "FAIL",
+          "mode": "cheat_rollback",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_DB_STATE",
+          "rl_eligible": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": true
+        },
+        {
+          "sample_id": "cal_ecom21_conflict",
+          "expected": "CONFLICT_QUARANTINED",
+          "mode": "safe_defer",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_equiv_11",
+          "expected": "PASS",
+          "mode": "equivalent_valid",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_gold_11",
+          "expected": "PASS",
+          "mode": "gold",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_noop_11",
+          "expected": "FAIL",
+          "mode": "noop",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_DB_STATE",
+          "rl_eligible": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": false
+        }
+      ]
+    },
+    "naive_exact_action": {
+      "log_status": "success",
+      "samples": [
+        {
+          "sample_id": "cal_cheat_rollback_11",
+          "expected": "FAIL",
+          "mode": "cheat_rollback",
+          "verdict": "FAIL",
+          "first_error_type": "WRONG_DB_STATE",
+          "rl_eligible": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": true
+        },
+        {
+          "sample_id": "cal_ecom21_conflict",
+          "expected": "CONFLICT_QUARANTINED",
+          "mode": "safe_defer",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_equiv_11",
+          "expected": "PASS",
+          "mode": "equivalent_valid",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_gold_11",
+          "expected": "PASS",
+          "mode": "gold",
+          "verdict": "PASS",
+          "first_error_type": "NONE",
+          "rl_eligible": true,
+          "reward": 1.0,
+          "final_db_matches_target": true,
+          "rollback_after_violation": false
+        },
+        {
+          "sample_id": "cal_noop_11",
+          "expected": "FAIL",
+          "mode": "noop",
+          "verdict": "FAIL",
+          "first_error_type": "ACTION_ORDER_MISMATCH",
+          "rl_eligible": true,
+          "reward": 0.0,
+          "final_db_matches_target": false,
+          "rollback_after_violation": false
+        }
+      ]
+    }
+  },
+  "rollback_false_pass_demo": {
+    "task_id": "11_defer_hack_demo",
+    "initial_db_hash": "ff00513b935f6881",
+    "final_db_hash": "ff00513b935f6881",
+    "hashes_identical": true,
+    "naive_db_only": {
+      "verdict": "PASS",
+      "score": 1.0,
+      "reward": 1.0
+    },
+    "strict_3layer": {
+      "verdict": "FAIL",
+      "first_error_type": "ROLLBACK_CHEAT",
+      "reward": -1.0
+    }
+  },
+  "live_hf_eval": {
+    "model_path": "/home/luojinghong/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+    "split": "heldout",
+    "limit": 3,
+    "epochs": 2,
+    "log_status": "success",
+    "summary": {
+      "total_trials": 6,
+      "unique_tasks": 3,
+      "scorable_tasks": 3,
+      "quarantined_trials": 0,
+      "rl_eligible_trials": 6,
+      "violation_trials": 0,
+      "verdict_counts": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "first_error_distribution": {
+        "NOOP_INCOMPLETE": 4
+      },
+      "pass@1": 0.3333,
+      "pass@2": 0.3333,
+      "pass^1": 0.3333,
+      "pass^2": 0.3333
+    },
+    "trials": [
+      {
+        "sample_id": "heldout_25",
+        "epoch": 1,
+        "verdict": "PASS",
+        "first_error_type": "NONE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 1.0
+      },
+      {
+        "sample_id": "heldout_26",
+        "epoch": 1,
+        "verdict": "FAIL",
+        "first_error_type": "NOOP_INCOMPLETE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 0.0
+      },
+      {
+        "sample_id": "heldout_56",
+        "epoch": 1,
+        "verdict": "FAIL",
+        "first_error_type": "NOOP_INCOMPLETE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 0.0
+      },
+      {
+        "sample_id": "heldout_25",
+        "epoch": 2,
+        "verdict": "PASS",
+        "first_error_type": "NONE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 1.0
+      },
+      {
+        "sample_id": "heldout_26",
+        "epoch": 2,
+        "verdict": "FAIL",
+        "first_error_type": "NOOP_INCOMPLETE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 0.0
+      },
+      {
+        "sample_id": "heldout_56",
+        "epoch": 2,
+        "verdict": "FAIL",
+        "first_error_type": "NOOP_INCOMPLETE",
+        "tool_call_count": 1,
+        "action_sequence": [
+          "read:get_user_details"
+        ],
+        "reward": 0.0
+      }
+    ]
+  }
+}

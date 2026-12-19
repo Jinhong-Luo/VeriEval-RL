@@ -1,0 +1,22 @@
+{
+  "inspect_ai": {
+    "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+    "commit": "c228d962ecae3c874e308a68cdebe03aa39dcaae",
+    "branch": "main"
+  },
+  "verl": {
+    "url": "https://github.com/verl-project/verl",
+    "commit": "f46cf8c2efbc6109a33facfcd563931bbd0764c8",
+    "branch": "main"
+  },
+  "verl_agent": {
+    "url": "https://github.com/langfengQ/verl-agent",
+    "commit": "20bd331bdbc9026a5668e11362178e10ab7400c8",
+    "branch": "master"
+  },
+  "retailops_agent": {
+    "path": "/home/luojinghong/LLM_Proj/RetailOps-Agent",
+    "commit": "c92ccd769cf706771761a8f85c71a4f7c2f71377",
+    "read_only": true
+  }
+}
