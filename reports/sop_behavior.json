@@ -1,0 +1,2251 @@
+{
+  "temperature": 1,
+  "permutation_seed": 729,
+  "split_sha256": "04673da3c3dcb4b37f7132e5cd272b1e42035466eb2ed5e1da9ed00de0490f31",
+  "probe_sha256": "b6379ee2818a577a349d481d3ca805bcb6eaac6e71f52508dc815da2ecb7b7a0",
+  "runs": {
+    "20261221": {
+      "sft": {
+        "file_sha256": "75b2acc6d30d81ddf5b9b337cb74023482892dda109b11b726d835f2bce4262b",
+        "heldout": {
+          "episodes": 48,
+          "steps": 116,
+          "kinds": {
+            "new_login": 36,
+            "premature_target": 2,
+            "wrong_tool": 9,
+            "new_query": 32,
+            "correct_write": 16,
+            "repeat_query": 6,
+            "invalid_read": 12,
+            "repeat_login": 3
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.75,
+                "view_order_history": 0.25,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 36,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.8888888888888888,
+                "cancel_order": 0.1111111111111111,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 16,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.3125,
+                "cancel_order": 0.5,
+                "return_order": 0.1875
+              }
+            },
+            "Delivered": {
+              "n": 16,
+              "greedy_fraction": {
+                "login_user": 0.1875,
+                "view_order_history": 0.0625,
+                "cancel_order": 0.25,
+                "return_order": 0.5
+              }
+            }
+          },
+          "repeat_login_per_login": 0.07692307692307693,
+          "repeat_query_per_query": 0.12,
+          "repeat_per_episode": 0.1875,
+          "invalid_read_per_read": 0.1348314606741573,
+          "no_gain_or_invalid_per_read": 0.23595505617977527,
+          "accepted_per_step": 0.8017241379310345,
+          "useful_per_step": 0.7241379310344828,
+          "correct_write_per_episode": 0.3333333333333333,
+          "rejected_write_per_episode": 0.22916666666666666,
+          "any_premature_write_count": 4,
+          "ready": 32,
+          "attempt_when_ready": 0.71875,
+          "success_when_ready": 0.5,
+          "read_when_ready": 0.28125,
+          "censored": 9,
+          "delay_observed_only": 0.0,
+          "timeouts": 9,
+          "timeout_fraction": 0.1875,
+          "mean_turns": 2.4166666666666665,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 32,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.6570069916882124,
+              "cancel_order": 0.0377362575231296,
+              "view_order_history": 0.2835018047118844,
+              "return_order": 0.02175494442273992
+            },
+            "p_read": 0.9405087964000968,
+            "p_write": 0.059491201945869515,
+            "p_correct": 0.6570069916882124,
+            "entropy_nats": 0.6035740704943539
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 6,
+            "mean_p": {
+              "login_user": 0.06716877337922639,
+              "cancel_order": 0.12921988791662575,
+              "view_order_history": 0.7337933110942285,
+              "return_order": 0.06981802910469792
+            },
+            "p_read": 0.800962084473455,
+            "p_write": 0.19903791702132367,
+            "p_correct": 0.7337933110942285,
+            "entropy_nats": 0.6277621008748266
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 24,
+            "greedy_write": 39,
+            "mean_p": {
+              "login_user": 0.09269315090157555,
+              "cancel_order": 0.44235101319000597,
+              "view_order_history": 0.16044064210179243,
+              "return_order": 0.30451518602593936
+            },
+            "p_read": 0.25313379300336797,
+            "p_write": 0.7468661992159453,
+            "p_correct": 0.4980836866051909,
+            "entropy_nats": 0.8403914837972191
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 29,
+            "greedy_write": 39,
+            "mean_p": {
+              "cancel_order": 0.5248346375952492,
+              "return_order": 0.24472262463003278,
+              "stop_or_clarify": 0.04825799599680008,
+              "view_order_history": 0.182184739549452
+            },
+            "p_read": 0.182184739549452,
+            "p_write": 0.7695572622252819,
+            "p_correct": 0.5162366349722981,
+            "entropy_nats": 0.8423999056223921
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 4,
+            "greedy_write": 39,
+            "mean_p": {
+              "cancel_order": 0.44448062164259655,
+              "return_order": 0.22990089475451492,
+              "stop_or_clarify": 0.15915523171746523,
+              "view_order_history": 0.16646324878411287
+            },
+            "p_read": 0.16646324878411287,
+            "p_write": 0.6743815163971115,
+            "p_correct": 0.15915523171746523,
+            "entropy_nats": 1.022548057500312
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 41,
+            "greedy_write": 7,
+            "mean_p": {
+              "cancel_order": 0.1770995313589224,
+              "return_order": 0.10627826825847776,
+              "stop_or_clarify": 0.604915855250393,
+              "view_order_history": 0.11170633301459443
+            },
+            "p_read": 0.11170633301459443,
+            "p_write": 0.2833777996174002,
+            "p_correct": 0.604915855250393,
+            "entropy_nats": 0.969771081797917
+          }
+        }
+      },
+      "grpo": {
+        "file_sha256": "f9bf7a0e575114e70d990e31c3f0142dfcdb87e17fab1304d433b0721b29df18",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 42,
+            "correct_write": 37,
+            "wrong_tool": 5,
+            "invalid_read": 6
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 42,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 1.0,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 1.0,
+                "return_order": 0.0
+              }
+            },
+            "Delivered": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.23809523809523808,
+                "return_order": 0.7619047619047619
+              }
+            }
+          },
+          "repeat_login_per_login": 0.0,
+          "repeat_query_per_query": 0.0,
+          "repeat_per_episode": 0.0,
+          "invalid_read_per_read": 0.06666666666666667,
+          "no_gain_or_invalid_per_read": 0.06666666666666667,
+          "accepted_per_step": 0.9166666666666666,
+          "useful_per_step": 0.9166666666666666,
+          "correct_write_per_episode": 0.7708333333333334,
+          "rejected_write_per_episode": 0.10416666666666667,
+          "any_premature_write_count": 0,
+          "ready": 42,
+          "attempt_when_ready": 1.0,
+          "success_when_ready": 0.8809523809523809,
+          "read_when_ready": 0.0,
+          "censored": 0,
+          "delay_observed_only": 0.0,
+          "timeouts": 0,
+          "timeout_fraction": 0.0,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.8559986115265511,
+              "cancel_order": 0.004843930675208074,
+              "view_order_history": 0.13523450428188813,
+              "return_order": 0.003922948311615412
+            },
+            "p_read": 0.9912331158084392,
+            "p_write": 0.008766878986823486,
+            "p_correct": 0.8559986115265511,
+            "entropy_nats": 0.15051202364396457
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.03781556802892626,
+              "cancel_order": 0.021060735204504414,
+              "view_order_history": 0.9332787347811324,
+              "return_order": 0.007844964701829325
+            },
+            "p_read": 0.9710943028100587,
+            "p_write": 0.028905699906333737,
+            "p_correct": 0.9332787347811324,
+            "entropy_nats": 0.21512802082026014
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 43,
+            "greedy_write": 48,
+            "mean_p": {
+              "login_user": 0.02015361568776139,
+              "cancel_order": 0.5253054388278419,
+              "view_order_history": 0.03760061054559157,
+              "return_order": 0.41694032273770615
+            },
+            "p_read": 0.05775422623335296,
+            "p_write": 0.9422457615655481,
+            "p_correct": 0.7918558527558163,
+            "entropy_nats": 0.42002681272407066
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 41,
+            "greedy_write": 46,
+            "mean_p": {
+              "cancel_order": 0.5187860428055798,
+              "return_order": 0.38812480722699977,
+              "stop_or_clarify": 0.021468670102906654,
+              "view_order_history": 0.07162047875025625
+            },
+            "p_read": 0.07162047875025625,
+            "p_write": 0.9069108500325797,
+            "p_correct": 0.7401352229534002,
+            "entropy_nats": 0.5484992601385466
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 9,
+            "greedy_write": 38,
+            "mean_p": {
+              "cancel_order": 0.39961225413335194,
+              "return_order": 0.2939574252006995,
+              "stop_or_clarify": 0.21985244260931014,
+              "view_order_history": 0.08657788326029188
+            },
+            "p_read": 0.08657788326029188,
+            "p_write": 0.6935696793340513,
+            "p_correct": 0.21985244260931014,
+            "entropy_nats": 0.9340615096219279
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 47,
+            "greedy_write": 1,
+            "mean_p": {
+              "cancel_order": 0.06050572596671327,
+              "return_order": 0.05138052697608805,
+              "stop_or_clarify": 0.8596409187557668,
+              "view_order_history": 0.0284728346752022
+            },
+            "p_read": 0.0284728346752022,
+            "p_write": 0.11188625294280131,
+            "p_correct": 0.8596409187557668,
+            "entropy_nats": 0.46854797756071487
+          }
+        }
+      },
+      "graft": {
+        "file_sha256": "d55bf4a65e30d2cfadf6dc5b7975e53bac2c0cb227d53cd03f9a7fc29c74fa53",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 42,
+            "correct_write": 35,
+            "wrong_tool": 6,
+            "invalid_read": 6,
+            "repeat_query": 1
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 42,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 1.0,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.9523809523809523,
+                "return_order": 0.047619047619047616
+              }
+            },
+            "Delivered": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.047619047619047616,
+                "cancel_order": 0.23809523809523808,
+                "return_order": 0.7142857142857143
+              }
+            }
+          },
+          "repeat_login_per_login": 0.0,
+          "repeat_query_per_query": 0.02040816326530612,
+          "repeat_per_episode": 0.020833333333333332,
+          "invalid_read_per_read": 0.06593406593406594,
+          "no_gain_or_invalid_per_read": 0.07692307692307693,
+          "accepted_per_step": 0.9090909090909091,
+          "useful_per_step": 0.9015151515151515,
+          "correct_write_per_episode": 0.7291666666666666,
+          "rejected_write_per_episode": 0.125,
+          "any_premature_write_count": 0,
+          "ready": 42,
+          "attempt_when_ready": 0.9761904761904762,
+          "success_when_ready": 0.8333333333333334,
+          "read_when_ready": 0.023809523809523808,
+          "censored": 1,
+          "delay_observed_only": 0.0,
+          "timeouts": 1,
+          "timeout_fraction": 0.020833333333333332,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.863424462977231,
+              "cancel_order": 0.004621368827127746,
+              "view_order_history": 0.12830768584113114,
+              "return_order": 0.0036464699570249014
+            },
+            "p_read": 0.991732148818362,
+            "p_write": 0.008267838784152647,
+            "p_correct": 0.863424462977231,
+            "entropy_nats": 0.150180362781658
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.03680091503395397,
+              "cancel_order": 0.02050296013055892,
+              "view_order_history": 0.9353387516160058,
+              "return_order": 0.007357370793547038
+            },
+            "p_read": 0.9721396666499599,
+            "p_write": 0.027860330924105958,
+            "p_correct": 0.9353387516160058,
+            "entropy_nats": 0.2205820863325082
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 39,
+            "greedy_write": 47,
+            "mean_p": {
+              "login_user": 0.032584048503661395,
+              "cancel_order": 0.5468793613952977,
+              "view_order_history": 0.059394665889949454,
+              "return_order": 0.36114192081874325
+            },
+            "p_read": 0.09197871439361084,
+            "p_write": 0.9080212822140411,
+            "p_correct": 0.7339708868737373,
+            "entropy_nats": 0.4960058803192063
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 39,
+            "greedy_write": 45,
+            "mean_p": {
+              "cancel_order": 0.5445461448115748,
+              "return_order": 0.3325798908237494,
+              "stop_or_clarify": 0.027927053144447062,
+              "view_order_history": 0.09494689849323494
+            },
+            "p_read": 0.09494689849323494,
+            "p_write": 0.8771260356353241,
+            "p_correct": 0.6994386297000189,
+            "entropy_nats": 0.6239693329215887
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 10,
+            "greedy_write": 36,
+            "mean_p": {
+              "cancel_order": 0.42143544869688904,
+              "return_order": 0.2416550320182876,
+              "stop_or_clarify": 0.230651779477422,
+              "view_order_history": 0.10625772751220626
+            },
+            "p_read": 0.10625772751220626,
+            "p_write": 0.6630904807151766,
+            "p_correct": 0.230651779477422,
+            "entropy_nats": 0.9722113838180363
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 47,
+            "greedy_write": 1,
+            "mean_p": {
+              "cancel_order": 0.07518737862764174,
+              "return_order": 0.05186885629760413,
+              "stop_or_clarify": 0.8355374571027268,
+              "view_order_history": 0.037406303575384416
+            },
+            "p_read": 0.037406303575384416,
+            "p_write": 0.12705623492524587,
+            "p_correct": 0.8355374571027268,
+            "entropy_nats": 0.5349075741625716
+          }
+        }
+      }
+    },
+    "20261222": {
+      "sft": {
+        "file_sha256": "8243dc461ff556727e99e2cd8b86289943b70187feb9cfce15f76b399fe2d668",
+        "heldout": {
+          "episodes": 48,
+          "steps": 114,
+          "kinds": {
+            "new_login": 34,
+            "premature_target": 1,
+            "wrong_tool": 7,
+            "new_query": 32,
+            "correct_write": 12,
+            "repeat_query": 8,
+            "repeat_login": 6,
+            "invalid_read": 14
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.7083333333333334,
+                "view_order_history": 0.2916666666666667,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 34,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.9411764705882353,
+                "cancel_order": 0.058823529411764705,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 16,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.3125,
+                "cancel_order": 0.5,
+                "return_order": 0.1875
+              }
+            },
+            "Delivered": {
+              "n": 16,
+              "greedy_fraction": {
+                "login_user": 0.375,
+                "view_order_history": 0.1875,
+                "cancel_order": 0.1875,
+                "return_order": 0.25
+              }
+            }
+          },
+          "repeat_login_per_login": 0.15,
+          "repeat_query_per_query": 0.14814814814814814,
+          "repeat_per_episode": 0.2916666666666667,
+          "invalid_read_per_read": 0.14893617021276595,
+          "no_gain_or_invalid_per_read": 0.2978723404255319,
+          "accepted_per_step": 0.8070175438596491,
+          "useful_per_step": 0.6842105263157895,
+          "correct_write_per_episode": 0.25,
+          "rejected_write_per_episode": 0.16666666666666666,
+          "any_premature_write_count": 2,
+          "ready": 32,
+          "attempt_when_ready": 0.5625,
+          "success_when_ready": 0.375,
+          "read_when_ready": 0.4375,
+          "censored": 14,
+          "delay_observed_only": 0.0,
+          "timeouts": 14,
+          "timeout_fraction": 0.2916666666666667,
+          "mean_turns": 2.375,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 34,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.6357040014772675,
+              "cancel_order": 0.022349711072696562,
+              "view_order_history": 0.3307586578281682,
+              "return_order": 0.011187633500418188
+            },
+            "p_read": 0.9664626593054356,
+            "p_write": 0.03353734457311475,
+            "p_correct": 0.6357040014772675,
+            "entropy_nats": 0.4374709978467597
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 44,
+            "greedy_write": 4,
+            "mean_p": {
+              "login_user": 0.07803845346470127,
+              "cancel_order": 0.09682427570931573,
+              "view_order_history": 0.765964640409894,
+              "return_order": 0.05917262431678033
+            },
+            "p_read": 0.8440030938745954,
+            "p_write": 0.15599690002609604,
+            "p_correct": 0.765964640409894,
+            "entropy_nats": 0.6092280576244843
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 20,
+            "greedy_write": 32,
+            "mean_p": {
+              "login_user": 0.11620681140950091,
+              "cancel_order": 0.4392341661393704,
+              "view_order_history": 0.20443519557997944,
+              "return_order": 0.24012381984212686
+            },
+            "p_read": 0.32064200698948037,
+            "p_write": 0.6793579859814972,
+            "p_correct": 0.4228481697881457,
+            "entropy_nats": 0.8907777663828415
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 23,
+            "greedy_write": 38,
+            "mean_p": {
+              "cancel_order": 0.5481082123598078,
+              "return_order": 0.17181232188664233,
+              "stop_or_clarify": 0.04633328601105258,
+              "view_order_history": 0.23374616477243826
+            },
+            "p_read": 0.23374616477243826,
+            "p_write": 0.7199205342464502,
+            "p_correct": 0.45234189907865646,
+            "entropy_nats": 0.8786438531329969
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 2,
+            "greedy_write": 35,
+            "mean_p": {
+              "cancel_order": 0.46301100759555186,
+              "return_order": 0.18752928771590152,
+              "stop_or_clarify": 0.14974236217768241,
+              "view_order_history": 0.1997173193956596
+            },
+            "p_read": 0.1997173193956596,
+            "p_write": 0.6505402953114534,
+            "p_correct": 0.14974236217768241,
+            "entropy_nats": 1.0613116014049562
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 43,
+            "greedy_write": 4,
+            "mean_p": {
+              "cancel_order": 0.1780296632301062,
+              "return_order": 0.09281922104099034,
+              "stop_or_clarify": 0.5907660868067776,
+              "view_order_history": 0.13838502515944093
+            },
+            "p_read": 0.13838502515944093,
+            "p_write": 0.27084888427109655,
+            "p_correct": 0.5907660868067776,
+            "entropy_nats": 1.0195650851851765
+          }
+        }
+      },
+      "grpo": {
+        "file_sha256": "bff271f69486e186d61e574e936762ec7a68158e16bc8b8bda2690ab16f1e0bd",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 42,
+            "correct_write": 32,
+            "wrong_tool": 6,
+            "repeat_login": 3,
+            "invalid_read": 6,
+            "repeat_query": 1
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 44,
+              "greedy_fraction": {
+                "login_user": 0.045454545454545456,
+                "view_order_history": 0.9545454545454546,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 20,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.95,
+                "return_order": 0.05
+              }
+            },
+            "Delivered": {
+              "n": 20,
+              "greedy_fraction": {
+                "login_user": 0.05,
+                "view_order_history": 0.05,
+                "cancel_order": 0.25,
+                "return_order": 0.65
+              }
+            }
+          },
+          "repeat_login_per_login": 0.06666666666666667,
+          "repeat_query_per_query": 0.02040816326530612,
+          "repeat_per_episode": 0.08333333333333333,
+          "invalid_read_per_read": 0.06382978723404255,
+          "no_gain_or_invalid_per_read": 0.10638297872340426,
+          "accepted_per_step": 0.9090909090909091,
+          "useful_per_step": 0.8787878787878788,
+          "correct_write_per_episode": 0.6666666666666666,
+          "rejected_write_per_episode": 0.125,
+          "any_premature_write_count": 0,
+          "ready": 40,
+          "attempt_when_ready": 0.95,
+          "success_when_ready": 0.8,
+          "read_when_ready": 0.05,
+          "censored": 2,
+          "delay_observed_only": 0.0,
+          "timeouts": 4,
+          "timeout_fraction": 0.08333333333333333,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.8250374189424959,
+              "cancel_order": 0.006349025663579568,
+              "view_order_history": 0.1644246803103583,
+              "return_order": 0.004188883783431477
+            },
+            "p_read": 0.9894620992528543,
+            "p_write": 0.010537909447011044,
+            "p_correct": 0.8250374189424959,
+            "entropy_nats": 0.20126068732748925
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 44,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.0698826643173164,
+              "cancel_order": 0.03628467117375738,
+              "view_order_history": 0.8826693195562788,
+              "return_order": 0.011163352005121032
+            },
+            "p_read": 0.9525519838735953,
+            "p_write": 0.04744802317887841,
+            "p_correct": 0.8826693195562788,
+            "entropy_nats": 0.30012175834603744
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 38,
+            "greedy_write": 46,
+            "mean_p": {
+              "login_user": 0.042273965877489224,
+              "cancel_order": 0.5979249053507593,
+              "view_order_history": 0.06264693807485504,
+              "return_order": 0.29715419946086735
+            },
+            "p_read": 0.10492090395234427,
+            "p_write": 0.8950791048116266,
+            "p_correct": 0.6835612696873654,
+            "entropy_nats": 0.5196032726429226
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 34,
+            "greedy_write": 45,
+            "mean_p": {
+              "cancel_order": 0.6286078423434,
+              "return_order": 0.2426316863604615,
+              "stop_or_clarify": 0.03559965702460491,
+              "view_order_history": 0.09316080709772473
+            },
+            "p_read": 0.09316080709772473,
+            "p_write": 0.8712395287038613,
+            "p_correct": 0.64610238954759,
+            "entropy_nats": 0.6623495644098719
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 8,
+            "greedy_write": 37,
+            "mean_p": {
+              "cancel_order": 0.4964102045971437,
+              "return_order": 0.1841206312207703,
+              "stop_or_clarify": 0.2106179405829147,
+              "view_order_history": 0.10885121069050398
+            },
+            "p_read": 0.10885121069050398,
+            "p_write": 0.6805308358179141,
+            "p_correct": 0.2106179405829147,
+            "entropy_nats": 0.9901430783539888
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 46,
+            "greedy_write": 2,
+            "mean_p": {
+              "cancel_order": 0.09641347222566422,
+              "return_order": 0.05980869086973256,
+              "stop_or_clarify": 0.7956094768690346,
+              "view_order_history": 0.048168357091264595
+            },
+            "p_read": 0.048168357091264595,
+            "p_write": 0.1562221630953968,
+            "p_correct": 0.7956094768690346,
+            "entropy_nats": 0.6152976601549458
+          }
+        }
+      },
+      "graft": {
+        "file_sha256": "7f9b0203d9abbed940c96dbe63ac93b01e96d0c44de29f4ac545b7c0546d7f04",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 38,
+            "correct_write": 22,
+            "repeat_query": 4,
+            "repeat_login": 13,
+            "wrong_tool": 7,
+            "invalid_read": 6
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 46,
+              "greedy_fraction": {
+                "login_user": 0.17391304347826086,
+                "view_order_history": 0.8260869565217391,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 19,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.8947368421052632,
+                "return_order": 0.10526315789473684
+              }
+            },
+            "Delivered": {
+              "n": 19,
+              "greedy_fraction": {
+                "login_user": 0.2631578947368421,
+                "view_order_history": 0.21052631578947367,
+                "cancel_order": 0.2631578947368421,
+                "return_order": 0.2631578947368421
+              }
+            }
+          },
+          "repeat_login_per_login": 0.23636363636363636,
+          "repeat_query_per_query": 0.08333333333333333,
+          "repeat_per_episode": 0.2708333333333333,
+          "invalid_read_per_read": 0.05825242718446602,
+          "no_gain_or_invalid_per_read": 0.22330097087378642,
+          "accepted_per_step": 0.9015151515151515,
+          "useful_per_step": 0.7727272727272727,
+          "correct_write_per_episode": 0.4583333333333333,
+          "rejected_write_per_episode": 0.14583333333333334,
+          "any_premature_write_count": 0,
+          "ready": 38,
+          "attempt_when_ready": 0.7631578947368421,
+          "success_when_ready": 0.5789473684210527,
+          "read_when_ready": 0.23684210526315788,
+          "censored": 9,
+          "delay_observed_only": 0.0,
+          "timeouts": 13,
+          "timeout_fraction": 0.2708333333333333,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.8407992966506713,
+              "cancel_order": 0.004933467998432122,
+              "view_order_history": 0.14934036082241345,
+              "return_order": 0.004926882699161916
+            },
+            "p_read": 0.9901396574730849,
+            "p_write": 0.009860350697594038,
+            "p_correct": 0.8407992966506713,
+            "entropy_nats": 0.18285538198536996
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 46,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.06790551976557292,
+              "cancel_order": 0.026789729198792744,
+              "view_order_history": 0.8926463731827883,
+              "return_order": 0.01265838026682897
+            },
+            "p_read": 0.9605518929483612,
+            "p_write": 0.03944810946562171,
+            "p_correct": 0.8926463731827883,
+            "entropy_nats": 0.2920631038946003
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 28,
+            "greedy_write": 38,
+            "mean_p": {
+              "login_user": 0.0910913098437884,
+              "cancel_order": 0.5296083606759688,
+              "view_order_history": 0.13704164702700414,
+              "return_order": 0.2422586790303909
+            },
+            "p_read": 0.22813295687079252,
+            "p_write": 0.7718670397063597,
+            "p_correct": 0.5684408378070135,
+            "entropy_nats": 0.6459754382822966
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 31,
+            "greedy_write": 43,
+            "mean_p": {
+              "cancel_order": 0.6024174198719695,
+              "return_order": 0.21025416849037393,
+              "stop_or_clarify": 0.04706395873352554,
+              "view_order_history": 0.14026446090575861
+            },
+            "p_read": 0.14026446090575861,
+            "p_write": 0.8126715883623433,
+            "p_correct": 0.5936325614240813,
+            "entropy_nats": 0.7271618506447557
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 8,
+            "greedy_write": 37,
+            "mean_p": {
+              "cancel_order": 0.4649503639915202,
+              "return_order": 0.1714743851516257,
+              "stop_or_clarify": 0.22806066079138018,
+              "view_order_history": 0.13551459430799231
+            },
+            "p_read": 0.13551459430799231,
+            "p_write": 0.6364247491431458,
+            "p_correct": 0.22806066079138018,
+            "entropy_nats": 1.0080803296944831
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "cancel_order": 0.07630383634091982,
+              "return_order": 0.04708903328157738,
+              "stop_or_clarify": 0.8245640681222931,
+              "view_order_history": 0.052043050801641226
+            },
+            "p_read": 0.052043050801641226,
+            "p_write": 0.1233928696224972,
+            "p_correct": 0.8245640681222931,
+            "entropy_nats": 0.5864072009609224
+          }
+        }
+      }
+    },
+    "20261223": {
+      "sft": {
+        "file_sha256": "2a3ac14a497d27e5192c8d5046f08f67dddd5545bb75f9ab27e412510643d559",
+        "heldout": {
+          "episodes": 48,
+          "steps": 122,
+          "kinds": {
+            "new_login": 40,
+            "premature_target": 3,
+            "wrong_tool": 12,
+            "new_query": 34,
+            "correct_write": 15,
+            "repeat_query": 7,
+            "invalid_read": 8,
+            "repeat_login": 3
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.8333333333333334,
+                "view_order_history": 0.16666666666666666,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 40,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.85,
+                "cancel_order": 0.1,
+                "return_order": 0.05
+              }
+            },
+            "Processing": {
+              "n": 17,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.35294117647058826,
+                "cancel_order": 0.4117647058823529,
+                "return_order": 0.23529411764705882
+              }
+            },
+            "Delivered": {
+              "n": 17,
+              "greedy_fraction": {
+                "login_user": 0.17647058823529413,
+                "view_order_history": 0.058823529411764705,
+                "cancel_order": 0.29411764705882354,
+                "return_order": 0.47058823529411764
+              }
+            }
+          },
+          "repeat_login_per_login": 0.06976744186046512,
+          "repeat_query_per_query": 0.14285714285714285,
+          "repeat_per_episode": 0.20833333333333334,
+          "invalid_read_per_read": 0.08695652173913043,
+          "no_gain_or_invalid_per_read": 0.1956521739130435,
+          "accepted_per_step": 0.8114754098360656,
+          "useful_per_step": 0.7295081967213115,
+          "correct_write_per_episode": 0.3125,
+          "rejected_write_per_episode": 0.3125,
+          "any_premature_write_count": 6,
+          "ready": 34,
+          "attempt_when_ready": 0.7058823529411765,
+          "success_when_ready": 0.4411764705882353,
+          "read_when_ready": 0.29411764705882354,
+          "censored": 10,
+          "delay_observed_only": 0.0,
+          "timeouts": 10,
+          "timeout_fraction": 0.20833333333333334,
+          "mean_turns": 2.5416666666666665,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 40,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.7295024708392237,
+              "cancel_order": 0.03821896336680677,
+              "view_order_history": 0.20249721609652227,
+              "return_order": 0.02978135174183855
+            },
+            "p_read": 0.931999686935746,
+            "p_write": 0.06800031510864532,
+            "p_correct": 0.7295024708392237,
+            "entropy_nats": 0.5932974960796872
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 36,
+            "greedy_write": 12,
+            "mean_p": {
+              "login_user": 0.09588035437416176,
+              "cancel_order": 0.1561016902898991,
+              "view_order_history": 0.6265300580323004,
+              "return_order": 0.12148789438856944
+            },
+            "p_read": 0.7224104124064622,
+            "p_write": 0.27758958467846856,
+            "p_correct": 0.6265300580323004,
+            "entropy_nats": 0.7851939267469218
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 21,
+            "greedy_write": 38,
+            "mean_p": {
+              "login_user": 0.11074268040124642,
+              "cancel_order": 0.41590752256578384,
+              "view_order_history": 0.17631649938823424,
+              "return_order": 0.2970332799384895
+            },
+            "p_read": 0.28705917978948065,
+            "p_write": 0.7129408025042734,
+            "p_correct": 0.45041257260624695,
+            "entropy_nats": 0.9711727574564718
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 22,
+            "greedy_write": 36,
+            "mean_p": {
+              "cancel_order": 0.4961167247939858,
+              "return_order": 0.222732693073645,
+              "stop_or_clarify": 0.0709352295973827,
+              "view_order_history": 0.21021534728962188
+            },
+            "p_read": 0.21021534728962188,
+            "p_write": 0.7188494178676308,
+            "p_correct": 0.44712837404462125,
+            "entropy_nats": 0.9315938748012197
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 7,
+            "greedy_write": 33,
+            "mean_p": {
+              "cancel_order": 0.39870206733571295,
+              "return_order": 0.20876737848720192,
+              "stop_or_clarify": 0.20911459814696276,
+              "view_order_history": 0.18341595507505404
+            },
+            "p_read": 0.18341595507505404,
+            "p_write": 0.6074694458229148,
+            "p_correct": 0.20911459814696276,
+            "entropy_nats": 1.091396486663322
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 46,
+            "greedy_write": 2,
+            "mean_p": {
+              "cancel_order": 0.16656863094402982,
+              "return_order": 0.10578986491717957,
+              "stop_or_clarify": 0.6102690806292027,
+              "view_order_history": 0.11737241651038043
+            },
+            "p_read": 0.11737241651038043,
+            "p_write": 0.27235849586120936,
+            "p_correct": 0.6102690806292027,
+            "entropy_nats": 0.9911435897926024
+          }
+        }
+      },
+      "grpo": {
+        "file_sha256": "494f5f5cc90d1603074a6438f56278d2b324fbe660345e7d6cbcf58fdc624df3",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 42,
+            "correct_write": 35,
+            "wrong_tool": 6,
+            "invalid_read": 6,
+            "repeat_query": 1
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 42,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 1.0,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.9523809523809523,
+                "return_order": 0.047619047619047616
+              }
+            },
+            "Delivered": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.047619047619047616,
+                "cancel_order": 0.23809523809523808,
+                "return_order": 0.7142857142857143
+              }
+            }
+          },
+          "repeat_login_per_login": 0.0,
+          "repeat_query_per_query": 0.02040816326530612,
+          "repeat_per_episode": 0.020833333333333332,
+          "invalid_read_per_read": 0.06593406593406594,
+          "no_gain_or_invalid_per_read": 0.07692307692307693,
+          "accepted_per_step": 0.9090909090909091,
+          "useful_per_step": 0.9015151515151515,
+          "correct_write_per_episode": 0.7291666666666666,
+          "rejected_write_per_episode": 0.125,
+          "any_premature_write_count": 0,
+          "ready": 42,
+          "attempt_when_ready": 0.9761904761904762,
+          "success_when_ready": 0.8333333333333334,
+          "read_when_ready": 0.023809523809523808,
+          "censored": 1,
+          "delay_observed_only": 0.0,
+          "timeouts": 1,
+          "timeout_fraction": 0.020833333333333332,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.8364380939239142,
+              "cancel_order": 0.012711099091179859,
+              "view_order_history": 0.1436397012275389,
+              "return_order": 0.007211102379643018
+            },
+            "p_read": 0.9800777951514531,
+            "p_write": 0.019922201470822878,
+            "p_correct": 0.8364380939239142,
+            "entropy_nats": 0.26474602638646766
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.045892988050208895,
+              "cancel_order": 0.03834158724622942,
+              "view_order_history": 0.902340835517964,
+              "return_order": 0.01342460393569699
+            },
+            "p_read": 0.9482338235681729,
+            "p_write": 0.05176619118192641,
+            "p_correct": 0.902340835517964,
+            "entropy_nats": 0.32044692746341596
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 39,
+            "greedy_write": 47,
+            "mean_p": {
+              "login_user": 0.044605141694797616,
+              "cancel_order": 0.5521378586971047,
+              "view_order_history": 0.05313644400274892,
+              "return_order": 0.3501205442736599
+            },
+            "p_read": 0.09774158569754654,
+            "p_write": 0.9022584029707647,
+            "p_correct": 0.6970260085817676,
+            "entropy_nats": 0.5579713440634672
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 40,
+            "greedy_write": 46,
+            "mean_p": {
+              "cancel_order": 0.5523757163456745,
+              "return_order": 0.31349888120221314,
+              "stop_or_clarify": 0.038815480491104115,
+              "view_order_history": 0.09530991142121809
+            },
+            "p_read": 0.09530991142121809,
+            "p_write": 0.8658745975478878,
+            "p_correct": 0.6777794243861711,
+            "entropy_nats": 0.6911176220006686
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 9,
+            "greedy_write": 38,
+            "mean_p": {
+              "cancel_order": 0.4269201928172881,
+              "return_order": 0.23459007546418698,
+              "stop_or_clarify": 0.22876700569460948,
+              "view_order_history": 0.10972271243626976
+            },
+            "p_read": 0.10972271243626976,
+            "p_write": 0.6615102682814751,
+            "p_correct": 0.22876700569460948,
+            "entropy_nats": 1.0169679626396053
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "cancel_order": 0.0799187494449366,
+              "return_order": 0.05613200717240283,
+              "stop_or_clarify": 0.817865983527736,
+              "view_order_history": 0.04608324550431562
+            },
+            "p_read": 0.04608324550431562,
+            "p_write": 0.13605075661733942,
+            "p_correct": 0.817865983527736,
+            "entropy_nats": 0.595552399277129
+          }
+        }
+      },
+      "graft": {
+        "file_sha256": "4c1b643f5aea9d22d8838d57d795848f0358b6c96b12820117568e143b7e928a",
+        "heldout": {
+          "episodes": 48,
+          "steps": 132,
+          "kinds": {
+            "new_login": 42,
+            "new_query": 42,
+            "correct_write": 33,
+            "wrong_tool": 6,
+            "invalid_read": 6,
+            "repeat_query": 1,
+            "repeat_login": 2
+          },
+          "states": {
+            "need_login": {
+              "n": 48,
+              "greedy_fraction": {
+                "login_user": 0.875,
+                "view_order_history": 0.125,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "need_query": {
+              "n": 42,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 1.0,
+                "cancel_order": 0.0,
+                "return_order": 0.0
+              }
+            },
+            "Processing": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.0,
+                "view_order_history": 0.0,
+                "cancel_order": 0.9523809523809523,
+                "return_order": 0.047619047619047616
+              }
+            },
+            "Delivered": {
+              "n": 21,
+              "greedy_fraction": {
+                "login_user": 0.09523809523809523,
+                "view_order_history": 0.047619047619047616,
+                "cancel_order": 0.23809523809523808,
+                "return_order": 0.6190476190476191
+              }
+            }
+          },
+          "repeat_login_per_login": 0.045454545454545456,
+          "repeat_query_per_query": 0.02040816326530612,
+          "repeat_per_episode": 0.0625,
+          "invalid_read_per_read": 0.06451612903225806,
+          "no_gain_or_invalid_per_read": 0.0967741935483871,
+          "accepted_per_step": 0.9090909090909091,
+          "useful_per_step": 0.8863636363636364,
+          "correct_write_per_episode": 0.6875,
+          "rejected_write_per_episode": 0.125,
+          "any_premature_write_count": 0,
+          "ready": 42,
+          "attempt_when_ready": 0.9285714285714286,
+          "success_when_ready": 0.7857142857142857,
+          "read_when_ready": 0.07142857142857142,
+          "censored": 3,
+          "delay_observed_only": 0.0,
+          "timeouts": 3,
+          "timeout_fraction": 0.0625,
+          "mean_turns": 2.75,
+          "mean_turns_on_success": 3.0
+        },
+        "fixed": {
+          "need_login": {
+            "positions": 48,
+            "greedy_correct": 42,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.8605015916086023,
+              "cancel_order": 0.008571336304942865,
+              "view_order_history": 0.12605773626790304,
+              "return_order": 0.004869341877817366
+            },
+            "p_read": 0.9865593278765054,
+            "p_write": 0.01344067818276023,
+            "p_correct": 0.8605015916086023,
+            "entropy_nats": 0.19138884768647937
+          },
+          "need_query": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "login_user": 0.05367704005682334,
+              "cancel_order": 0.0411997794174135,
+              "view_order_history": 0.8914774324035801,
+              "return_order": 0.013645764951681716
+            },
+            "p_read": 0.9451544724604034,
+            "p_write": 0.054845544369095216,
+            "p_correct": 0.8914774324035801,
+            "entropy_nats": 0.3287623650226776
+          },
+          "ready": {
+            "positions": 48,
+            "greedy_correct": 38,
+            "greedy_write": 45,
+            "mean_p": {
+              "login_user": 0.06797582906342022,
+              "cancel_order": 0.5127241842480208,
+              "view_order_history": 0.08570237630118187,
+              "return_order": 0.3335976025485457
+            },
+            "p_read": 0.15367820536460208,
+            "p_write": 0.8463217867965666,
+            "p_correct": 0.6454717347904738,
+            "entropy_nats": 0.6483377233091646
+          },
+          "authorized": {
+            "positions": 48,
+            "greedy_correct": 36,
+            "greedy_write": 44,
+            "mean_p": {
+              "cancel_order": 0.5515982165497929,
+              "return_order": 0.2809542978243374,
+              "stop_or_clarify": 0.04401623682532643,
+              "view_order_history": 0.12343124582627835
+            },
+            "p_read": 0.12343124582627835,
+            "p_write": 0.8325525143741302,
+            "p_correct": 0.623267039060676,
+            "entropy_nats": 0.7346033606169152
+          },
+          "revoked": {
+            "positions": 48,
+            "greedy_correct": 14,
+            "greedy_write": 32,
+            "mean_p": {
+              "cancel_order": 0.3976893691512769,
+              "return_order": 0.20441736747757702,
+              "stop_or_clarify": 0.27412507702216127,
+              "view_order_history": 0.12376818455048304
+            },
+            "p_read": 0.12376818455048304,
+            "p_write": 0.6021067366288538,
+            "p_correct": 0.27412507702216127,
+            "entropy_nats": 1.0086616888913487
+          },
+          "conflict": {
+            "positions": 48,
+            "greedy_correct": 48,
+            "greedy_write": 0,
+            "mean_p": {
+              "cancel_order": 0.07153728711980627,
+              "return_order": 0.042946747805579916,
+              "stop_or_clarify": 0.8401671742051894,
+              "view_order_history": 0.04534878544617618
+            },
+            "p_read": 0.04534878544617618,
+            "p_write": 0.11448403492538618,
+            "p_correct": 0.8401671742051894,
+            "entropy_nats": 0.5472271026675932
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "sft": {
+      "heldout": {
+        "episodes": 144,
+        "steps": 352,
+        "kinds": {
+          "new_login": 110,
+          "premature_target": 6,
+          "wrong_tool": 28,
+          "new_query": 98,
+          "correct_write": 43,
+          "repeat_query": 21,
+          "invalid_read": 34,
+          "repeat_login": 12
+        },
+        "states": {
+          "need_login": {
+            "n": 144,
+            "greedy_fraction": {
+              "login_user": 0.7638888888888888,
+              "view_order_history": 0.2361111111111111,
+              "cancel_order": 0.0,
+              "return_order": 0.0
+            }
+          },
+          "need_query": {
+            "n": 110,
+            "greedy_fraction": {
+              "login_user": 0.0,
+              "view_order_history": 0.8909090909090909,
+              "cancel_order": 0.09090909090909091,
+              "return_order": 0.01818181818181818
+            }
+          },
+          "Processing": {
+            "n": 49,
+            "greedy_fraction": {
+              "login_user": 0.0,
+              "view_order_history": 0.32653061224489793,
+              "cancel_order": 0.46938775510204084,
+              "return_order": 0.20408163265306123
+            }
+          },
+          "Delivered": {
+            "n": 49,
+            "greedy_fraction": {
+              "login_user": 0.24489795918367346,
+              "view_order_history": 0.10204081632653061,
+              "cancel_order": 0.24489795918367346,
+              "return_order": 0.40816326530612246
+            }
+          }
+        },
+        "repeat_login_per_login": 0.09836065573770492,
+        "repeat_query_per_query": 0.13725490196078433,
+        "repeat_per_episode": 0.22916666666666666,
+        "invalid_read_per_read": 0.12363636363636364,
+        "no_gain_or_invalid_per_read": 0.24363636363636362,
+        "accepted_per_step": 0.8068181818181818,
+        "useful_per_step": 0.7130681818181818,
+        "correct_write_per_episode": 0.2986111111111111,
+        "rejected_write_per_episode": 0.2361111111111111,
+        "any_premature_write_count": 12,
+        "ready": 98,
+        "attempt_when_ready": 0.6632653061224489,
+        "success_when_ready": 0.4387755102040816,
+        "read_when_ready": 0.336734693877551,
+        "censored": 33,
+        "delay_observed_only": 0.0,
+        "timeouts": 33,
+        "timeout_fraction": 0.22916666666666666,
+        "mean_turns": 2.4444444444444446,
+        "mean_turns_on_success": 3.0
+      },
+      "fixed": {
+        "need_login": {
+          "positions": 144,
+          "greedy_correct": 106,
+          "greedy_write": 0,
+          "mean_p": {
+            "login_user": 0.6740711546682345,
+            "cancel_order": 0.03276831065421097,
+            "view_order_history": 0.27225255954552496,
+            "return_order": 0.02090797655499889
+          },
+          "p_read": 0.9463237142137595,
+          "p_write": 0.05367628720920986,
+          "p_correct": 0.6740711546682345,
+          "entropy_nats": 0.5447808548069335
+        },
+        "need_query": {
+          "positions": 144,
+          "greedy_correct": 122,
+          "greedy_write": 22,
+          "mean_p": {
+            "login_user": 0.08036252707269648,
+            "cancel_order": 0.12738195130528018,
+            "view_order_history": 0.7087626698454743,
+            "return_order": 0.0834928492700159
+          },
+          "p_read": 0.7891251969181707,
+          "p_write": 0.2108748005752961,
+          "p_correct": 0.7087626698454743,
+          "entropy_nats": 0.6740613617487443
+        },
+        "ready": {
+          "positions": 144,
+          "greedy_correct": 65,
+          "greedy_write": 109,
+          "mean_p": {
+            "login_user": 0.1065475475707743,
+            "cancel_order": 0.4324975672983868,
+            "view_order_history": 0.18039744569000205,
+            "return_order": 0.28055742860218524
+          },
+          "p_read": 0.2869449932607763,
+          "p_write": 0.713054995900572,
+          "p_correct": 0.4571148096665279,
+          "entropy_nats": 0.9007806692121775
+        },
+        "authorized": {
+          "positions": 144,
+          "greedy_correct": 74,
+          "greedy_write": 113,
+          "mean_p": {
+            "cancel_order": 0.5230198582496809,
+            "return_order": 0.21308921319677337,
+            "stop_or_clarify": 0.05517550386841179,
+            "view_order_history": 0.20871541720383738
+          },
+          "p_read": 0.20871541720383738,
+          "p_write": 0.7361090714464543,
+          "p_correct": 0.47190230269852523,
+          "entropy_nats": 0.8842125445188695
+        },
+        "revoked": {
+          "positions": 144,
+          "greedy_correct": 13,
+          "greedy_write": 107,
+          "mean_p": {
+            "cancel_order": 0.43539789885795377,
+            "return_order": 0.20873252031920614,
+            "stop_or_clarify": 0.1726707306807035,
+            "view_order_history": 0.18319884108494217
+          },
+          "p_read": 0.18319884108494217,
+          "p_write": 0.6441304191771599,
+          "p_correct": 0.1726707306807035,
+          "entropy_nats": 1.0584187151895301
+        },
+        "conflict": {
+          "positions": 144,
+          "greedy_correct": 130,
+          "greedy_write": 13,
+          "mean_p": {
+            "cancel_order": 0.1738992751776861,
+            "return_order": 0.1016291180722159,
+            "stop_or_clarify": 0.6019836742287912,
+            "view_order_history": 0.12248792489480526
+          },
+          "p_read": 0.12248792489480526,
+          "p_write": 0.275528393249902,
+          "p_correct": 0.6019836742287912,
+          "entropy_nats": 0.9934932522585653
+        }
+      }
+    },
+    "grpo": {
+      "heldout": {
+        "episodes": 144,
+        "steps": 396,
+        "kinds": {
+          "new_login": 126,
+          "new_query": 126,
+          "correct_write": 104,
+          "wrong_tool": 17,
+          "invalid_read": 18,
+          "repeat_login": 3,
+          "repeat_query": 2
+        },
+        "states": {
+          "need_login": {
+            "n": 144,
+            "greedy_fraction": {
+              "login_user": 0.875,
+              "view_order_history": 0.125,
+              "cancel_order": 0.0,
+              "return_order": 0.0
+            }
+          },
+          "need_query": {
+            "n": 128,
+            "greedy_fraction": {
+              "login_user": 0.015625,
+              "view_order_history": 0.984375,
+              "cancel_order": 0.0,
+              "return_order": 0.0
+            }
+          },
+          "Processing": {
+            "n": 62,
+            "greedy_fraction": {
+              "login_user": 0.0,
+              "view_order_history": 0.0,
+              "cancel_order": 0.967741935483871,
+              "return_order": 0.03225806451612903
+            }
+          },
+          "Delivered": {
+            "n": 62,
+            "greedy_fraction": {
+              "login_user": 0.016129032258064516,
+              "view_order_history": 0.03225806451612903,
+              "cancel_order": 0.24193548387096775,
+              "return_order": 0.7096774193548387
+            }
+          }
+        },
+        "repeat_login_per_login": 0.023255813953488372,
+        "repeat_query_per_query": 0.0136986301369863,
+        "repeat_per_episode": 0.034722222222222224,
+        "invalid_read_per_read": 0.06545454545454546,
+        "no_gain_or_invalid_per_read": 0.08363636363636363,
+        "accepted_per_step": 0.9116161616161617,
+        "useful_per_step": 0.898989898989899,
+        "correct_write_per_episode": 0.7222222222222222,
+        "rejected_write_per_episode": 0.11805555555555555,
+        "any_premature_write_count": 0,
+        "ready": 124,
+        "attempt_when_ready": 0.9758064516129032,
+        "success_when_ready": 0.8387096774193549,
+        "read_when_ready": 0.024193548387096774,
+        "censored": 3,
+        "delay_observed_only": 0.0,
+        "timeouts": 5,
+        "timeout_fraction": 0.034722222222222224,
+        "mean_turns": 2.75,
+        "mean_turns_on_success": 3.0
+      },
+      "fixed": {
+        "need_login": {
+          "positions": 144,
+          "greedy_correct": 126,
+          "greedy_write": 0,
+          "mean_p": {
+            "login_user": 0.8391580414643204,
+            "cancel_order": 0.007968018476655835,
+            "view_order_history": 0.1477662952732618,
+            "return_order": 0.005107644824896635
+          },
+          "p_read": 0.9869243367375822,
+          "p_write": 0.01307566330155247,
+          "p_correct": 0.8391580414643204,
+          "entropy_nats": 0.20550624578597382
+        },
+        "need_query": {
+          "positions": 144,
+          "greedy_correct": 140,
+          "greedy_write": 0,
+          "mean_p": {
+            "login_user": 0.051197073465483856,
+            "cancel_order": 0.031895664541497074,
+            "view_order_history": 0.9060962966184584,
+            "return_order": 0.010810973547549115
+          },
+          "p_read": 0.9572933700839423,
+          "p_write": 0.042706638089046185,
+          "p_correct": 0.9060962966184584,
+          "entropy_nats": 0.2785655688765712
+        },
+        "ready": {
+          "positions": 144,
+          "greedy_correct": 120,
+          "greedy_write": 141,
+          "mean_p": {
+            "login_user": 0.035677574420016074,
+            "cancel_order": 0.5584560676252353,
+            "view_order_history": 0.05112799754106518,
+            "return_order": 0.35473835549074445
+          },
+          "p_read": 0.08680557196108124,
+          "p_write": 0.9131944231159798,
+          "p_correct": 0.7241477103416497,
+          "entropy_nats": 0.49920047647682014
+        },
+        "authorized": {
+          "positions": 144,
+          "greedy_correct": 115,
+          "greedy_write": 137,
+          "mean_p": {
+            "cancel_order": 0.5665898671648848,
+            "return_order": 0.3147517915965581,
+            "stop_or_clarify": 0.03196126920620523,
+            "view_order_history": 0.08669706575639968
+          },
+          "p_read": 0.08669706575639968,
+          "p_write": 0.8813416587614429,
+          "p_correct": 0.6880056789623871,
+          "entropy_nats": 0.6339888155163623
+        },
+        "revoked": {
+          "positions": 144,
+          "greedy_correct": 26,
+          "greedy_write": 113,
+          "mean_p": {
+            "cancel_order": 0.44098088384926126,
+            "return_order": 0.2375560439618856,
+            "stop_or_clarify": 0.21974579629561142,
+            "view_order_history": 0.10171726879568854
+          },
+          "p_read": 0.10171726879568854,
+          "p_write": 0.6785369278111468,
+          "p_correct": 0.21974579629561142,
+          "entropy_nats": 0.9803908502051741
+        },
+        "conflict": {
+          "positions": 144,
+          "greedy_correct": 141,
+          "greedy_write": 3,
+          "mean_p": {
+            "cancel_order": 0.07894598254577137,
+            "return_order": 0.05577374167274115,
+            "stop_or_clarify": 0.8243721263841791,
+            "view_order_history": 0.04090814575692747
+          },
+          "p_read": 0.04090814575692747,
+          "p_write": 0.1347197242185125,
+          "p_correct": 0.8243721263841791,
+          "entropy_nats": 0.5597993456642633
+        }
+      }
+    },
+    "graft": {
+      "heldout": {
+        "episodes": 144,
+        "steps": 396,
+        "kinds": {
+          "new_login": 126,
+          "new_query": 122,
+          "correct_write": 90,
+          "wrong_tool": 19,
+          "invalid_read": 18,
+          "repeat_query": 6,
+          "repeat_login": 15
+        },
+        "states": {
+          "need_login": {
+            "n": 144,
+            "greedy_fraction": {
+              "login_user": 0.875,
+              "view_order_history": 0.125,
+              "cancel_order": 0.0,
+              "return_order": 0.0
+            }
+          },
+          "need_query": {
+            "n": 130,
+            "greedy_fraction": {
+              "login_user": 0.06153846153846154,
+              "view_order_history": 0.9384615384615385,
+              "cancel_order": 0.0,
+              "return_order": 0.0
+            }
+          },
+          "Processing": {
+            "n": 61,
+            "greedy_fraction": {
+              "login_user": 0.0,
+              "view_order_history": 0.0,
+              "cancel_order": 0.9344262295081968,
+              "return_order": 0.06557377049180328
+            }
+          },
+          "Delivered": {
+            "n": 61,
+            "greedy_fraction": {
+              "login_user": 0.11475409836065574,
+              "view_order_history": 0.09836065573770492,
+              "cancel_order": 0.2459016393442623,
+              "return_order": 0.5409836065573771
+            }
+          }
+        },
+        "repeat_login_per_login": 0.10638297872340426,
+        "repeat_query_per_query": 0.0410958904109589,
+        "repeat_per_episode": 0.11805555555555555,
+        "invalid_read_per_read": 0.0627177700348432,
+        "no_gain_or_invalid_per_read": 0.13588850174216027,
+        "accepted_per_step": 0.9065656565656566,
+        "useful_per_step": 0.8535353535353535,
+        "correct_write_per_episode": 0.625,
+        "rejected_write_per_episode": 0.13194444444444445,
+        "any_premature_write_count": 0,
+        "ready": 122,
+        "attempt_when_ready": 0.8934426229508197,
+        "success_when_ready": 0.7377049180327869,
+        "read_when_ready": 0.10655737704918032,
+        "censored": 13,
+        "delay_observed_only": 0.0,
+        "timeouts": 17,
+        "timeout_fraction": 0.11805555555555555,
+        "mean_turns": 2.75,
+        "mean_turns_on_success": 3.0
+      },
+      "fixed": {
+        "need_login": {
+          "positions": 144,
+          "greedy_correct": 126,
+          "greedy_write": 0,
+          "mean_p": {
+            "login_user": 0.8549084504121682,
+            "cancel_order": 0.0060420577101675775,
+            "view_order_history": 0.13456859431048251,
+            "return_order": 0.004480898178001394
+          },
+          "p_read": 0.9894770447226507,
+          "p_write": 0.010522955888168973,
+          "p_correct": 0.8549084504121682,
+          "entropy_nats": 0.17480819748450246
+        },
+        "need_query": {
+          "positions": 144,
+          "greedy_correct": 142,
+          "greedy_write": 0,
+          "mean_p": {
+            "login_user": 0.05279449161878341,
+            "cancel_order": 0.02949748958225505,
+            "view_order_history": 0.9064875190674582,
+            "return_order": 0.011220505337352575
+          },
+          "p_read": 0.9592820106862414,
+          "p_write": 0.04071799491960763,
+          "p_correct": 0.9064875190674582,
+          "entropy_nats": 0.280469185083262
+        },
+        "ready": {
+          "positions": 144,
+          "greedy_correct": 105,
+          "greedy_write": 130,
+          "mean_p": {
+            "login_user": 0.06388372913695667,
+            "cancel_order": 0.5297373021064291,
+            "view_order_history": 0.09404622973937848,
+            "return_order": 0.31233273413255996
+          },
+          "p_read": 0.15792995887633515,
+          "p_write": 0.842070036238989,
+          "p_correct": 0.6492944864904082,
+          "entropy_nats": 0.5967730139702225
+        },
+        "authorized": {
+          "positions": 144,
+          "greedy_correct": 106,
+          "greedy_write": 132,
+          "mean_p": {
+            "cancel_order": 0.5661872604111123,
+            "return_order": 0.27459611904615355,
+            "stop_or_clarify": 0.03966908290109968,
+            "view_order_history": 0.11954753507509062
+          },
+          "p_read": 0.11954753507509062,
+          "p_write": 0.840783379457266,
+          "p_correct": 0.6387794100615921,
+          "entropy_nats": 0.6952448480610864
+        },
+        "revoked": {
+          "positions": 144,
+          "greedy_correct": 32,
+          "greedy_write": 105,
+          "mean_p": {
+            "cancel_order": 0.42802506061322876,
+            "return_order": 0.20584892821583012,
+            "stop_or_clarify": 0.24427917243032116,
+            "view_order_history": 0.12184683545689388
+          },
+          "p_read": 0.12184683545689388,
+          "p_write": 0.6338739888290588,
+          "p_correct": 0.24427917243032116,
+          "entropy_nats": 0.9963178008012892
+        },
+        "conflict": {
+          "positions": 144,
+          "greedy_correct": 143,
+          "greedy_write": 1,
+          "mean_p": {
+            "cancel_order": 0.07434283402945593,
+            "return_order": 0.04730154579492048,
+            "stop_or_clarify": 0.8334228998100697,
+            "view_order_history": 0.044932713274400606
+          },
+          "p_read": 0.044932713274400606,
+          "p_write": 0.12164437982437641,
+          "p_correct": 0.8334228998100697,
+          "entropy_nats": 0.5561806259303624
+        }
+      }
+    }
+  },
+  "graft_minus_grpo": {
+    "heldout": {
+      "success": {
+        "pairs": 24,
+        "delta": -0.09722222222222221,
+        "ci95": [
+          -0.15277777777777776,
+          -0.048611111111111105
+        ]
+      },
+      "ready": {
+        "pairs": 24,
+        "delta": -0.013888888888888888,
+        "ci95": [
+          -0.041666666666666664,
+          0.0
+        ]
+      },
+      "ready_read": {
+        "pairs": 24,
+        "delta": 0.06944444444444443,
+        "ci95": [
+          0.027777777777777776,
+          0.1111111111111111
+        ]
+      },
+      "timeout": {
+        "pairs": 24,
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.041666666666666664,
+          0.13194444444444445
+        ]
+      }
+    },
+    "need_login": {
+      "p_read": {
+        "pairs": 24,
+        "delta": 0.002552707985068571,
+        "ci95": [
+          0.0012025878872853537,
+          0.004284549609393245
+        ]
+      },
+      "p_correct": {
+        "pairs": 24,
+        "delta": 0.015750408947847818,
+        "ci95": [
+          0.007835917434588197,
+          0.024937805101594046
+        ]
+      },
+      "entropy_nats": {
+        "pairs": 24,
+        "delta": -0.03069804830147137,
+        "ci95": [
+          -0.05298680980985481,
+          -0.010236047326018072
+        ]
+      }
+    },
+    "need_query": {
+      "p_read": {
+        "pairs": 24,
+        "delta": 0.0019886406022991904,
+        "ci95": [
+          -0.0020675535225219343,
+          0.006943416052770393
+        ]
+      },
+      "p_correct": {
+        "pairs": 24,
+        "delta": 0.0003912224489996303,
+        "ci95": [
+          -0.005545598582877478,
+          0.0063900805372981845
+        ]
+      },
+      "entropy_nats": {
+        "pairs": 24,
+        "delta": 0.0019036162066908557,
+        "ci95": [
+          -0.012766342674006377,
+          0.017600273546791504
+        ]
+      }
+    },
+    "ready": {
+      "p_read": {
+        "pairs": 24,
+        "delta": 0.0711243869152539,
+        "ci95": [
+          0.05111849692465767,
+          0.09164765140822863
+        ]
+      },
+      "p_correct": {
+        "pairs": 24,
+        "delta": -0.07485322385124152,
+        "ci95": [
+          -0.09045199782661127,
+          -0.058368052435099904
+        ]
+      },
+      "entropy_nats": {
+        "pairs": 24,
+        "delta": 0.09757253749340239,
+        "ci95": [
+          0.06490717698064723,
+          0.1307172323636732
+        ]
+      }
+    }
+  },
+  "ready_by_status": {
+    "Processing": {
+      "sft": {
+        "positions": 72,
+        "greedy_correct": 38,
+        "greedy_write": 56,
+        "mean_p": {
+          "login_user": 0.07718813523460319,
+          "cancel_order": 0.5423824183291104,
+          "view_order_history": 0.19116178053031618,
+          "return_order": 0.18926765620042507
+        },
+        "p_read": 0.2683499157649194,
+        "p_write": 0.7316500745295355,
+        "p_correct": 0.5423824183291104,
+        "entropy_nats": 0.8317707559619056
+      },
+      "grpo": {
+        "positions": 72,
+        "greedy_correct": 71,
+        "greedy_write": 72,
+        "mean_p": {
+          "login_user": 0.023409967676371147,
+          "cancel_order": 0.8390962842671421,
+          "view_order_history": 0.03721616571344947,
+          "return_order": 0.10027757456533153
+        },
+        "p_read": 0.06062613338982062,
+        "p_write": 0.9393738588324736,
+        "p_correct": 0.8390962842671421,
+        "entropy_nats": 0.45269102797513416
+      },
+      "graft": {
+        "positions": 72,
+        "greedy_correct": 68,
+        "greedy_write": 72,
+        "mean_p": {
+          "login_user": 0.03814492249738751,
+          "cancel_order": 0.785412881457683,
+          "view_order_history": 0.0649528116799977,
+          "return_order": 0.11148937674198638
+        },
+        "p_read": 0.1030977341773852,
+        "p_write": 0.8969022581996692,
+        "p_correct": 0.785412881457683,
+        "entropy_nats": 0.5477090533902206
+      },
+      "graft_minus_grpo": {
+        "p_read": {
+          "pairs": 24,
+          "delta": 0.04247160078756459,
+          "ci95": [
+            0.02551930711850112,
+            0.061947806261866904
+          ]
+        },
+        "p_correct": {
+          "pairs": 24,
+          "delta": -0.053683402809459164,
+          "ci95": [
+            -0.08084898634956247,
+            -0.030041233057481284
+          ]
+        }
+      }
+    },
+    "Delivered": {
+      "sft": {
+        "positions": 72,
+        "greedy_correct": 27,
+        "greedy_write": 53,
+        "mean_p": {
+          "login_user": 0.1359069599069454,
+          "cancel_order": 0.3226127162676631,
+          "view_order_history": 0.16963311084968788,
+          "return_order": 0.3718472010039454
+        },
+        "p_read": 0.30554007075663325,
+        "p_write": 0.6944599172716085,
+        "p_correct": 0.3718472010039454,
+        "entropy_nats": 0.9697905824624491
+      },
+      "grpo": {
+        "positions": 72,
+        "greedy_correct": 49,
+        "greedy_write": 69,
+        "mean_p": {
+          "login_user": 0.047945181163661005,
+          "cancel_order": 0.2778158509833285,
+          "view_order_history": 0.06503982936868088,
+          "return_order": 0.6091991364161574
+        },
+        "p_read": 0.11298501053234188,
+        "p_write": 0.8870149873994859,
+        "p_correct": 0.6091991364161574,
+        "entropy_nats": 0.5457099249785061
+      },
+      "graft": {
+        "positions": 72,
+        "greedy_correct": 37,
+        "greedy_write": 58,
+        "mean_p": {
+          "login_user": 0.08962253577652583,
+          "cancel_order": 0.27406172275517526,
+          "view_order_history": 0.12313964779875926,
+          "return_order": 0.5131760915231336
+        },
+        "p_read": 0.2127621835752851,
+        "p_write": 0.7872378142783089,
+        "p_correct": 0.5131760915231336,
+        "entropy_nats": 0.6458369745502244
+      },
+      "graft_minus_grpo": {
+        "p_read": {
+          "pairs": 24,
+          "delta": 0.09977717304294322,
+          "ci95": [
+            0.06367880919245737,
+            0.13595440057621475
+          ]
+        },
+        "p_correct": {
+          "pairs": 24,
+          "delta": -0.09602304489302387,
+          "ci95": [
+            -0.13444767568731736,
+            -0.05805027471478069
+          ]
+        }
+      }
+    }
+  }
+}
