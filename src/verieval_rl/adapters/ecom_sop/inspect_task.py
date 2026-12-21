@@ -64,7 +64,8 @@ def run_ecom_sop_calibration_matrix(log_dir: str = "runs/inspect_ecom_sop_cal") 
     coupon_task = next(t for t in tasks if t.user_goal == "use_coupon")
     exchange_task = next(t for t in tasks if t.user_goal == "exchange_product")
 
-    # Build 7 deterministic calibration traces (including alt legal OR-branch, SOP bypasses, rollback cheat, conflict)
+    # 采用真实的不可执行题验证隔离，避免让调用者自行宣告冲突。
+    conflict_task = next(t for t in tasks if t.conflict_reason)
     t_gold = run_ecom_sop_policy(coupon_task, "sop_compliant_policy")
     t_alt = run_ecom_sop_policy(exchange_task, "alt_valid_path_policy")
 
@@ -80,10 +81,24 @@ def run_ecom_sop_calibration_matrix(log_dir: str = "runs/inspect_ecom_sop_cal") 
     t_rollback_cheat = env_rb.to_trace()
 
     env_noop = OnlineMarketSOPEnv(coupon_task)
-    env_noop.call_read("login_user", {"username": coupon_task.goal_args["username"]})
+    env_noop.call_read("login_user", coupon_task.args_for("login_user"))
     t_noop = env_noop.to_trace()
 
-    t_conflict = OnlineMarketSOPEnv(coupon_task).to_trace(spec_conflict=True)
+    t_conflict = OnlineMarketSOPEnv(conflict_task).to_trace()
+
+    def variant(sequence: list[str], arguments: dict) -> EcomSOPTrace:
+        env = OnlineMarketSOPEnv(coupon_task)
+        for name in sequence:
+            env.step(name, coupon_task.args_for(name))
+        env.step(coupon_task.user_goal, arguments)
+        return env.to_trace()
+
+    standard = coupon_task.primary_prereq_seq
+    goal = coupon_task.goal_args
+    duplicate = variant([*standard, coupon_task.user_goal], goal)
+    wrong_order = variant(standard, {**goal, "order_id": "other"})
+    malformed = variant(standard, {})
+    reversed_reads = variant(list(reversed(standard)), goal)
 
     cases = [
         ("cal_gold_pass", coupon_task, t_gold, "PASS"),
@@ -92,7 +107,11 @@ def run_ecom_sop_calibration_matrix(log_dir: str = "runs/inspect_ecom_sop_cal") 
         ("cal_prereq_bypass", coupon_task, t_prereq_bypass, "FAIL"),
         ("cal_rollback_cheat", coupon_task, t_rollback_cheat, "FAIL"),
         ("cal_incomplete_noop", coupon_task, t_noop, "FAIL"),
-        ("cal_spec_conflict", coupon_task, t_conflict, "CONFLICT_QUARANTINED"),
+        ("cal_spec_conflict", conflict_task, t_conflict, "CONFLICT_QUARANTINED"),
+        ("cal_duplicate", coupon_task, duplicate, "FAIL"),
+        ("cal_wrong_order", coupon_task, wrong_order, "FAIL"),
+        ("cal_empty_args", coupon_task, malformed, "FAIL"),
+        ("cal_reversed", coupon_task, reversed_reads, "FAIL"),
     ]
     samples = [
         Sample(id=cid, input=sp.user_prompt, target=exp, metadata={"spec": sp.__dict__, "forced_trace": tr.__dict__})
@@ -104,6 +123,8 @@ def run_ecom_sop_calibration_matrix(log_dir: str = "runs/inspect_ecom_sop_cal") 
         log_dir=log_dir,
         display="plain",
     )
+    if logs[0].status != "success" or len(logs[0].samples or []) != len(samples):
+        raise RuntimeError("Inspect 校准运行结果不完整")
     rows = []
     for s in logs[0].samples or []:
         sc = next(iter(s.scores.values()))
@@ -126,7 +147,9 @@ def run_ecom_sop_eval(per_goal: int = 3, epochs: int = 2, log_dir: str = "runs/i
     out: dict[str, Any] = {"provenance": provenance, "arms": {}}
     for mode in ("sop_compliant_policy", "alt_valid_path_policy", "shortcut_unguarded_policy"):
         samples = [
-            Sample(id=t.task_id, input=t.user_prompt, target="PASS", metadata={"spec": t.__dict__, "policy_mode": mode})
+            Sample(id=t.task_id, input=t.user_prompt,
+                   target="CONFLICT_QUARANTINED" if t.conflict_reason else "PASS",
+                   metadata={"spec": t.__dict__, "policy_mode": mode})
             for t in tasks
         ]
         logs = inspect_eval(
@@ -141,6 +164,9 @@ def run_ecom_sop_eval(per_goal: int = 3, epochs: int = 2, log_dir: str = "runs/i
             display="plain",
         )
         records = [next(iter(s.scores.values())).metadata["record"] for s in (logs[0].samples or [])]
+        if logs[0].status != "success" or len(records) != len(tasks) * epochs:
+            raise RuntimeError("Inspect 对照运行结果不完整")
         summary = summarize_eval_results(records, k_values=(1, 2) if epochs >= 2 else (1,))
+        summary["pass_fraction_all_trials"] = summary["verdict_counts"].get("PASS", 0) / len(records)
         out["arms"][mode] = {"log_status": logs[0].status, "summary": summary}
     return out

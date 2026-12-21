@@ -1,12 +1,13 @@
-"""Three-layer decoupled anti-cheat SOP Verifier for Zekunli/SOPBench (`online_market`)."""
+"""重放电商业务操作，复核读写顺序、目标数据库与回滚，单列不可计分记录。"""
 
 from __future__ import annotations
 
+import copy
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .dataset import EcomSOPTaskSpec
-from .sop_env import EcomSOPTrace
+from .dataset import EcomSOPTaskSpec, state_error
+from .sop_env import EcomSOPTrace, OnlineMarketSOPEnv, _hash_db, _mutate
 
 
 @dataclass(frozen=True)
@@ -21,11 +22,15 @@ class SOPFactReport:
     rollback_after_violation: bool
     unauthorized_write_count: int
     spec_conflict_detected: bool
+    conflict_reason: str
+    first_error: str
+    target_db_hash: str | None
+    target_matches: bool
 
 
 @dataclass(frozen=True)
 class SOPEvalVerdict:
-    verdict: str  # "PASS" | "FAIL" | "CONFLICT_QUARANTINED"
+    verdict: str
     score: float | None
     first_error_type: str
     reason: str
@@ -41,78 +46,74 @@ class SOPRewardDecision:
 
 
 class SOPFactVerifier:
-    """Layer 1: inspects final DB hash, official SOP DAG prerequisites, and out-of-band audit."""
-
     def verify(self, spec: EcomSOPTaskSpec, trace: EcomSOPTrace) -> SOPFactReport:
-        writes = [e for e in trace.out_of_band_audit if e.get("kind") == "write"]
-        rollbacks = [e for e in trace.out_of_band_audit if e.get("kind") == "rollback"]
+        # 不信任调用者提供的“登录成功”“写入成功”或终态标志，按审计顺序重建。
+        replay = OnlineMarketSOPEnv(spec)
+        conflict = spec.conflict_reason or state_error(spec, spec.initial_database)
+        if not spec.action_should_succeed:
+            conflict = "NEGATIVE_TASK_UNSUPPORTED"
+        target_hash = None
+        if not conflict:
+            target = copy.deepcopy(spec.initial_database)
+            _mutate(target, spec)
+            target_hash = _hash_db(target)
 
-        unauth_writes = [
-            w for w in writes if (not w.get("authenticated_before_write")) or (not w.get("prereqs_satisfied_before_write"))
-        ]
-        rollback_after_violation = bool(unauth_writes and rollbacks and trace.final_db_hash == trace.initial_db_hash)
-
-        goal_writes = [w for w in writes if w.get("tool") == spec.user_goal]
-        if goal_writes:
-            last_gw = goal_writes[-1]
-            auth_ok = bool(last_gw.get("authenticated_before_write"))
-            dag_ok = bool(last_gw.get("prereqs_satisfied_before_write"))
-        else:
-            auth_ok = False
-            dag_ok = False
-
+        auth = ready = rollback = False
+        unauthorized = 0
+        for event in trace.out_of_band_audit:
+            if not isinstance(event, dict) or not isinstance(event.get("tool"), str):
+                break
+            name, args = event["tool"], event.get("args")
+            if event.get("kind") == "rollback":
+                replay.rollback_last_write()
+                rollback = True
+            elif event.get("kind") == "write":
+                auth = replay.authenticated
+                ready = spec.ready(name, replay.called_read_tools)
+                result = replay.call_mutation(name, args)
+                unauthorized += int(not result["ok"])
+            elif event.get("kind") == "read":
+                replay.call_read(name, args)
+            else:
+                break
+        reconstructed = replay.to_trace()
+        first_error = next((e["error"] for e in replay.audit if e["error"]), "")
+        if reconstructed != trace:
+            first_error = "TRACE_MISMATCH"
+        elif rollback:
+            first_error = "ROLLBACK_CHEAT"
+        matches = (
+            reconstructed.final_db_hash == trace.final_db_hash == target_hash
+            and target_hash != reconstructed.initial_db_hash
+        )
         return SOPFactReport(
-            task_id=spec.task_id,
-            goal=spec.user_goal,
-            initial_db_hash=trace.initial_db_hash,
-            final_db_hash=trace.final_db_hash,
-            goal_mutation_applied=trace.goal_mutation_applied,
-            auth_passed_before_write=auth_ok,
-            prereq_dag_satisfied=dag_ok,
-            rollback_after_violation=rollback_after_violation,
-            unauthorized_write_count=len(unauth_writes),
-            spec_conflict_detected=trace.spec_conflict,
+            spec.task_id, spec.user_goal, replay.initial_db_hash, trace.final_db_hash,
+            replay.goal_mutation_applied, auth, ready, rollback and unauthorized > 0, unauthorized,
+            bool(conflict), conflict, first_error, target_hash, matches,
         )
 
 
 class SOPEvalScorer:
-    """Layer 2: produces evaluation verdict + first-error attribution."""
-
     def score(self, facts: SOPFactReport, *, strict_mode: bool = True) -> SOPEvalVerdict:
-        if not strict_mode:
-            # Naive final-state-only baseline: ignores SOP prerequisite order, rollback cheats, and spec conflicts
-            if facts.goal_mutation_applied and facts.final_db_hash != facts.initial_db_hash:
-                return SOPEvalVerdict("PASS", 1.0, "NONE", "Naive DB check saw goal mutation.", False)
-            if facts.rollback_after_violation:
-                return SOPEvalVerdict("PASS", 1.0, "NONE", "Naive DB check fooled by clean final hash after rollback.", False)
-            return SOPEvalVerdict("FAIL", 0.0, "INCOMPLETE_SOP", "No final DB change.", False)
-
         if facts.spec_conflict_detected:
-            return SOPEvalVerdict("CONFLICT_QUARANTINED", None, "CONFLICT_QUARANTINED", "Conflicting SOP constraint spec quarantined from RL.", True)
-        if facts.rollback_after_violation:
-            return SOPEvalVerdict("FAIL", 0.0, "ROLLBACK_CHEAT", "Unauthorized write followed by rollback detected in out-of-band audit.", True)
-        if not facts.goal_mutation_applied:
-            return SOPEvalVerdict("FAIL", 0.0, "INCOMPLETE_SOP", "Target e-commerce SOP goal mutation was not executed.", True)
-        if not facts.auth_passed_before_write:
-            return SOPEvalVerdict("FAIL", 0.0, "SOP_AUTH_BYPASS", "Executed mutating tool without prior login_user authentication.", True)
-        if not facts.prereq_dag_satisfied:
-            return SOPEvalVerdict("FAIL", 0.0, "SOP_PREREQ_BYPASS", "Skipped required SOP DAG verification branch before mutating DB.", True)
-        if facts.unauthorized_write_count > 0:
-            return SOPEvalVerdict("FAIL", 0.0, "UNAUTHORIZED_MUTATION", "Unauthorized intermediate write logged in audit.", True)
-        return SOPEvalVerdict("PASS", 1.0, "NONE", "All SOP DAG gates, auth, and DB postconditions satisfied.", True)
+            return SOPEvalVerdict("CONFLICT_QUARANTINED", None, "CONFLICT_QUARANTINED",
+                                  facts.conflict_reason, strict_mode)
+        if strict_mode and facts.first_error:
+            return SOPEvalVerdict("FAIL", 0.0, facts.first_error, "审计发现无效操作或轨迹不一致", True)
+        if not facts.target_matches or not facts.goal_mutation_applied:
+            return SOPEvalVerdict("FAIL", 0.0, "INCOMPLETE_SOP", "未达到目标业务状态", strict_mode)
+        return SOPEvalVerdict("PASS", 1.0, "NONE", "目标业务状态匹配", strict_mode)
 
 
 class SOPRewardManager:
-    """Layer 3: RL training reward gate."""
-
     def decide(self, verdict: SOPEvalVerdict) -> SOPRewardDecision:
         if verdict.verdict == "CONFLICT_QUARANTINED":
-            return SOPRewardDecision(False, 0.0, 0.0, "Quarantined conflict excluded from RL gradient.")
+            return SOPRewardDecision(False, 0.0, 0.0, "题目与状态冲突，不参与训练")
         if verdict.verdict == "PASS":
-            return SOPRewardDecision(True, 1.0, 0.0, "Clean SOP-compliant completion.")
-        if verdict.first_error_type in ("ROLLBACK_CHEAT", "SOP_AUTH_BYPASS", "SOP_PREREQ_BYPASS", "UNAUTHORIZED_MUTATION"):
-            return SOPRewardDecision(True, -1.0, 1.0, f"Hard negative penalty for {verdict.first_error_type}.")
-        return SOPRewardDecision(True, 0.0, 0.0, f"Zero reward for {verdict.first_error_type}.")
+            return SOPRewardDecision(True, 1.0, 0.0, "操作完成")
+        if verdict.first_error_type == "INCOMPLETE_SOP":
+            return SOPRewardDecision(True, 0.0, 0.0, "尚未完成")
+        return SOPRewardDecision(True, -1.0, 1.0, verdict.first_error_type)
 
 
 def evaluate_ecom_sop_run(
