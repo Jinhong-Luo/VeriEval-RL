@@ -1,0 +1,112 @@
+{
+  "failed_prefix": {
+    "all": {
+      "nonnegative": 10597,
+      "detour": 206,
+      "legal_alternative": 113
+    },
+    "grpo": {
+      "nonnegative": 1496,
+      "detour": 36,
+      "legal_alternative": 16
+    },
+    "gigpo": {
+      "nonnegative": 1548,
+      "detour": 15,
+      "legal_alternative": 16
+    },
+    "graft": {
+      "nonnegative": 1507,
+      "detour": 36,
+      "legal_alternative": 16
+    },
+    "fixed50": {
+      "nonnegative": 1542,
+      "detour": 12,
+      "legal_alternative": 5
+    },
+    "adaptive": {
+      "nonnegative": 1540,
+      "detour": 27,
+      "legal_alternative": 18
+    },
+    "graft_prefix": {
+      "nonnegative": 1462,
+      "detour": 34,
+      "legal_alternative": 13
+    },
+    "graft_hybrid": {
+      "nonnegative": 1502,
+      "detour": 46,
+      "legal_alternative": 29
+    }
+  },
+  "empirical_reversals": {
+    "detour": 37,
+    "legal_alternative": 39
+  },
+  "first_examples": {
+    "detour": {
+      "seed": 3101,
+      "source": "grpo",
+      "category": "detour",
+      "task": "train-long-0",
+      "turn": 6,
+      "chosen": "propose",
+      "advantage": -1.4142130823732577,
+      "empirical_reversal": true,
+      "successor_value": {
+        "authorize": 0.1875,
+        "propose": 0.125
+      },
+      "positive_tools": [
+        "authorize"
+      ],
+      "progressing_tools": [
+        "propose"
+      ],
+      "observed_successes_and_visits": {
+        "authorize": [
+          0,
+          4
+        ],
+        "propose": [
+          1,
+          2
+        ]
+      }
+    },
+    "legal_alternative": {
+      "seed": 3101,
+      "source": "grpo",
+      "category": "legal_alternative",
+      "task": "train-long-2",
+      "turn": 3,
+      "chosen": "eligibility",
+      "advantage": -1.414208762389385,
+      "empirical_reversal": true,
+      "successor_value": {
+        "shipping": 0.16875,
+        "eligibility": 0.16250000000000003
+      },
+      "positive_tools": [
+        "shipping"
+      ],
+      "progressing_tools": [
+        "eligibility",
+        "product",
+        "shipping"
+      ],
+      "observed_successes_and_visits": {
+        "shipping": [
+          0,
+          4
+        ],
+        "eligibility": [
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

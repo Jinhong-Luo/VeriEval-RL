@@ -27,3 +27,6 @@ def test_recheck_delay_and_censoring(monkeypatch):
             assert counts["read_when_ready"] == (kind != "withdrawal")
             assert counts["censored"] == (wait == 12 and kind != "withdrawal")
             assert counts["delay"] == (wait == 1 and kind != "withdrawal")
+            if kind == "direct":
+                # 查到状态后若不断重查直到超时，末三次均为查单。
+                assert counts["timeout_last_three_order"] == (wait == 12)

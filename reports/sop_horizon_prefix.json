@@ -1,0 +1,114 @@
+{
+  "failed_prefix": {
+    "all": {
+      "nonnegative": 2212,
+      "detour": 11,
+      "legal_alternative": 7
+    },
+    "grpo": {
+      "nonnegative": 313,
+      "legal_alternative": 1
+    },
+    "gigpo": {
+      "nonnegative": 321,
+      "detour": 4,
+      "legal_alternative": 1
+    },
+    "graft": {
+      "nonnegative": 305,
+      "legal_alternative": 1
+    },
+    "fixed50": {
+      "nonnegative": 318,
+      "detour": 3,
+      "legal_alternative": 1
+    },
+    "adaptive": {
+      "nonnegative": 323,
+      "detour": 2,
+      "legal_alternative": 1
+    },
+    "graft_prefix": {
+      "nonnegative": 316,
+      "detour": 1,
+      "legal_alternative": 1
+    },
+    "graft_hybrid": {
+      "nonnegative": 316,
+      "detour": 1,
+      "legal_alternative": 1
+    }
+  },
+  "empirical_reversals": {
+    "detour": 0,
+    "legal_alternative": 0
+  },
+  "first_examples": {
+    "detour": {
+      "seed": 3101,
+      "source": "gigpo",
+      "category": "detour",
+      "task": "train-short-6",
+      "turn": 2,
+      "chosen": "order",
+      "advantage": -0.9999999400000036,
+      "empirical_reversal": false,
+      "successor_value": {
+        "login": 0.3333333333333333,
+        "order": 0.0
+      },
+      "positive_tools": [
+        "login"
+      ],
+      "progressing_tools": [
+        "order"
+      ],
+      "observed_successes_and_visits": {
+        "login": [
+          1,
+          2
+        ],
+        "order": [
+          0,
+          2
+        ]
+      }
+    },
+    "legal_alternative": {
+      "seed": 3104,
+      "source": "grpo",
+      "category": "legal_alternative",
+      "task": "train-medium-0",
+      "turn": 3,
+      "chosen": "eligibility",
+      "advantage": -0.7071067661865479,
+      "empirical_reversal": false,
+      "successor_value": {
+        "cancel": 0.0,
+        "eligibility": 0.0,
+        "shipping": 1.0
+      },
+      "positive_tools": [
+        "shipping"
+      ],
+      "progressing_tools": [
+        "eligibility",
+        "shipping"
+      ],
+      "observed_successes_and_visits": {
+        "cancel": [
+          0,
+          1
+        ],
+        "eligibility": [
+          0,
+          1
+        ],
+        "shipping": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

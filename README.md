@@ -1,5 +1,7 @@
 # VeriEval-RL
 
+[Agentic RL experiments (中文实验报告)](docs/AGENTIC_RL.md) compare Qwen2.5-1.5B LoRA policies on synthetic retail workflows. The [three-turn replay](docs/SOP_CREDIT.md) and [paired decision probes](docs/SOP_BEHAVIOR.md) examine why fewer penalties on correct steps can coexist with lower task success. The [five-seed comparison](reports/sop_warm.md) covers 3–10 required actions, reversible mistakes and changes in authorization. These experiments use a constrained four-option policy.
+
 [Full English retail evaluation](docs/TAU_RETAIL_FULL.md) runs all 114 Sierra τ-Bench v2.0.0 retail base tasks once with Hunyuan 4 Flash. The [official metrics](reports/tau_retail_summary.json) and [independent replay](reports/tau_retail_audit.json) use the same frozen conversations. This is a separate evaluation from the Qwen LoRA experiment.
 
 [E-commerce SOP experiments](docs/BENCHMARK_ECOM_SOP_RL.md) cover the [corrected six-goal replay](reports/ecom_sop_eval.json) and a three-seed comparison of GRPO and GRAFT with Qwen2.5-1.5B LoRA. Each policy chooses a tool for up to three turns on paired synthetic orders. The environment binds the arguments.
@@ -54,6 +56,8 @@ RetailOps-Agent (read-only SQLite Store + Domain + tau2-bench zh tasks)
 - Upstream `verl` `compute_policy_loss_vanilla`: `obs_grad_max_abs=0.0`, `obs_perturbation_loss_delta=0.0`, `act_grad_l2_norm=0.088388`.
 
 ### 3. `GRPO` vs `GiGPO` vs `GRAFT` Controlled Comparison (`reports/graft_comparison.json`)
+
+This earlier diagnostic uses hand-built branches and the legacy estimator. For the exact Bellman solver used in the SOP training runs, see the [weighting and graph GAE audit](docs/SOP_PAPERS.md).
 
 | Regime | Algorithm | Merge Rate | Non-Zero Coverage | Good-Prefix False Punish ↓ | Bad-Step Recall ↑ | Bad < Good Prefix ↑ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

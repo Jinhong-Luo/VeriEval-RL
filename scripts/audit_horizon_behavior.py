@@ -40,6 +40,10 @@ def audit(case, row):
     check(digest(env.result()) == digest(row), "测试结果")
     counts["correct_write"] += bool(row["pass"] and row["mutation"])
     counts["timeout"] += row["error"] == "timeout"
+    if row["error"] == "timeout":
+        tail = [a for a, _ in env.history[-3:]]
+        if len(set(tail)) == 1:
+            counts[f"timeout_last_three_{tail[0]}"] += 1
     counts["correct_stop"] += row["pass"] and not row["mutation"]
     counts["censored"] += ready is not None and not counts["written"]
     return counts
