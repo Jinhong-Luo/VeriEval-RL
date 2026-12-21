@@ -1,0 +1,14 @@
+{
+  "cases": 16,
+  "errors": {},
+  "expected_routes": {
+    "CHECK_PLATFORM": 3,
+    "CHECK_TRACKING": 1,
+    "MANUAL": 6,
+    "PLATFORM_SUPPORT": 1,
+    "SELLER_REVIEW_2D": 3,
+    "SELLER_REVIEW_4D": 2
+  },
+  "passed": 16,
+  "scope": "US delay / synthetic contract tests"
+}

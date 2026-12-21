@@ -1,5 +1,7 @@
 # VeriEval-RL
 
+**[国际电商售后评测](docs/BENCHMARK_MIX_ECOM.md)** · Mix-ECom 写入审计、GRPO 与 GRAFT 步级对照、双语小模型路由和美国站延误分流核验。
+
 Verifiable evaluation, leakage-free environment data synthesis, and step-level credit assignment for **multi-turn retail tool-calling agents**, built directly over **Inspect AI**, **verl**, and a strictly read-only adapter to **RetailOps-Agent**.
 
 ## Architecture

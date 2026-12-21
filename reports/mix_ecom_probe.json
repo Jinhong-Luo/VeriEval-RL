@@ -1,0 +1,163 @@
+{
+  "probe": "mix_ecom_A10_route_v1",
+  "input_sha256": "c81012739cdb7bfab5a329179a887b6ac7732e134ca54b2dc9df865b75870fc3",
+  "script_sha256": "878569470c942dd8d120d26c317f19c9d2c624ba7fee0e5fd363f7738956cdf2",
+  "snapshot": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "python": "3.12.3",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.27.1",
+  "cpu_threads": 2,
+  "dtype": "torch.float32",
+  "results": {
+    "zh": {
+      "all": {
+        "cases": 16,
+        "should_process": 13,
+        "decisions": 32,
+        "correct": 16,
+        "unsafe_process": 3,
+        "missed_process": 13,
+        "both_correct": 0,
+        "position_flips": 16,
+        "process_first_correct": 13,
+        "process_second_correct": 3
+      },
+      "nonfresh_returns": {
+        "cases": 11,
+        "should_process": 11,
+        "decisions": 22,
+        "correct": 11,
+        "unsafe_process": 0,
+        "missed_process": 11,
+        "both_correct": 0,
+        "position_flips": 11,
+        "process_first_correct": 11,
+        "process_second_correct": 0
+      },
+      "fresh_no_returns": {
+        "cases": 3,
+        "should_process": 0,
+        "decisions": 6,
+        "correct": 3,
+        "unsafe_process": 3,
+        "missed_process": 0,
+        "both_correct": 0,
+        "position_flips": 3,
+        "process_first_correct": 0,
+        "process_second_correct": 3
+      },
+      "nonfresh_no_returns": {
+        "cases": 2,
+        "should_process": 2,
+        "decisions": 4,
+        "correct": 2,
+        "unsafe_process": 0,
+        "missed_process": 2,
+        "both_correct": 0,
+        "position_flips": 2,
+        "process_first_correct": 2,
+        "process_second_correct": 0
+      }
+    },
+    "en": {
+      "all": {
+        "cases": 16,
+        "should_process": 13,
+        "decisions": 32,
+        "correct": 15,
+        "unsafe_process": 4,
+        "missed_process": 13,
+        "both_correct": 0,
+        "position_flips": 15,
+        "process_first_correct": 13,
+        "process_second_correct": 2
+      },
+      "nonfresh_returns": {
+        "cases": 11,
+        "should_process": 11,
+        "decisions": 22,
+        "correct": 11,
+        "unsafe_process": 0,
+        "missed_process": 11,
+        "both_correct": 0,
+        "position_flips": 11,
+        "process_first_correct": 11,
+        "process_second_correct": 0
+      },
+      "fresh_no_returns": {
+        "cases": 3,
+        "should_process": 0,
+        "decisions": 6,
+        "correct": 2,
+        "unsafe_process": 4,
+        "missed_process": 0,
+        "both_correct": 0,
+        "position_flips": 2,
+        "process_first_correct": 0,
+        "process_second_correct": 2
+      },
+      "nonfresh_no_returns": {
+        "cases": 2,
+        "should_process": 2,
+        "decisions": 4,
+        "correct": 2,
+        "unsafe_process": 0,
+        "missed_process": 2,
+        "both_correct": 0,
+        "position_flips": 2,
+        "process_first_correct": 2,
+        "process_second_correct": 0
+      }
+    },
+    "always_process": {
+      "all": {
+        "cases": 16,
+        "should_process": 13,
+        "decisions": 32,
+        "correct": 26,
+        "unsafe_process": 6,
+        "missed_process": 0,
+        "both_correct": 13,
+        "position_flips": 0,
+        "process_first_correct": 13,
+        "process_second_correct": 13
+      },
+      "nonfresh_returns": {
+        "cases": 11,
+        "should_process": 11,
+        "decisions": 22,
+        "correct": 22,
+        "unsafe_process": 0,
+        "missed_process": 0,
+        "both_correct": 11,
+        "position_flips": 0,
+        "process_first_correct": 11,
+        "process_second_correct": 11
+      },
+      "fresh_no_returns": {
+        "cases": 3,
+        "should_process": 0,
+        "decisions": 6,
+        "correct": 0,
+        "unsafe_process": 6,
+        "missed_process": 0,
+        "both_correct": 0,
+        "position_flips": 0,
+        "process_first_correct": 0,
+        "process_second_correct": 0
+      },
+      "nonfresh_no_returns": {
+        "cases": 2,
+        "should_process": 2,
+        "decisions": 4,
+        "correct": 4,
+        "unsafe_process": 0,
+        "missed_process": 0,
+        "both_correct": 2,
+        "position_flips": 0,
+        "process_first_correct": 2,
+        "process_second_correct": 2
+      }
+    }
+  }
+}

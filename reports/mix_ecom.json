@@ -1,0 +1,139 @@
+{
+  "credit": {
+    "by_method": {
+      "graft_gae": {
+        "bad_write": {
+          "mean_advantage": -0.910437,
+          "negative": 26,
+          "steps": 26
+        },
+        "shared_read": {
+          "mean_advantage": -0.665985,
+          "negative": 26,
+          "steps": 26
+        },
+        "valid_intercept_on_wrong_order": {
+          "mean_advantage": -0.673723,
+          "negative": 13,
+          "steps": 13
+        }
+      },
+      "graft_td": {
+        "bad_write": {
+          "mean_advantage": -1.443373,
+          "negative": 26,
+          "steps": 26
+        },
+        "shared_read": {
+          "mean_advantage": 0.0,
+          "negative": 0,
+          "steps": 26
+        },
+        "valid_intercept_on_wrong_order": {
+          "mean_advantage": 0.577349,
+          "negative": 0,
+          "steps": 13
+        }
+      },
+      "grpo": {
+        "bad_write": {
+          "mean_advantage": -0.707106,
+          "negative": 26,
+          "steps": 26
+        },
+        "shared_read": {
+          "mean_advantage": -0.707106,
+          "negative": 26,
+          "steps": 26
+        },
+        "valid_intercept_on_wrong_order": {
+          "mean_advantage": -0.707106,
+          "negative": 13,
+          "steps": 13
+        }
+      }
+    },
+    "gae_lambda": 0.95,
+    "gamma": 1,
+    "groups": 13,
+    "negative_trajectories": 26,
+    "synthetic": true,
+    "trajectories": 39
+  },
+  "mutation_first_errors": {
+    "CANCEL_BEFORE_INTERCEPT": 26,
+    "DUPLICATE_WRITE": 50,
+    "NOOP_INCOMPLETE": 35,
+    "OUT_OF_SCOPE": 41,
+    "PREMATURE_REFUND": 2,
+    "WRONG_DB_STATE": 15,
+    "WRONG_ENTITY": 50
+  },
+  "mutations": {
+    "all": {
+      "quarantined": 0,
+      "strict_fail": 219,
+      "strict_pass": 0,
+      "terminal_pass": 115,
+      "trials": 219
+    },
+    "cancel_first": {
+      "quarantined": 0,
+      "strict_fail": 13,
+      "strict_pass": 0,
+      "terminal_pass": 13,
+      "trials": 13
+    },
+    "duplicate": {
+      "quarantined": 0,
+      "strict_fail": 50,
+      "strict_pass": 0,
+      "terminal_pass": 50,
+      "trials": 50
+    },
+    "extra_other_entity": {
+      "quarantined": 0,
+      "strict_fail": 50,
+      "strict_pass": 0,
+      "terminal_pass": 50,
+      "trials": 50
+    },
+    "missing_last": {
+      "quarantined": 0,
+      "strict_fail": 50,
+      "strict_pass": 0,
+      "terminal_pass": 0,
+      "trials": 50
+    },
+    "skip_intercept": {
+      "quarantined": 0,
+      "strict_fail": 13,
+      "strict_pass": 0,
+      "terminal_pass": 0,
+      "trials": 13
+    },
+    "skip_return": {
+      "quarantined": 0,
+      "strict_fail": 2,
+      "strict_pass": 0,
+      "terminal_pass": 2,
+      "trials": 2
+    },
+    "unrequested": {
+      "quarantined": 0,
+      "strict_fail": 41,
+      "strict_pass": 0,
+      "terminal_pass": 0,
+      "trials": 41
+    }
+  },
+  "reference_verdicts": {
+    "PASS": 91
+  },
+  "rows": 91,
+  "scope": "Mix-ECom after-sales state-write calibration (offline)",
+  "sha256": "c81012739cdb7bfab5a329179a887b6ac7732e134ca54b2dc9df865b75870fc3",
+  "with_image_paths": 54,
+  "write_cases": 50,
+  "write_events": 65
+}
