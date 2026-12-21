@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 803" font-family="Arial, Microsoft YaHei, sans-serif" fill="#162d45">
+<title>Recovery demonstrations versus standard demonstrations</title>
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="38" y="42" fill="#162d45" font-size="24" text-anchor="start">Recovery from tool errors in long-horizon tasks</text>
+<text x="38" y="72" fill="#465e73" font-size="16" text-anchor="start">Repair minus clean, in percentage points (pp). Positive values favor training with correction examples.</text>
+<text x="38" y="106" fill="#465e73" font-size="14" text-anchor="start">Policy</text>
+<text x="207" y="106" fill="#465e73" font-size="14" text-anchor="middle">Clean</text>
+<text x="290" y="106" fill="#465e73" font-size="14" text-anchor="middle">Repair</text>
+<text x="788" y="106" fill="#465e73" font-size="14" text-anchor="end">Δ (pp)</text>
+<text x="890" y="106" fill="#465e73" font-size="14" text-anchor="middle">95% interval (pp)</text>
+<text x="353.0" y="106" fill="#465e73" font-size="14" text-anchor="middle">−40</text>
+<text x="438.0" y="106" fill="#465e73" font-size="14" text-anchor="middle">−20</text>
+<text x="523.0" y="106" fill="#465e73" font-size="14" text-anchor="middle">0</text>
+<text x="608.0" y="106" fill="#465e73" font-size="14" text-anchor="middle">+20</text>
+<text x="693.0" y="106" fill="#465e73" font-size="14" text-anchor="middle">+40</text>
+<rect x="34" y="122" width="932" height="33" fill="#eaf0f5"/>
+<rect x="34" y="122" width="4" height="33" fill="#155c9b"/>
+<text x="47" y="144" fill="#155c9b" font-size="16" text-anchor="start">Task completed without intervention</text>
+<text x="953" y="144" fill="#465e73" font-size="14" text-anchor="end">8 tasks × 5 seeds</text>
+<rect x="352.5" y="159" width="1" height="132" fill="#d8e1e9"/>
+<rect x="437.5" y="159" width="1" height="132" fill="#d8e1e9"/>
+<rect x="522.5" y="159" width="1" height="132" fill="#657d92"/>
+<rect x="607.5" y="159" width="1" height="132" fill="#d8e1e9"/>
+<rect x="692.5" y="159" width="1" height="132" fill="#d8e1e9"/>
+<text x="38" y="180" fill="#162d45" font-size="15" text-anchor="start">SFT</text>
+<text x="207" y="180" fill="#162d45" font-size="15" text-anchor="middle">4/40</text>
+<text x="290" y="180" fill="#162d45" font-size="15" text-anchor="middle">5/40</text>
+<text x="788" y="180" fill="#155c9b" font-size="16" text-anchor="end">+2.5</text>
+<text x="890" y="180" fill="#162d45" font-size="15" text-anchor="middle">[−10.0, +15.0]</text>
+<g stroke="#155c9b" aria-label="natural sft"><path d="M480.5 175H586.75 M480.5 170v10 M586.75 170v10" stroke-width="2.5" fill="none"/><circle cx="533.62" cy="175" r="5.5" fill="#155c9b" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="214" fill="#162d45" font-size="15" text-anchor="start">GRPO</text>
+<text x="207" y="214" fill="#162d45" font-size="15" text-anchor="middle">2/40</text>
+<text x="290" y="214" fill="#162d45" font-size="15" text-anchor="middle">5/40</text>
+<text x="788" y="214" fill="#155c9b" font-size="16" text-anchor="end">+7.5</text>
+<text x="890" y="214" fill="#162d45" font-size="15" text-anchor="middle">[−5.0, +25.0]</text>
+<g stroke="#155c9b" aria-label="natural grpo"><path d="M501.75 209H629.25 M501.75 204v10 M629.25 204v10" stroke-width="2.5" fill="none"/><circle cx="554.88" cy="209" r="5.5" fill="#155c9b" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="248" fill="#162d45" font-size="15" text-anchor="start">GRAFT (hybrid)</text>
+<text x="207" y="248" fill="#162d45" font-size="15" text-anchor="middle">3/40</text>
+<text x="290" y="248" fill="#162d45" font-size="15" text-anchor="middle">6/40</text>
+<text x="788" y="248" fill="#155c9b" font-size="16" text-anchor="end">+7.5</text>
+<text x="890" y="248" fill="#162d45" font-size="15" text-anchor="middle">[−5.0, +25.0]</text>
+<g stroke="#155c9b" aria-label="natural graft_hybrid"><path d="M501.75 243H629.25 M501.75 238v10 M629.25 238v10" stroke-width="2.5" fill="none"/><circle cx="554.88" cy="243" r="5.5" fill="#155c9b" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="282" fill="#162d45" font-size="15" text-anchor="start">Adaptive mix</text>
+<text x="207" y="282" fill="#162d45" font-size="15" text-anchor="middle">4/40</text>
+<text x="290" y="282" fill="#162d45" font-size="15" text-anchor="middle">5/40</text>
+<text x="788" y="282" fill="#155c9b" font-size="16" text-anchor="end">+2.5</text>
+<text x="890" y="282" fill="#162d45" font-size="15" text-anchor="middle">[0.0, +15.0]</text>
+<g stroke="#155c9b" aria-label="natural adaptive"><path d="M523.0 277H586.75 M523.0 272v10 M586.75 272v10" stroke-width="2.5" fill="none"/><circle cx="533.62" cy="277" r="5.5" fill="#155c9b" stroke="white" stroke-width="1.5"/></g>
+<rect x="34" y="307" width="932" height="33" fill="#eaf0f5"/>
+<rect x="34" y="307" width="4" height="33" fill="#007362"/>
+<text x="47" y="329" fill="#007362" font-size="16" text-anchor="start">Next action advanced the task after one forced error</text>
+<text x="953" y="329" fill="#465e73" font-size="14" text-anchor="end">8 tasks × 5 seeds × 5 error positions</text>
+<rect x="352.5" y="344" width="1" height="132" fill="#d8e1e9"/>
+<rect x="437.5" y="344" width="1" height="132" fill="#d8e1e9"/>
+<rect x="522.5" y="344" width="1" height="132" fill="#657d92"/>
+<rect x="607.5" y="344" width="1" height="132" fill="#d8e1e9"/>
+<rect x="692.5" y="344" width="1" height="132" fill="#d8e1e9"/>
+<text x="38" y="365" fill="#162d45" font-size="15" text-anchor="start">SFT</text>
+<text x="207" y="365" fill="#162d45" font-size="15" text-anchor="middle">113/200</text>
+<text x="290" y="365" fill="#162d45" font-size="15" text-anchor="middle">153/200</text>
+<text x="788" y="365" fill="#007362" font-size="16" text-anchor="end">+20.0</text>
+<text x="890" y="365" fill="#162d45" font-size="15" text-anchor="middle">[+10.5, +30.0]</text>
+<g stroke="#007362" aria-label="next_progress sft"><path d="M567.62 360H650.5 M567.62 355v10 M650.5 355v10" stroke-width="2.5" fill="none"/><circle cx="608.0" cy="360" r="5.5" fill="#007362" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="399" fill="#162d45" font-size="15" text-anchor="start">GRPO</text>
+<text x="207" y="399" fill="#162d45" font-size="15" text-anchor="middle">118/200</text>
+<text x="290" y="399" fill="#162d45" font-size="15" text-anchor="middle">164/200</text>
+<text x="788" y="399" fill="#007362" font-size="16" text-anchor="end">+23.0</text>
+<text x="890" y="399" fill="#162d45" font-size="15" text-anchor="middle">[+12.5, +33.5]</text>
+<g stroke="#007362" aria-label="next_progress grpo"><path d="M576.12 394H665.38 M576.12 389v10 M665.38 389v10" stroke-width="2.5" fill="none"/><circle cx="620.75" cy="394" r="5.5" fill="#007362" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="433" fill="#162d45" font-size="15" text-anchor="start">GRAFT (hybrid)</text>
+<text x="207" y="433" fill="#162d45" font-size="15" text-anchor="middle">115/200</text>
+<text x="290" y="433" fill="#162d45" font-size="15" text-anchor="middle">160/200</text>
+<text x="788" y="433" fill="#007362" font-size="16" text-anchor="end">+22.5</text>
+<text x="890" y="433" fill="#162d45" font-size="15" text-anchor="middle">[+12.5, +33.0]</text>
+<g stroke="#007362" aria-label="next_progress graft_hybrid"><path d="M576.12 428H663.25 M576.12 423v10 M663.25 423v10" stroke-width="2.5" fill="none"/><circle cx="618.62" cy="428" r="5.5" fill="#007362" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="467" fill="#162d45" font-size="15" text-anchor="start">Adaptive mix</text>
+<text x="207" y="467" fill="#162d45" font-size="15" text-anchor="middle">118/200</text>
+<text x="290" y="467" fill="#162d45" font-size="15" text-anchor="middle">158/200</text>
+<text x="788" y="467" fill="#007362" font-size="16" text-anchor="end">+20.0</text>
+<text x="890" y="467" fill="#162d45" font-size="15" text-anchor="middle">[+9.0, +32.0]</text>
+<g stroke="#007362" aria-label="next_progress adaptive"><path d="M561.25 462H659.0 M561.25 457v10 M659.0 457v10" stroke-width="2.5" fill="none"/><circle cx="608.0" cy="462" r="5.5" fill="#007362" stroke="white" stroke-width="1.5"/></g>
+<rect x="34" y="492" width="932" height="33" fill="#eaf0f5"/>
+<rect x="34" y="492" width="4" height="33" fill="#73489c"/>
+<text x="47" y="514" fill="#73489c" font-size="16" text-anchor="start">Task completed after one forced error</text>
+<text x="953" y="514" fill="#465e73" font-size="14" text-anchor="end">8 tasks × 5 seeds × 5 error positions</text>
+<rect x="352.5" y="529" width="1" height="132" fill="#d8e1e9"/>
+<rect x="437.5" y="529" width="1" height="132" fill="#d8e1e9"/>
+<rect x="522.5" y="529" width="1" height="132" fill="#657d92"/>
+<rect x="607.5" y="529" width="1" height="132" fill="#d8e1e9"/>
+<rect x="692.5" y="529" width="1" height="132" fill="#d8e1e9"/>
+<text x="38" y="550" fill="#162d45" font-size="15" text-anchor="start">SFT</text>
+<text x="207" y="550" fill="#162d45" font-size="15" text-anchor="middle">25/200</text>
+<text x="290" y="550" fill="#162d45" font-size="15" text-anchor="middle">43/200</text>
+<text x="788" y="550" fill="#73489c" font-size="16" text-anchor="end">+9.0</text>
+<text x="890" y="550" fill="#162d45" font-size="15" text-anchor="middle">[0.0, +24.0]</text>
+<g stroke="#73489c" aria-label="passed sft"><path d="M523.0 545H625.0 M523.0 540v10 M625.0 540v10" stroke-width="2.5" fill="none"/><circle cx="561.25" cy="545" r="5.5" fill="#73489c" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="584" fill="#162d45" font-size="15" text-anchor="start">GRPO</text>
+<text x="207" y="584" fill="#162d45" font-size="15" text-anchor="middle">16/200</text>
+<text x="290" y="584" fill="#162d45" font-size="15" text-anchor="middle">40/200</text>
+<text x="788" y="584" fill="#73489c" font-size="16" text-anchor="end">+12.0</text>
+<text x="890" y="584" fill="#162d45" font-size="15" text-anchor="middle">[−0.5, +32.0]</text>
+<g stroke="#73489c" aria-label="passed grpo"><path d="M520.88 579H659.0 M520.88 574v10 M659.0 574v10" stroke-width="2.5" fill="none"/><circle cx="574.0" cy="579" r="5.5" fill="#73489c" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="618" fill="#162d45" font-size="15" text-anchor="start">GRAFT (hybrid)</text>
+<text x="207" y="618" fill="#162d45" font-size="15" text-anchor="middle">15/200</text>
+<text x="290" y="618" fill="#162d45" font-size="15" text-anchor="middle">38/200</text>
+<text x="788" y="618" fill="#73489c" font-size="16" text-anchor="end">+11.5</text>
+<text x="890" y="618" fill="#162d45" font-size="15" text-anchor="middle">[−0.5, +34.5]</text>
+<g stroke="#73489c" aria-label="passed graft_hybrid"><path d="M520.88 613H669.68 M520.88 608v10 M669.68 608v10" stroke-width="2.5" fill="none"/><circle cx="571.88" cy="613" r="5.5" fill="#73489c" stroke="white" stroke-width="1.5"/></g>
+<text x="38" y="652" fill="#162d45" font-size="15" text-anchor="start">Adaptive mix</text>
+<text x="207" y="652" fill="#162d45" font-size="15" text-anchor="middle">16/200</text>
+<text x="290" y="652" fill="#162d45" font-size="15" text-anchor="middle">34/200</text>
+<text x="788" y="652" fill="#73489c" font-size="16" text-anchor="end">+9.0</text>
+<text x="890" y="652" fill="#162d45" font-size="15" text-anchor="middle">[0.0, +28.0]</text>
+<g stroke="#73489c" aria-label="passed adaptive"><path d="M523.0 647H642.0 M523.0 642v10 M642.0 642v10" stroke-width="2.5" fill="none"/><circle cx="561.25" cy="647" r="5.5" fill="#73489c" stroke="white" stroke-width="1.5"/></g>
+<rect x="36" y="687" width="928" height="1" fill="#d8e1e9"/>
+<text x="38" y="714" fill="#465e73" font-size="14" text-anchor="start">Dots show paired differences. Lines show 95% bootstrap intervals from 5,000 draws of tasks and seeds.</text>
+<text x="38" y="738" fill="#465e73" font-size="14" text-anchor="start">Both groups see feedback after a repeated or invalid action. Clean uses standard demonstrations only.</text>
+<text x="38" y="762" fill="#465e73" font-size="14" text-anchor="start">Forced errors cover three repeated checks, one premature authorization and one repeated proposal per order.</text>
+<text x="38" y="785" fill="#465e73" font-size="14" text-anchor="start">The five positions stay together when resampling. Counts refer to evaluations of the same eight synthetic orders.</text>
+</svg>

@@ -141,7 +141,8 @@ def paired(outcomes, draws):
         bs = sorted(a-b for a, b in zip(samples[arm][tier], samples[ref][tier], strict=True))
         return dict(delta=delta, ci95=[bs[int(.025*draws)], bs[int(.975*draws)]])
 
-    return {a: {ref: {t: compare(a, ref, t) for t in (*TIERS, "all")} for ref in ("grpo", "graft")}
+    refs = ("grpo", "graft" if "graft" in outcomes else "graft_hybrid")
+    return {a: {ref: {t: compare(a, ref, t) for t in (*TIERS, "all")} for ref in refs}
             for a in outcomes}
 
 
@@ -186,8 +187,19 @@ def summarize(root, draws=5000):
                     run["peak_mib"] = max(run["peak_mib"], warm["peak_mib"])
                     run["updates"] += n
                     run["loss"] = [u["loss"] for u in warm["curve"]] + run["loss"]
+                    if "recovery" in manifest:
+                        check(digest(warm) == audit["warm_sha256"], "复核后的监督记录发生变化")
+                        run.update(labels=warm["labels"] + info["labels"],
+                                   input_tokens=warm["input_tokens"] + info["input_tokens"],
+                                   pre_sft=warm["initial"])
             runs[str(seed)] = run
         training = train_stats([b for group in records for b in group], breakdown=True) if records else {}
+        if records and "recovery" in manifest:
+            values = [a for group in records for _, batch in group for r in batch for a in r["advantages"]]
+            pos = sum(a > 1e-7 for a in values)
+            neg = sum(a < -1e-7 for a in values)
+            check(pos + neg == training["signal"] and len(values) == training["steps"], "动作优势计数")
+            training["signs"] = dict(positive=pos, negative=neg, zero=len(values)-pos-neg)
         training.update(seconds=sum(r["seconds"] for r in runs.values()),
                         peak_mib=max(r["peak_mib"] for r in runs.values()),
                         updates=sum(r["updates"] for r in runs.values()))

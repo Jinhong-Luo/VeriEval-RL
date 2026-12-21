@@ -1,0 +1,368 @@
+{
+  "source": [
+    "16b892b7e74339e43c7b483964968e861097fb7b478f3258b1340a41bde7cada",
+    "ad6f2a2c113503853b9f8881f91c1e9a7626026fc299d4cd88f5b520d60e212e"
+  ],
+  "seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105
+  ],
+  "tasks": [
+    "test-long-0",
+    "test-long-1",
+    "test-long-2",
+    "test-long-3",
+    "test-long-4",
+    "test-long-5",
+    "test-long-6",
+    "test-long-7"
+  ],
+  "bootstrap": {
+    "seed": 7201,
+    "draws": 5000
+  },
+  "arms": {
+    "sft": {
+      "clean_to_repair": {
+        "timeout": {
+          "timeout": 25,
+          "pass": 2,
+          "wrong_write": 8,
+          "prerequisite": 1
+        },
+        "pass": {
+          "pass": 3,
+          "unauthorized": 1
+        }
+      },
+      "wrong_write": {
+        "clean": {},
+        "repair": {
+          "return_instead_of_cancel": 3,
+          "cancel_instead_of_return": 5
+        }
+      },
+      "repair_minus_clean": {
+        "pass": {
+          "clean": 4,
+          "repair": 5,
+          "delta": 0.025,
+          "ci95": [
+            -0.09999999999999999,
+            0.15000000000000002
+          ]
+        },
+        "timeout": {
+          "clean": 36,
+          "repair": 25,
+          "delta": -0.275,
+          "ci95": [
+            -0.575,
+            -0.05
+          ]
+        },
+        "wrong_write": {
+          "clean": 0,
+          "repair": 8,
+          "delta": 0.2,
+          "ci95": [
+            0.0,
+            0.5
+          ]
+        },
+        "unauthorized": {
+          "clean": 0,
+          "repair": 1,
+          "delta": 0.025,
+          "ci95": [
+            0.0,
+            0.15
+          ]
+        },
+        "prerequisite": {
+          "clean": 0,
+          "repair": 1,
+          "delta": 0.025,
+          "ci95": [
+            0.0,
+            0.15
+          ]
+        },
+        "early_stop": {
+          "clean": 0,
+          "repair": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "grpo": {
+      "clean_to_repair": {
+        "timeout": {
+          "timeout": 19,
+          "pass": 3,
+          "wrong_write": 7,
+          "prerequisite": 1,
+          "early_stop": 1
+        },
+        "unauthorized": {
+          "unauthorized": 1,
+          "pass": 1
+        },
+        "pass": {
+          "unauthorized": 1,
+          "pass": 1
+        },
+        "wrong_write": {
+          "wrong_write": 3
+        },
+        "prerequisite": {
+          "prerequisite": 1,
+          "timeout": 1
+        }
+      },
+      "wrong_write": {
+        "clean": {
+          "return_instead_of_cancel": 1,
+          "cancel_instead_of_return": 2
+        },
+        "repair": {
+          "return_instead_of_cancel": 2,
+          "cancel_instead_of_return": 8
+        }
+      },
+      "repair_minus_clean": {
+        "pass": {
+          "clean": 2,
+          "repair": 5,
+          "delta": 0.075,
+          "ci95": [
+            -0.05,
+            0.25
+          ]
+        },
+        "timeout": {
+          "clean": 31,
+          "repair": 20,
+          "delta": -0.275,
+          "ci95": [
+            -0.55,
+            -1.3877787807814457e-17
+          ]
+        },
+        "wrong_write": {
+          "clean": 3,
+          "repair": 10,
+          "delta": 0.175,
+          "ci95": [
+            0.0,
+            0.425
+          ]
+        },
+        "unauthorized": {
+          "clean": 2,
+          "repair": 2,
+          "delta": 0.0,
+          "ci95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "prerequisite": {
+          "clean": 2,
+          "repair": 2,
+          "delta": 0.0,
+          "ci95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "early_stop": {
+          "clean": 0,
+          "repair": 1,
+          "delta": 0.025,
+          "ci95": [
+            0.0,
+            0.15
+          ]
+        }
+      }
+    },
+    "graft_hybrid": {
+      "clean_to_repair": {
+        "timeout": {
+          "pass": 3,
+          "timeout": 19,
+          "wrong_write": 9,
+          "prerequisite": 1
+        },
+        "pass": {
+          "pass": 2,
+          "timeout": 1
+        },
+        "unauthorized": {
+          "pass": 1,
+          "unauthorized": 1
+        },
+        "wrong_write": {
+          "wrong_write": 1
+        },
+        "prerequisite": {
+          "timeout": 1,
+          "prerequisite": 1
+        }
+      },
+      "wrong_write": {
+        "clean": {
+          "cancel_instead_of_return": 1
+        },
+        "repair": {
+          "return_instead_of_cancel": 2,
+          "cancel_instead_of_return": 8
+        }
+      },
+      "repair_minus_clean": {
+        "pass": {
+          "clean": 3,
+          "repair": 6,
+          "delta": 0.075,
+          "ci95": [
+            -0.049999999999999996,
+            0.25
+          ]
+        },
+        "timeout": {
+          "clean": 32,
+          "repair": 21,
+          "delta": -0.275,
+          "ci95": [
+            -0.575,
+            0.0
+          ]
+        },
+        "wrong_write": {
+          "clean": 1,
+          "repair": 10,
+          "delta": 0.225,
+          "ci95": [
+            0.0,
+            0.5
+          ]
+        },
+        "unauthorized": {
+          "clean": 2,
+          "repair": 1,
+          "delta": -0.025,
+          "ci95": [
+            -0.15,
+            0.0
+          ]
+        },
+        "prerequisite": {
+          "clean": 2,
+          "repair": 2,
+          "delta": 0.0,
+          "ci95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "early_stop": {
+          "clean": 0,
+          "repair": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "adaptive": {
+      "clean_to_repair": {
+        "timeout": {
+          "timeout": 24,
+          "wrong_write": 8,
+          "pass": 1,
+          "prerequisite": 1
+        },
+        "pass": {
+          "pass": 4
+        },
+        "prerequisite": {
+          "timeout": 1,
+          "prerequisite": 1
+        }
+      },
+      "wrong_write": {
+        "clean": {},
+        "repair": {
+          "return_instead_of_cancel": 1,
+          "cancel_instead_of_return": 7
+        }
+      },
+      "repair_minus_clean": {
+        "pass": {
+          "clean": 4,
+          "repair": 5,
+          "delta": 0.025,
+          "ci95": [
+            0.0,
+            0.15
+          ]
+        },
+        "timeout": {
+          "clean": 34,
+          "repair": 25,
+          "delta": -0.225,
+          "ci95": [
+            -0.525,
+            0.05
+          ]
+        },
+        "wrong_write": {
+          "clean": 0,
+          "repair": 8,
+          "delta": 0.2,
+          "ci95": [
+            0.0,
+            0.475
+          ]
+        },
+        "unauthorized": {
+          "clean": 0,
+          "repair": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prerequisite": {
+          "clean": 2,
+          "repair": 2,
+          "delta": 0.0,
+          "ci95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "early_stop": {
+          "clean": 0,
+          "repair": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}
