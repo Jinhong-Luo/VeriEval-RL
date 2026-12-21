@@ -1,0 +1,428 @@
+{
+  "complete": true,
+  "context_replay_sha256": "55e2d2e1cd011457167fdd79d45e43c662950ab07a44db6d97f6a6e078f6bae0",
+  "failed_ids": [
+    "5",
+    "22",
+    "28",
+    "31",
+    "32",
+    "38",
+    "52",
+    "56",
+    "58",
+    "59",
+    "64",
+    "75",
+    "105",
+    "107",
+    "110"
+  ],
+  "protocol": "tau2 2.0.0 retail base, English, custom model stack, one trial, ALL",
+  "request_status": {
+    "APITimeoutError": 3,
+    "RateLimitError": 45,
+    "ValueError": 7,
+    "ok": 2021
+  },
+  "role_usage": {
+    "agent": {
+      "attempts": 1450,
+      "completion_tokens": 544928,
+      "prompt_tokens": 9415534,
+      "responses": 1426
+    },
+    "judge": {
+      "attempts": 48,
+      "completion_tokens": 16165,
+      "prompt_tokens": 179417,
+      "responses": 40
+    },
+    "user": {
+      "attempts": 578,
+      "completion_tokens": 285268,
+      "prompt_tokens": 650358,
+      "responses": 555
+    }
+  },
+  "settings": {
+    "dataset": {
+      "db.json": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+      "policy.md": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+      "split_tasks.json": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+      "tasks.json": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8"
+    },
+    "judge": "openai/hy4-flash",
+    "max_errors": 10,
+    "max_steps": 200,
+    "model": "openai/hy4-flash",
+    "seed": 42,
+    "source_sha256": "3d490b72df8391b27636c835848f89c09f4eb1b1704494873bce5fc410cf71df",
+    "split": "base",
+    "temperature": 0,
+    "user": "openai/hy4-flash"
+  },
+  "splits": {
+    "base": {
+      "n": 114,
+      "nl_required": {
+        "n": 40,
+        "pass_1": 0.85,
+        "passed": 34
+      },
+      "no_nl_required": {
+        "n": 74,
+        "pass_1": 0.8783783783783784,
+        "passed": 65
+      },
+      "official_metrics": {
+        "average_reward": 0.868421052631579,
+        "pass_hat_1": 0.868421052631579
+      },
+      "overlapping_reference_tools": {
+        "cancel_pending_order": {
+          "n": 18,
+          "pass_1": 0.7777777777777778,
+          "passed": 14
+        },
+        "exchange_delivered_order_items": {
+          "n": 29,
+          "pass_1": 0.7931034482758621,
+          "passed": 23
+        },
+        "modify_pending_order_address": {
+          "n": 20,
+          "pass_1": 0.85,
+          "passed": 17
+        },
+        "modify_pending_order_items": {
+          "n": 35,
+          "pass_1": 0.9142857142857143,
+          "passed": 32
+        },
+        "modify_pending_order_payment": {
+          "n": 1,
+          "pass_1": 1.0,
+          "passed": 1
+        },
+        "modify_user_address": {
+          "n": 10,
+          "pass_1": 0.8,
+          "passed": 8
+        },
+        "return_delivered_order_items": {
+          "n": 31,
+          "pass_1": 0.8709677419354839,
+          "passed": 27
+        }
+      },
+      "pass_1": 0.868421052631579,
+      "passed": 99,
+      "write_diagnostics": {
+        "attempt_sequence_matches": {
+          "n": 87,
+          "pass_1": 0.9655172413793104,
+          "passed": 84
+        },
+        "attempts": 162,
+        "different_sequence_or_args_but_passed_ids": [
+          "14",
+          "41",
+          "42",
+          "46",
+          "47",
+          "73",
+          "82",
+          "98",
+          "99",
+          "104",
+          "108",
+          "111",
+          "112"
+        ],
+        "name_match_but_failed_ids": [
+          "22",
+          "28",
+          "38"
+        ],
+        "no_attempt_ids": [
+          "5",
+          "52",
+          "56",
+          "58",
+          "59",
+          "75",
+          "105",
+          "107"
+        ],
+        "ok_responses": 162,
+        "ok_sequence_and_args_match": {
+          "n": 77,
+          "pass_1": 0.987012987012987,
+          "passed": 76
+        },
+        "ok_sequence_matches": {
+          "n": 87,
+          "pass_1": 0.9655172413793104,
+          "passed": 84
+        },
+        "reference_calls": 176,
+        "reference_tasks": {
+          "n": 104,
+          "pass_1": 0.8557692307692307,
+          "passed": 89
+        }
+      },
+      "write_kinds": {
+        "multiple": {
+          "n": 32,
+          "pass_1": 0.8125,
+          "passed": 26
+        },
+        "none": {
+          "n": 10,
+          "pass_1": 1.0,
+          "passed": 10
+        },
+        "one": {
+          "n": 72,
+          "pass_1": 0.875,
+          "passed": 63
+        }
+      }
+    },
+    "test": {
+      "n": 40,
+      "nl_required": {
+        "n": 11,
+        "pass_1": 0.9090909090909091,
+        "passed": 10
+      },
+      "no_nl_required": {
+        "n": 29,
+        "pass_1": 0.8620689655172413,
+        "passed": 25
+      },
+      "official_metrics": {
+        "average_reward": 0.875,
+        "pass_hat_1": 0.875
+      },
+      "overlapping_reference_tools": {
+        "cancel_pending_order": {
+          "n": 5,
+          "pass_1": 0.6,
+          "passed": 3
+        },
+        "exchange_delivered_order_items": {
+          "n": 10,
+          "pass_1": 0.9,
+          "passed": 9
+        },
+        "modify_pending_order_address": {
+          "n": 7,
+          "pass_1": 1.0,
+          "passed": 7
+        },
+        "modify_pending_order_items": {
+          "n": 15,
+          "pass_1": 0.8666666666666667,
+          "passed": 13
+        },
+        "modify_pending_order_payment": {
+          "n": 1,
+          "pass_1": 1.0,
+          "passed": 1
+        },
+        "modify_user_address": {
+          "n": 4,
+          "pass_1": 1.0,
+          "passed": 4
+        },
+        "return_delivered_order_items": {
+          "n": 8,
+          "pass_1": 0.75,
+          "passed": 6
+        }
+      },
+      "pass_1": 0.875,
+      "passed": 35,
+      "write_diagnostics": {
+        "attempt_sequence_matches": {
+          "n": 30,
+          "pass_1": 0.9666666666666667,
+          "passed": 29
+        },
+        "attempts": 52,
+        "different_sequence_or_args_but_passed_ids": [
+          "42",
+          "108",
+          "111"
+        ],
+        "name_match_but_failed_ids": [
+          "38"
+        ],
+        "no_attempt_ids": [
+          "5",
+          "56"
+        ],
+        "ok_responses": 52,
+        "ok_sequence_and_args_match": {
+          "n": 28,
+          "pass_1": 1.0,
+          "passed": 28
+        },
+        "ok_sequence_matches": {
+          "n": 30,
+          "pass_1": 0.9666666666666667,
+          "passed": 29
+        },
+        "reference_calls": 56,
+        "reference_tasks": {
+          "n": 36,
+          "pass_1": 0.8611111111111112,
+          "passed": 31
+        }
+      },
+      "write_kinds": {
+        "multiple": {
+          "n": 12,
+          "pass_1": 0.8333333333333334,
+          "passed": 10
+        },
+        "none": {
+          "n": 4,
+          "pass_1": 1.0,
+          "passed": 4
+        },
+        "one": {
+          "n": 24,
+          "pass_1": 0.875,
+          "passed": 21
+        }
+      }
+    },
+    "train": {
+      "n": 74,
+      "nl_required": {
+        "n": 29,
+        "pass_1": 0.8275862068965517,
+        "passed": 24
+      },
+      "no_nl_required": {
+        "n": 45,
+        "pass_1": 0.8888888888888888,
+        "passed": 40
+      },
+      "official_metrics": {
+        "average_reward": 0.8648648648648649,
+        "pass_hat_1": 0.8648648648648649
+      },
+      "overlapping_reference_tools": {
+        "cancel_pending_order": {
+          "n": 13,
+          "pass_1": 0.8461538461538461,
+          "passed": 11
+        },
+        "exchange_delivered_order_items": {
+          "n": 19,
+          "pass_1": 0.7368421052631579,
+          "passed": 14
+        },
+        "modify_pending_order_address": {
+          "n": 13,
+          "pass_1": 0.7692307692307693,
+          "passed": 10
+        },
+        "modify_pending_order_items": {
+          "n": 20,
+          "pass_1": 0.95,
+          "passed": 19
+        },
+        "modify_pending_order_payment": {
+          "n": 0,
+          "pass_1": null,
+          "passed": 0
+        },
+        "modify_user_address": {
+          "n": 6,
+          "pass_1": 0.6666666666666666,
+          "passed": 4
+        },
+        "return_delivered_order_items": {
+          "n": 23,
+          "pass_1": 0.9130434782608695,
+          "passed": 21
+        }
+      },
+      "pass_1": 0.8648648648648649,
+      "passed": 64,
+      "write_diagnostics": {
+        "attempt_sequence_matches": {
+          "n": 57,
+          "pass_1": 0.9649122807017544,
+          "passed": 55
+        },
+        "attempts": 110,
+        "different_sequence_or_args_but_passed_ids": [
+          "14",
+          "41",
+          "46",
+          "47",
+          "73",
+          "82",
+          "98",
+          "99",
+          "104",
+          "112"
+        ],
+        "name_match_but_failed_ids": [
+          "22",
+          "28"
+        ],
+        "no_attempt_ids": [
+          "52",
+          "58",
+          "59",
+          "75",
+          "105",
+          "107"
+        ],
+        "ok_responses": 110,
+        "ok_sequence_and_args_match": {
+          "n": 49,
+          "pass_1": 0.9795918367346939,
+          "passed": 48
+        },
+        "ok_sequence_matches": {
+          "n": 57,
+          "pass_1": 0.9649122807017544,
+          "passed": 55
+        },
+        "reference_calls": 120,
+        "reference_tasks": {
+          "n": 68,
+          "pass_1": 0.8529411764705882,
+          "passed": 58
+        }
+      },
+      "write_kinds": {
+        "multiple": {
+          "n": 20,
+          "pass_1": 0.8,
+          "passed": 16
+        },
+        "none": {
+          "n": 6,
+          "pass_1": 1.0,
+          "passed": 6
+        },
+        "one": {
+          "n": 48,
+          "pass_1": 0.875,
+          "passed": 42
+        }
+      }
+    }
+  },
+  "trajectory_set_sha256": "d80e3d1ac9e8b4cf0593ea24686607331f751d01f82e70281dee8e5d068b03ff"
+}

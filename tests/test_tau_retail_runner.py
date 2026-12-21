@@ -11,7 +11,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 try:
     import run_tau_retail as runner
-    from summarize_tau_retail import counts, verify_responses
+    from summarize_tau_retail import counts, verify_responses, write_checks, write_report
+    from resume_tau_judges import format_only
 finally:
     sys.path.pop(0)
 
@@ -82,3 +83,42 @@ def test_nl_schema_and_response_order():
         verify_responses(tr, calls, 1)
     assert counts([])["pass_1"] is None
     assert counts([{"passed": 0}, {"passed": 1}])["pass_1"] == 0.5
+
+
+def test_interrupted_after_judgement_uses_same_cache_position(tmp_path):
+    runner.atomic(tmp_path / "0000.json", {"role": "agent"})
+    assert runner.evaluation_index(tmp_path) == 1
+    runner.atomic(tmp_path / "0001.json", {"role": "judge"})
+    assert runner.evaluation_index(tmp_path) == 1
+    runner.atomic(tmp_path / "0003.json", {"role": "judge"})
+    with pytest.raises(RuntimeError):
+        runner.evaluation_index(tmp_path)
+
+
+def test_format_hint_preserves_the_conversation_and_expected_outcomes():
+    source = [{"role": "system", "content": "Grade"}, {"role": "user", "content": "Frozen input"}]
+    amended = format_only(source, 2)
+    assert source[0]["content"] == "Grade"
+    assert amended[1:] == source[1:]
+    assert "exactly 2 objects" in amended[0]["content"]
+    with pytest.raises(ValueError):
+        format_only(source[::-1], 2)
+
+
+@pytest.mark.parametrize("error,status", [(True, "executed"), (False, "rejected"), (False, "executed")])
+def test_write_sequence_is_separate_from_arguments_and_reward(error, status):
+    name = "cancel_pending_order"
+    ref = [SimpleNamespace(name=name, arguments={"order_id": "a"})]
+    call = {"id": "c", "name": name, "arguments": {"order_id": "b"}}
+    obs = {"id": "c", "role": "tool", "error": error, "execution_status": status}
+    messages = [{"role": "assistant", "tool_calls": [call]}, obs]
+    check = write_checks(ref, messages)
+    assert check["attempt_names"]
+    assert check["ok_names"] == (not error and status == "executed")
+    assert not check["ok_exact"]
+    report = write_report([{"id": "7", "passed": 0, "checks": check}])
+    assert report["name_match_but_failed_ids"] == ["7"]
+    assert report["attempt_sequence_matches"]["passed"] == 0
+    call["arguments"]["order_id"] = "a"
+    assert write_checks(ref, messages)["ok_exact"] == check["ok_names"]
+    assert not write_checks(ref, messages + messages)["attempt_names"]

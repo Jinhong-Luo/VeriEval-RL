@@ -1,5 +1,7 @@
 # VeriEval-RL
 
+[Full English retail evaluation](docs/TAU_RETAIL_FULL.md) runs all 114 Sierra τ-Bench v2.0.0 retail base tasks once with Hunyuan 4 Flash. The [official metrics](reports/tau_retail_summary.json) and [independent replay](reports/tau_retail_audit.json) use the same frozen conversations. This is a separate evaluation from the Qwen LoRA experiment.
+
 [E-commerce SOP experiments](docs/BENCHMARK_ECOM_SOP_RL.md) cover the [corrected six-goal replay](reports/ecom_sop_eval.json) and a three-seed comparison of GRPO and GRAFT with Qwen2.5-1.5B LoRA. Each policy chooses a tool for up to three turns on paired synthetic orders. The environment binds the arguments.
 
 Verifiable evaluation, leakage-free environment data synthesis, and step-level credit assignment for **multi-turn retail tool-calling agents**, built directly over **Inspect AI**, **verl**, and a strictly read-only adapter to **RetailOps-Agent**.

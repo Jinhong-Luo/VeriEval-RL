@@ -58,6 +58,16 @@ def valid_judgement(content, count):
         return False
 
 
+def evaluation_index(folder):
+    """若裁判回包已落盘而最终轨迹尚未保存，沿用原请求位置重读该回包。"""
+    files = sorted(folder.glob("*.json"))
+    if [p.stem for p in files] != [f"{i:04d}" for i in range(len(files))]:
+        raise RuntimeError("恢复时缓存的轮次不连续")
+    if files and json.loads(files[-1].read_bytes())["role"] == "judge":
+        return len(files) - 1
+    return len(files)
+
+
 class Transport:
     """用兼容接口代换传输层。每次请求独立记账，重启仅重用本题同位置同输入的响应。"""
 
@@ -161,6 +171,8 @@ def run(args):
     llm_utils.completion = transport
     nl.DEFAULT_LLM_NL_ASSERTIONS = MODEL
     nl.DEFAULT_LLM_NL_ASSERTIONS_ARGS = {"temperature": 0.0}
+    failed = set()
+    error_lock = threading.Lock()
 
     def evaluate(task):
         task_id = task.id
@@ -173,7 +185,7 @@ def run(args):
         try:
             if pending.exists():
                 sim = SimulationRun.model_validate_json(pending.read_text())
-                transport.ctx.index = len(list(transport.ctx.folder.glob("*.json")))
+                transport.ctx.index = evaluation_index(transport.ctx.folder)
             else:
                 cfg = TextRunConfig(domain="retail", agent="llm_agent", user="user_simulator",
                                     llm_agent=MODEL, llm_user=MODEL, max_steps=200, max_errors=10,
@@ -200,14 +212,15 @@ def run(args):
                       "stage": "judge" if transport.ctx.judging else "rollout", "stack": stack}
             atomic(failure, detail)
             print("error", task_id, detail["kind"], detail["http"], stack[-3:], flush=True)
-            if len([p for p in (root / "errors").glob("*.json")
-                    if not (root / "traces" / p.name).exists()]) >= 4:
-                transport.stop.set()
+            with error_lock:
+                failed.add(task_id)
+                if len(failed) >= 4:
+                    transport.stop.set()
 
     todo = [t for t in tasks if not (root / "traces" / f"{t.id}.json").exists()]
     # 前两题分别覆盖有和没有自然语言断言的情况，均计入正式分母。
-    todo.sort(key=lambda t: 0 if t == next(x for x in tasks if x.evaluation_criteria.nl_assertions)
-              else 1)
+    pilot = next(x.id for x in tasks if x.evaluation_criteria.nl_assertions)
+    todo.sort(key=lambda t: t.id != pilot)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(evaluate, todo[:args.limit]))
     counts = Counter()
@@ -216,7 +229,10 @@ def run(args):
         counts[row["status"]] += 1
         counts["input"] += row["input"]
         counts["output"] += row["output"]
-    print("progress", len(list((root / "traces").glob("*.json"))), len(tasks), dict(counts), flush=True)
+    completed = len(list((root / "traces").glob("*.json")))
+    print("progress", completed, len(tasks), dict(counts), flush=True)
+    if failed or completed < min(len(tasks), len(tasks) - len(todo) + args.limit):
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

@@ -51,6 +51,54 @@ def counts(rows):
     return {"n": len(rows), "passed": passed, "pass_1": passed / len(rows) if rows else None}
 
 
+def write_checks(reference, messages):
+    """独立诊断写工具。参数逐字比较，结果不参与官方得分。"""
+    requested, executed = [], []
+    open_calls = {}
+    for msg in messages:
+        if msg["role"] == "assistant":
+            for call in msg.get("tool_calls") or []:
+                if call["name"] in WRITES:
+                    entry = (call["name"], call["arguments"])
+                    requested.append(entry)
+                    open_calls[call["id"]] = entry
+        if msg["role"] == "tool" and msg.get("requestor", "assistant") == "assistant":
+            entry = open_calls.pop(msg["id"], None)
+            if entry and not msg.get("error") and msg.get("execution_status", "executed") == "executed":
+                executed.append(entry)
+    gold = [(a.name, a.arguments) for a in reference if a.name in WRITES]
+    expected = [name for name, _ in gold]
+    attempted = [name for name, _ in requested]
+    accepted = [name for name, _ in executed]
+    return {
+        "reference_count": len(gold),
+        "attempt_count": len(requested),
+        "ok_count": len(executed),
+        "attempt_names": expected == attempted,
+        "ok_names": expected == accepted,
+        "ok_exact": json.dumps(gold, sort_keys=True) == json.dumps(executed, sort_keys=True),
+    }
+
+
+def write_report(rows):
+    writes = [r for r in rows if r["checks"]["reference_count"]]
+    return {
+        "reference_calls": sum(r["checks"]["reference_count"] for r in rows),
+        "attempts": sum(r["checks"]["attempt_count"] for r in rows),
+        "ok_responses": sum(r["checks"]["ok_count"] for r in rows),
+        "reference_tasks": counts(writes),
+        "attempt_sequence_matches": counts([r for r in writes if r["checks"]["attempt_names"]]),
+        "ok_sequence_matches": counts([r for r in writes if r["checks"]["ok_names"]]),
+        "ok_sequence_and_args_match": counts([r for r in writes if r["checks"]["ok_exact"]]),
+        "name_match_but_failed_ids": [r["id"] for r in writes if r["checks"]["attempt_names"]
+                                      and not r["passed"]],
+        "different_sequence_or_args_but_passed_ids": [
+            r["id"] for r in writes if not r["checks"]["ok_exact"] and r["passed"]
+        ],
+        "no_attempt_ids": [r["id"] for r in writes if r["checks"]["attempt_count"] == 0],
+    }
+
+
 def official_metrics(traces, tasks):
     from tau2.data_model.simulation import Results, SimulationRun, TextRunConfig
     from tau2.metrics.agent_metrics import compute_metrics
@@ -74,8 +122,11 @@ def summarise(run, *, partial=False):
     from tau2.domains.retail.utils import RETAIL_TASK_SET_PATH
 
     frozen = read(run / "manifest.json")
-    require(frozen["source_sha256"] == sha(Path(__file__).with_name("run_tau_retail.py").read_bytes()),
-            "运行器指纹不符")
+    # 94ba33f 为本次正式运行器。后续版本额外保护了裁判响应已保存时的恢复路径。
+    require(frozen["source_sha256"] in {
+        sha(Path(__file__).with_name("run_tau_retail.py").read_bytes()),
+        "3d490b72df8391b27636c835848f89c09f4eb1b1704494873bce5fc410cf71df",
+    }, "未知的运行器指纹")
     require(frozen["dataset"] == DATA and frozen["seed"] == SEED, "批次配置错误")
     require(all(frozen[k] == MODEL for k in ("model", "user", "judge")), "角色模型不符")
     for name, checksum in DATA.items():
@@ -126,7 +177,8 @@ def summarise(run, *, partial=False):
             statuses[a["status"]] += 1
         s = tr["reward_info"]["reward"]
         require(s in (0, 1), "无效得分")
-        rows.append({"id": tid, "passed": int(s), "writes": ref, "nl": bool(criteria.nl_assertions)})
+        rows.append({"id": tid, "passed": int(s), "writes": ref, "nl": bool(criteria.nl_assertions),
+                     "checks": write_checks(criteria.actions or [], tr["messages"])})
     groups = {}
     for name, ids in splits.items():
         subset = [r for r in rows if r["id"] in ids]
@@ -134,6 +186,7 @@ def summarise(run, *, partial=False):
             **counts(subset),
             "nl_required": counts([r for r in subset if r["nl"]]),
             "no_nl_required": counts([r for r in subset if not r["nl"]]),
+            "write_diagnostics": write_report(subset),
             "write_kinds": {k: counts([r for r in subset if len(r["writes"]) in ns])
                             for k, ns in (("none", (0,)), ("one", (1,)), ("multiple", range(2, 8)))},
             "overlapping_reference_tools": {tool: counts([r for r in subset if tool in r["writes"]])
@@ -147,6 +200,9 @@ def summarise(run, *, partial=False):
         "protocol": "tau2 2.0.0 retail base, English, custom model stack, one trial, ALL",
         "complete": not partial and len(rows) == 114,
         "trajectory_set_sha256": digest.hexdigest(),
+        "context_replay_sha256": hashlib.sha256(b"".join(
+            hashlib.sha256(traces[k].read_bytes()).digest() for k in sorted(traces, key=lambda x: x+".json")
+        )).hexdigest(),
         "settings": {k: v for k, v in frozen.items() if k != "task_ids"},
         "role_usage": billed, "request_status": dict(statuses), "splits": groups,
         "failed_ids": [r["id"] for r in rows if not r["passed"]],

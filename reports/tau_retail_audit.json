@@ -1,0 +1,273 @@
+{
+  "early_stop_db_unavailable_ids": [],
+  "extra_trace_count": 0,
+  "issues": [],
+  "ok": true,
+  "recorded_pass_count": 99,
+  "resource_sha256_lf": {
+    "db.json": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+    "policy.md": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+    "split_tasks.json": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+    "tasks.json": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8"
+  },
+  "scope": "tau2 v2.0.0 retail base, one trace per task, strict DB replay and stored NL checks",
+  "source_revision": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "splits": {
+    "base": {
+      "all_first_tool_error_ids": {
+        "find_user_id_by_email": [
+          "0",
+          "35",
+          "36",
+          "37",
+          "38",
+          "54",
+          "55",
+          "98",
+          "106"
+        ],
+        "find_user_id_by_name_zip": [
+          "59",
+          "67",
+          "68",
+          "77",
+          "99"
+        ],
+        "get_order_details": [
+          "46"
+        ]
+      },
+      "by_reference": {
+        "no_write": {
+          "tasks": 10,
+          "unverified": 0,
+          "verified_fail": 0,
+          "verified_pass": 10
+        },
+        "write": {
+          "tasks": 104,
+          "unverified": 0,
+          "verified_fail": 15,
+          "verified_pass": 89
+        }
+      },
+      "db_matched": 102,
+      "db_replayed": 114,
+      "failed_first_tool_error_ids": {
+        "find_user_id_by_email": [
+          "38"
+        ],
+        "find_user_id_by_name_zip": [
+          "59"
+        ]
+      },
+      "failed_missing_write_ids": [
+        "5",
+        "52",
+        "56",
+        "58",
+        "59",
+        "75",
+        "105",
+        "107"
+      ],
+      "failure_ids": {
+        "db_and_nl": [
+          "107"
+        ],
+        "db_only": [
+          "5",
+          "22",
+          "31",
+          "32",
+          "38",
+          "52",
+          "56",
+          "58",
+          "59",
+          "64",
+          "75"
+        ],
+        "nl_only": [
+          "28",
+          "105",
+          "110"
+        ]
+      },
+      "nl_checked": 61,
+      "nl_expected_total": 61,
+      "nl_not_run_early_stop": 0,
+      "nl_unmet": 4,
+      "pass_hat_1": 0.868421052631579,
+      "tasks": 114,
+      "termination": {
+        "user_stop": 114
+      },
+      "tool_counts": {
+        "assistant_turns": 1540,
+        "calls": 994,
+        "tool_errors": 21,
+        "write_attempts": 162,
+        "write_ok_responses": 162
+      },
+      "unexpected_write_attempt_ids": [],
+      "unverified": 0,
+      "verified_fail": 15,
+      "verified_pass": 99
+    },
+    "test": {
+      "all_first_tool_error_ids": {
+        "find_user_id_by_email": [
+          "36",
+          "38",
+          "55"
+        ],
+        "find_user_id_by_name_zip": [
+          "68",
+          "77"
+        ]
+      },
+      "by_reference": {
+        "no_write": {
+          "tasks": 4,
+          "unverified": 0,
+          "verified_fail": 0,
+          "verified_pass": 4
+        },
+        "write": {
+          "tasks": 36,
+          "unverified": 0,
+          "verified_fail": 5,
+          "verified_pass": 31
+        }
+      },
+      "db_matched": 35,
+      "db_replayed": 40,
+      "failed_first_tool_error_ids": {
+        "find_user_id_by_email": [
+          "38"
+        ]
+      },
+      "failed_missing_write_ids": [
+        "5",
+        "56"
+      ],
+      "failure_ids": {
+        "db_only": [
+          "5",
+          "32",
+          "38",
+          "56",
+          "64"
+        ]
+      },
+      "nl_checked": 15,
+      "nl_expected_total": 15,
+      "nl_not_run_early_stop": 0,
+      "nl_unmet": 0,
+      "pass_hat_1": 0.875,
+      "tasks": 40,
+      "termination": {
+        "user_stop": 40
+      },
+      "tool_counts": {
+        "assistant_turns": 510,
+        "calls": 331,
+        "tool_errors": 5,
+        "write_attempts": 52,
+        "write_ok_responses": 52
+      },
+      "unexpected_write_attempt_ids": [],
+      "unverified": 0,
+      "verified_fail": 5,
+      "verified_pass": 35
+    },
+    "train": {
+      "all_first_tool_error_ids": {
+        "find_user_id_by_email": [
+          "0",
+          "35",
+          "37",
+          "54",
+          "98",
+          "106"
+        ],
+        "find_user_id_by_name_zip": [
+          "59",
+          "67",
+          "99"
+        ],
+        "get_order_details": [
+          "46"
+        ]
+      },
+      "by_reference": {
+        "no_write": {
+          "tasks": 6,
+          "unverified": 0,
+          "verified_fail": 0,
+          "verified_pass": 6
+        },
+        "write": {
+          "tasks": 68,
+          "unverified": 0,
+          "verified_fail": 10,
+          "verified_pass": 58
+        }
+      },
+      "db_matched": 67,
+      "db_replayed": 74,
+      "failed_first_tool_error_ids": {
+        "find_user_id_by_name_zip": [
+          "59"
+        ]
+      },
+      "failed_missing_write_ids": [
+        "52",
+        "58",
+        "59",
+        "75",
+        "105",
+        "107"
+      ],
+      "failure_ids": {
+        "db_and_nl": [
+          "107"
+        ],
+        "db_only": [
+          "22",
+          "31",
+          "52",
+          "58",
+          "59",
+          "75"
+        ],
+        "nl_only": [
+          "28",
+          "105",
+          "110"
+        ]
+      },
+      "nl_checked": 46,
+      "nl_expected_total": 46,
+      "nl_not_run_early_stop": 0,
+      "nl_unmet": 4,
+      "pass_hat_1": 0.8648648648648649,
+      "tasks": 74,
+      "termination": {
+        "user_stop": 74
+      },
+      "tool_counts": {
+        "assistant_turns": 1030,
+        "calls": 663,
+        "tool_errors": 16,
+        "write_attempts": 110,
+        "write_ok_responses": 110
+      },
+      "unexpected_write_attempt_ids": [],
+      "unverified": 0,
+      "verified_fail": 10,
+      "verified_pass": 64
+    }
+  }
+}
