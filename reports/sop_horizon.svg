@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Arial, Microsoft YaHei, sans-serif" fill="#162d45">
+<rect width="100%" height="100%" fill="#fafbfc"/>
+<text x="38" y="42" fill="#162d45" font-size="24" text-anchor="start">原始监督初始化   /   同一组 24 道测试题 · 5 个种子</text>
+<text x="38" y="85" fill="#162d45" font-size="18" text-anchor="start">测试成功率</text>
+<text x="624" y="85" fill="#162d45" font-size="16" text-anchor="start">短链</text>
+<text x="732" y="85" fill="#162d45" font-size="16" text-anchor="start">中链</text>
+<text x="840" y="85" fill="#162d45" font-size="16" text-anchor="start">长链</text>
+<text x="38" y="128" fill="#162d45" font-size="15" text-anchor="start">SFT</text>
+<rect x="176" y="111" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="111" width="2.6666666666666665" height="21" fill="#1468b5"/>
+<text x="512" y="128" fill="#162d45" font-size="15" text-anchor="start">0.83%</text>
+<text x="624" y="128" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="732" y="128" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="840" y="128" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="169" fill="#162d45" font-size="15" text-anchor="start">GRPO</text>
+<rect x="176" y="152" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="152" width="2.6666666666666665" height="21" fill="#008671"/>
+<text x="512" y="169" fill="#162d45" font-size="15" text-anchor="start">0.83%</text>
+<text x="624" y="169" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="732" y="169" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="840" y="169" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="210" fill="#162d45" font-size="15" text-anchor="start">GiGPO</text>
+<rect x="176" y="193" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="193" width="5.333333333333333" height="21" fill="#aa5324"/>
+<text x="512" y="210" fill="#162d45" font-size="15" text-anchor="start">1.67%</text>
+<text x="624" y="210" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="732" y="210" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="840" y="210" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="251" fill="#162d45" font-size="15" text-anchor="start">GRAFT · 业务</text>
+<rect x="176" y="234" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="234" width="5.333333333333333" height="21" fill="#8e55aa"/>
+<text x="512" y="251" fill="#162d45" font-size="15" text-anchor="start">1.67%</text>
+<text x="624" y="251" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="732" y="251" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="840" y="251" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="292" fill="#162d45" font-size="15" text-anchor="start">固定 0.5</text>
+<rect x="176" y="275" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="275" width="8.0" height="21" fill="#c54464"/>
+<text x="512" y="292" fill="#162d45" font-size="15" text-anchor="start">2.50%</text>
+<text x="624" y="292" fill="#162d45" font-size="15" text-anchor="start">2 / 40</text>
+<text x="732" y="292" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="840" y="292" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="333" fill="#162d45" font-size="15" text-anchor="start">自适应</text>
+<rect x="176" y="316" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="316" width="2.6666666666666665" height="21" fill="#3e5367"/>
+<text x="512" y="333" fill="#162d45" font-size="15" text-anchor="start">0.83%</text>
+<text x="624" y="333" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="732" y="333" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="840" y="333" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="374" fill="#162d45" font-size="15" text-anchor="start">GRAFT · 前缀</text>
+<rect x="176" y="357" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="357" width="8.0" height="21" fill="#909431"/>
+<text x="512" y="374" fill="#162d45" font-size="15" text-anchor="start">2.50%</text>
+<text x="624" y="374" fill="#162d45" font-size="15" text-anchor="start">2 / 40</text>
+<text x="732" y="374" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="840" y="374" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="415" fill="#162d45" font-size="15" text-anchor="start">GRAFT · 混合键</text>
+<rect x="176" y="398" width="320" height="21" fill="#e2eaf2"/>
+<rect x="176" y="398" width="8.0" height="21" fill="#6889a1"/>
+<text x="512" y="415" fill="#162d45" font-size="15" text-anchor="start">2.50%</text>
+<text x="624" y="415" fill="#162d45" font-size="15" text-anchor="start">2 / 40</text>
+<text x="732" y="415" fill="#162d45" font-size="15" text-anchor="start">1 / 40</text>
+<text x="840" y="415" fill="#162d45" font-size="15" text-anchor="start">0 / 40</text>
+<text x="38" y="480" fill="#162d45" font-size="18" text-anchor="start">训练时各批平均奖励  ·  各算法独立采样</text>
+<text x="614" y="480" fill="#162d45" font-size="18" text-anchor="start">按动作数加权的训练统计</text>
+<text x="724" y="508" fill="#162d45" font-size="13" text-anchor="start">非零覆盖率</text>
+<text x="837" y="508" fill="#162d45" font-size="13" text-anchor="start">合并率</text>
+<text x="38" y="563" fill="#008671" font-size="15" text-anchor="start">GRPO</text>
+<rect x="180" y="530" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="548" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="566" width="340" height="1" fill="#d7e1eb"/>
+<text x="180.0" y="520" fill="#162d45" font-size="12" text-anchor="middle">1</text>
+<text x="228.57142857142856" y="520" fill="#162d45" font-size="12" text-anchor="middle">2</text>
+<text x="277.1428571428571" y="520" fill="#162d45" font-size="12" text-anchor="middle">3</text>
+<text x="325.7142857142857" y="520" fill="#162d45" font-size="12" text-anchor="middle">4</text>
+<text x="374.2857142857143" y="520" fill="#162d45" font-size="12" text-anchor="middle">5</text>
+<text x="422.8571428571429" y="520" fill="#162d45" font-size="12" text-anchor="middle">6</text>
+<text x="471.42857142857144" y="520" fill="#162d45" font-size="12" text-anchor="middle">7</text>
+<text x="520.0" y="520" fill="#162d45" font-size="12" text-anchor="middle">8</text>
+<polyline points="180.0,564.00 228.6,566.00 277.1,566.00 325.7,566.00 374.3,564.80 422.9,565.60 471.4,565.20 520.0,565.60" fill="none" stroke="#008671" stroke-width="2"/>
+<circle cx="180.00" cy="564.00" r="3" fill="#008671"/>
+<circle cx="228.57" cy="566.00" r="3" fill="#008671"/>
+<circle cx="277.14" cy="566.00" r="3" fill="#008671"/>
+<circle cx="325.71" cy="566.00" r="3" fill="#008671"/>
+<circle cx="374.29" cy="564.80" r="3" fill="#008671"/>
+<circle cx="422.86" cy="565.60" r="3" fill="#008671"/>
+<circle cx="471.43" cy="565.20" r="3" fill="#008671"/>
+<circle cx="520.00" cy="565.60" r="3" fill="#008671"/>
+<text x="553" y="563" fill="#162d45" font-size="15" text-anchor="start">1.7%</text>
+<text x="727" y="563" fill="#162d45" font-size="15" text-anchor="start">9.6%</text>
+<text x="837" y="563" fill="#162d45" font-size="15" text-anchor="start">52.4%</text>
+<text x="38" y="617" fill="#aa5324" font-size="15" text-anchor="start">GiGPO</text>
+<rect x="180" y="584" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="602" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="620" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,618.00 228.6,620.00 277.1,619.60 325.7,619.60 374.3,619.20 422.9,618.00 471.4,618.80 520.0,620.00" fill="none" stroke="#aa5324" stroke-width="2"/>
+<circle cx="180.00" cy="618.00" r="3" fill="#aa5324"/>
+<circle cx="228.57" cy="620.00" r="3" fill="#aa5324"/>
+<circle cx="277.14" cy="619.60" r="3" fill="#aa5324"/>
+<circle cx="325.71" cy="619.60" r="3" fill="#aa5324"/>
+<circle cx="374.29" cy="619.20" r="3" fill="#aa5324"/>
+<circle cx="422.86" cy="618.00" r="3" fill="#aa5324"/>
+<circle cx="471.43" cy="618.80" r="3" fill="#aa5324"/>
+<circle cx="520.00" cy="620.00" r="3" fill="#aa5324"/>
+<text x="553" y="617" fill="#162d45" font-size="15" text-anchor="start">2.4%</text>
+<text x="727" y="617" fill="#162d45" font-size="15" text-anchor="start">14.6%</text>
+<text x="837" y="617" fill="#162d45" font-size="15" text-anchor="start">53.2%</text>
+<text x="38" y="671" fill="#8e55aa" font-size="15" text-anchor="start">GRAFT · 业务</text>
+<rect x="180" y="638" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="656" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="674" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,672.00 228.6,674.00 277.1,673.60 325.7,674.00 374.3,673.20 422.9,674.00 471.4,673.20 520.0,673.60" fill="none" stroke="#8e55aa" stroke-width="2"/>
+<circle cx="180.00" cy="672.00" r="3" fill="#8e55aa"/>
+<circle cx="228.57" cy="674.00" r="3" fill="#8e55aa"/>
+<circle cx="277.14" cy="673.60" r="3" fill="#8e55aa"/>
+<circle cx="325.71" cy="674.00" r="3" fill="#8e55aa"/>
+<circle cx="374.29" cy="673.20" r="3" fill="#8e55aa"/>
+<circle cx="422.86" cy="674.00" r="3" fill="#8e55aa"/>
+<circle cx="471.43" cy="673.20" r="3" fill="#8e55aa"/>
+<circle cx="520.00" cy="673.60" r="3" fill="#8e55aa"/>
+<text x="553" y="671" fill="#162d45" font-size="15" text-anchor="start">1.5%</text>
+<text x="727" y="671" fill="#162d45" font-size="15" text-anchor="start">6.0%</text>
+<text x="837" y="671" fill="#162d45" font-size="15" text-anchor="start">52.5%</text>
+<text x="38" y="725" fill="#c54464" font-size="15" text-anchor="start">固定 0.5</text>
+<rect x="180" y="692" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="710" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="728" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,726.00 228.6,728.00 277.1,727.20 325.7,728.00 374.3,726.80 422.9,727.60 471.4,727.20 520.0,728.00" fill="none" stroke="#c54464" stroke-width="2"/>
+<circle cx="180.00" cy="726.00" r="3" fill="#c54464"/>
+<circle cx="228.57" cy="728.00" r="3" fill="#c54464"/>
+<circle cx="277.14" cy="727.20" r="3" fill="#c54464"/>
+<circle cx="325.71" cy="728.00" r="3" fill="#c54464"/>
+<circle cx="374.29" cy="726.80" r="3" fill="#c54464"/>
+<circle cx="422.86" cy="727.60" r="3" fill="#c54464"/>
+<circle cx="471.43" cy="727.20" r="3" fill="#c54464"/>
+<circle cx="520.00" cy="728.00" r="3" fill="#c54464"/>
+<text x="553" y="725" fill="#162d45" font-size="15" text-anchor="start">1.8%</text>
+<text x="727" y="725" fill="#162d45" font-size="15" text-anchor="start">11.4%</text>
+<text x="837" y="725" fill="#162d45" font-size="15" text-anchor="start">51.6%</text>
+<text x="38" y="779" fill="#3e5367" font-size="15" text-anchor="start">自适应</text>
+<rect x="180" y="746" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="764" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="782" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,780.00 228.6,782.00 277.1,781.60 325.7,782.00 374.3,780.40 422.9,781.20 471.4,780.00 520.0,781.20" fill="none" stroke="#3e5367" stroke-width="2"/>
+<circle cx="180.00" cy="780.00" r="3" fill="#3e5367"/>
+<circle cx="228.57" cy="782.00" r="3" fill="#3e5367"/>
+<circle cx="277.14" cy="781.60" r="3" fill="#3e5367"/>
+<circle cx="325.71" cy="782.00" r="3" fill="#3e5367"/>
+<circle cx="374.29" cy="780.40" r="3" fill="#3e5367"/>
+<circle cx="422.86" cy="781.20" r="3" fill="#3e5367"/>
+<circle cx="471.43" cy="780.00" r="3" fill="#3e5367"/>
+<circle cx="520.00" cy="781.20" r="3" fill="#3e5367"/>
+<text x="553" y="779" fill="#162d45" font-size="15" text-anchor="start">2.6%</text>
+<text x="727" y="779" fill="#162d45" font-size="15" text-anchor="start">15.4%</text>
+<text x="837" y="779" fill="#162d45" font-size="15" text-anchor="start">52.7%</text>
+<text x="38" y="833" fill="#909431" font-size="15" text-anchor="start">GRAFT · 前缀</text>
+<rect x="180" y="800" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="818" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="836" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,834.00 228.6,836.00 277.1,835.60 325.7,836.00 374.3,835.20 422.9,836.00 471.4,835.60 520.0,836.00" fill="none" stroke="#909431" stroke-width="2"/>
+<circle cx="180.00" cy="834.00" r="3" fill="#909431"/>
+<circle cx="228.57" cy="836.00" r="3" fill="#909431"/>
+<circle cx="277.14" cy="835.60" r="3" fill="#909431"/>
+<circle cx="325.71" cy="836.00" r="3" fill="#909431"/>
+<circle cx="374.29" cy="835.20" r="3" fill="#909431"/>
+<circle cx="422.86" cy="836.00" r="3" fill="#909431"/>
+<circle cx="471.43" cy="835.60" r="3" fill="#909431"/>
+<circle cx="520.00" cy="836.00" r="3" fill="#909431"/>
+<text x="553" y="833" fill="#162d45" font-size="15" text-anchor="start">1.2%</text>
+<text x="727" y="833" fill="#162d45" font-size="15" text-anchor="start">4.7%</text>
+<text x="837" y="833" fill="#162d45" font-size="15" text-anchor="start">49.7%</text>
+<text x="38" y="887" fill="#6889a1" font-size="15" text-anchor="start">GRAFT · 混合键</text>
+<rect x="180" y="854" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="872" width="340" height="1" fill="#d7e1eb"/>
+<rect x="180" y="890" width="340" height="1" fill="#d7e1eb"/>
+<polyline points="180.0,888.00 228.6,890.00 277.1,889.60 325.7,890.00 374.3,889.20 422.9,890.00 471.4,889.60 520.0,890.00" fill="none" stroke="#6889a1" stroke-width="2"/>
+<circle cx="180.00" cy="888.00" r="3" fill="#6889a1"/>
+<circle cx="228.57" cy="890.00" r="3" fill="#6889a1"/>
+<circle cx="277.14" cy="889.60" r="3" fill="#6889a1"/>
+<circle cx="325.71" cy="890.00" r="3" fill="#6889a1"/>
+<circle cx="374.29" cy="889.20" r="3" fill="#6889a1"/>
+<circle cx="422.86" cy="890.00" r="3" fill="#6889a1"/>
+<circle cx="471.43" cy="889.60" r="3" fill="#6889a1"/>
+<circle cx="520.00" cy="890.00" r="3" fill="#6889a1"/>
+<text x="553" y="887" fill="#162d45" font-size="15" text-anchor="start">1.2%</text>
+<text x="727" y="887" fill="#162d45" font-size="15" text-anchor="start">4.7%</text>
+<text x="837" y="887" fill="#162d45" font-size="15" text-anchor="start">49.9%</text>
+<text x="551" y="508" fill="#162d45" font-size="13" text-anchor="start">平均奖励</text>
+<text x="38" y="941" fill="#162d45" font-size="14" text-anchor="start">每行曲线范围为 0 到 1。一次选项选择计一个采样 token。测试列按成功数 / 执行位置计。</text>
+<text x="38" y="969" fill="#162d45" font-size="14" text-anchor="start">每个长度档有 8 道题。合并率按训练时所用的状态键计算，各臂轨迹不同。</text>
+</svg>
