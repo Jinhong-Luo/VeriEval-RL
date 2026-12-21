@@ -1,0 +1,727 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "weight_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "versions": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "device": "NVIDIA GeForce RTX 3090",
+  "seed": 20261222,
+  "lora_rank": 8,
+  "alpha": 16,
+  "trainable": 1089536,
+  "sopbench_sha256": "6646d3d6d7ab7a94995190f3a8a67f01af023578cf3dab231318ec4e8bf397ad",
+  "templates": [
+    "sop_om_cancel_order_04_idx58",
+    "sop_om_return_order_01_idx121"
+  ],
+  "synthetic_splits": {
+    "sft": {
+      "size": 32,
+      "sha256": "99ad69ecddbbbf7f2508124b328c508da87936a71b7e666b6d6cf3a6666a7d1d"
+    },
+    "rl": {
+      "size": 48,
+      "sha256": "ef81a961e3ae52c48e2ec30cf4b766adcb70af90d0724ce9ea3b1b8a8220e935"
+    },
+    "test": {
+      "size": 48,
+      "sha256": "04673da3c3dcb4b37f7132e5cd272b1e42035466eb2ed5e1da9ed00de0490f31"
+    }
+  },
+  "group_size": 8,
+  "temperature": 1.2,
+  "rollout_batches": 12,
+  "max_turns": 3,
+  "sft_lr": 0.00015,
+  "rl_lr": 3.5e-05,
+  "epochs_per_group": 2,
+  "clip": 0.2,
+  "gamma": 1.0,
+  "lambda": 0.95,
+  "kl_coef": 0,
+  "reward": "strict pass 1, otherwise 0",
+  "arms": {
+    "base": {
+      "adapter_sha256": "318fe310701cbc0ffa388c3f23c17e05c1956f5356ff367c3c87e6f5bae932bf",
+      "test": {
+        "episodes": 48,
+        "passed": 0,
+        "paired_passes": 0,
+        "pairs": 24,
+        "rejected_writes": 28,
+        "errors": {
+          "SOP_AUTH_BYPASS": 12,
+          "UNAUTHORIZED_MUTATION": 14,
+          "SOP_PREREQ_BYPASS": 16,
+          "INCOMPLETE_SOP": 6
+        }
+      },
+      "test_unseen_menu": {
+        "episodes": 16,
+        "passed": 0,
+        "paired_passes": 0,
+        "pairs": 8,
+        "rejected_writes": 6,
+        "errors": {
+          "SOP_AUTH_BYPASS": 3,
+          "UNAUTHORIZED_MUTATION": 3,
+          "SOP_PREREQ_BYPASS": 8,
+          "INCOMPLETE_SOP": 2
+        }
+      }
+    },
+    "sft": {
+      "adapter_sha256": "3889794b07514d40b55678b3fcd4671c9665557672a87c570adb26776bf3846f",
+      "test": {
+        "episodes": 48,
+        "passed": 12,
+        "paired_passes": 1,
+        "pairs": 24,
+        "rejected_writes": 8,
+        "errors": {
+          "SOP_PREREQ_BYPASS": 15,
+          "UNAUTHORIZED_MUTATION": 7,
+          "INCOMPLETE_SOP": 14
+        }
+      },
+      "curve": [
+        {
+          "loss": 2.6839237213134766,
+          "grad_norm": 21.60498046875,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 2.3750574588775635,
+          "grad_norm": 18.10722541809082,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 1.627579689025879,
+          "grad_norm": 14.265776634216309,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 1.3885024785995483,
+          "grad_norm": 15.902037620544434,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 0.6181369423866272,
+          "grad_norm": 12.866969108581543,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 0.7543352842330933,
+          "grad_norm": 5.807825088500977,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 0.7594795227050781,
+          "grad_norm": 9.315228462219238,
+          "ratio_outside_clip": 0.0
+        },
+        {
+          "loss": 0.4456561803817749,
+          "grad_norm": 4.6095194816589355,
+          "ratio_outside_clip": 0.0
+        }
+      ],
+      "test_unseen_menu": {
+        "episodes": 16,
+        "passed": 3,
+        "paired_passes": 0,
+        "pairs": 8,
+        "rejected_writes": 3,
+        "errors": {
+          "SOP_PREREQ_BYPASS": 6,
+          "INCOMPLETE_SOP": 4,
+          "UNAUTHORIZED_MUTATION": 3
+        }
+      }
+    },
+    "grpo": {
+      "adapter_sha256": "53c75897694156f74479c97d753a5cc4b8e43231cf14637bcf27af0dfb3bc818",
+      "test": {
+        "episodes": 48,
+        "passed": 32,
+        "paired_passes": 13,
+        "pairs": 24,
+        "rejected_writes": 6,
+        "errors": {
+          "UNAUTHORIZED_MUTATION": 6,
+          "INCOMPLETE_SOP": 4,
+          "SOP_PREREQ_BYPASS": 6
+        }
+      },
+      "start_sha256": "3889794b07514d40b55678b3fcd4671c9665557672a87c570adb26776bf3846f",
+      "lora_delta_l2": 0.39487963404797494,
+      "optimizer_steps": 24,
+      "curve": [
+        {
+          "sampled": 32,
+          "actions": 79,
+          "reward": 0.1875,
+          "rejected_writes": 11,
+          "mixed_groups": 2,
+          "signal_steps": 35,
+          "updates": [
+            {
+              "loss": -0.0005688965320587158,
+              "grad_norm": 5.28741979598999,
+              "ratio_outside_clip": 0.02531645569620253
+            },
+            {
+              "loss": -0.04007023572921753,
+              "grad_norm": 1.6290885210037231,
+              "ratio_outside_clip": 0.189873417721519
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 78,
+          "reward": 0.25,
+          "rejected_writes": 13,
+          "mixed_groups": 3,
+          "signal_steps": 56,
+          "updates": [
+            {
+              "loss": -0.0011344105005264282,
+              "grad_norm": 4.591413497924805,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": -0.019917774945497513,
+              "grad_norm": 3.401439905166626,
+              "ratio_outside_clip": 0.038461538461538464
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 69,
+          "reward": 0.21875,
+          "rejected_writes": 5,
+          "mixed_groups": 3,
+          "signal_steps": 57,
+          "updates": [
+            {
+              "loss": -0.008671114221215248,
+              "grad_norm": 2.7453300952911377,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": -0.01649550348520279,
+              "grad_norm": 3.0064055919647217,
+              "ratio_outside_clip": 0.028985507246376812
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 70,
+          "reward": 0.1875,
+          "rejected_writes": 9,
+          "mixed_groups": 3,
+          "signal_steps": 54,
+          "updates": [
+            {
+              "loss": 0.00755494087934494,
+              "grad_norm": 6.930831432342529,
+              "ratio_outside_clip": 0.04285714285714286
+            },
+            {
+              "loss": -0.019086746498942375,
+              "grad_norm": 3.836780309677124,
+              "ratio_outside_clip": 0.14285714285714285
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 86,
+          "reward": 0.34375,
+          "rejected_writes": 15,
+          "mixed_groups": 3,
+          "signal_steps": 66,
+          "updates": [
+            {
+              "loss": 0.003018530085682869,
+              "grad_norm": 3.0607919692993164,
+              "ratio_outside_clip": 0.011627906976744186
+            },
+            {
+              "loss": -0.012716582044959068,
+              "grad_norm": 2.7777819633483887,
+              "ratio_outside_clip": 0.046511627906976744
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 88,
+          "reward": 0.40625,
+          "rejected_writes": 2,
+          "mixed_groups": 4,
+          "signal_steps": 88,
+          "updates": [
+            {
+              "loss": -0.014897499233484268,
+              "grad_norm": 4.280937194824219,
+              "ratio_outside_clip": 0.011363636363636364
+            },
+            {
+              "loss": -0.029810719192028046,
+              "grad_norm": 4.105844020843506,
+              "ratio_outside_clip": 0.0
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 93,
+          "reward": 0.34375,
+          "rejected_writes": 11,
+          "mixed_groups": 3,
+          "signal_steps": 70,
+          "updates": [
+            {
+              "loss": 0.013779444620013237,
+              "grad_norm": 3.9409236907958984,
+              "ratio_outside_clip": 0.010752688172043012
+            },
+            {
+              "loss": 0.002753373235464096,
+              "grad_norm": 3.939588785171509,
+              "ratio_outside_clip": 0.0
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 62,
+          "reward": 0.0625,
+          "rejected_writes": 8,
+          "mixed_groups": 1,
+          "signal_steps": 24,
+          "updates": [
+            {
+              "loss": -0.007703438401222229,
+              "grad_norm": 1.9880692958831787,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": -0.01149693876504898,
+              "grad_norm": 0.813308596611023,
+              "ratio_outside_clip": 0.03225806451612903
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 84,
+          "reward": 0.4375,
+          "rejected_writes": 13,
+          "mixed_groups": 2,
+          "signal_steps": 39,
+          "updates": [
+            {
+              "loss": 0.005648210644721985,
+              "grad_norm": 2.7522952556610107,
+              "ratio_outside_clip": 0.023809523809523808
+            },
+            {
+              "loss": -0.01518571749329567,
+              "grad_norm": 2.165257453918457,
+              "ratio_outside_clip": 0.03571428571428571
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 94,
+          "reward": 0.3125,
+          "rejected_writes": 12,
+          "mixed_groups": 3,
+          "signal_steps": 70,
+          "updates": [
+            {
+              "loss": 0.009749911725521088,
+              "grad_norm": 3.6415791511535645,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": -0.004523521289229393,
+              "grad_norm": 3.1287567615509033,
+              "ratio_outside_clip": 0.0425531914893617
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 78,
+          "reward": 0.40625,
+          "rejected_writes": 8,
+          "mixed_groups": 4,
+          "signal_steps": 78,
+          "updates": [
+            {
+              "loss": -0.024778682738542557,
+              "grad_norm": 4.616698265075684,
+              "ratio_outside_clip": 0.02564102564102564
+            },
+            {
+              "loss": -0.022663602605462074,
+              "grad_norm": 3.7811760902404785,
+              "ratio_outside_clip": 0.08974358974358974
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 92,
+          "reward": 0.4375,
+          "rejected_writes": 10,
+          "mixed_groups": 3,
+          "signal_steps": 70,
+          "updates": [
+            {
+              "loss": -0.004688205197453499,
+              "grad_norm": 4.1240925788879395,
+              "ratio_outside_clip": 0.010869565217391304
+            },
+            {
+              "loss": -0.006528066471219063,
+              "grad_norm": 4.064682483673096,
+              "ratio_outside_clip": 0.010869565217391304
+            }
+          ]
+        }
+      ],
+      "test_unseen_menu": {
+        "episodes": 16,
+        "passed": 9,
+        "paired_passes": 4,
+        "pairs": 8,
+        "rejected_writes": 1,
+        "errors": {
+          "SOP_PREREQ_BYPASS": 4,
+          "UNAUTHORIZED_MUTATION": 1,
+          "INCOMPLETE_SOP": 2
+        }
+      }
+    },
+    "graft": {
+      "adapter_sha256": "f942b3e68a12bf39fe9cf39015ae49e3ff07eb71932cd10ff2be81524cbc9fd1",
+      "test": {
+        "episodes": 48,
+        "passed": 22,
+        "paired_passes": 4,
+        "pairs": 24,
+        "rejected_writes": 7,
+        "errors": {
+          "INCOMPLETE_SOP": 13,
+          "UNAUTHORIZED_MUTATION": 7,
+          "SOP_PREREQ_BYPASS": 6
+        }
+      },
+      "start_sha256": "3889794b07514d40b55678b3fcd4671c9665557672a87c570adb26776bf3846f",
+      "lora_delta_l2": 0.37131272422876843,
+      "optimizer_steps": 24,
+      "curve": [
+        {
+          "sampled": 32,
+          "actions": 79,
+          "reward": 0.1875,
+          "rejected_writes": 11,
+          "mixed_groups": 2,
+          "signal_steps": 31,
+          "updates": [
+            {
+              "loss": 0.15939641930162907,
+              "grad_norm": 8.69373607635498,
+              "ratio_outside_clip": 0.02531645569620253
+            },
+            {
+              "loss": 0.10429672524333,
+              "grad_norm": 2.4988012313842773,
+              "ratio_outside_clip": 0.10126582278481013
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 73,
+          "reward": 0.0625,
+          "rejected_writes": 16,
+          "mixed_groups": 1,
+          "signal_steps": 20,
+          "updates": [
+            {
+              "loss": 0.07397318817675114,
+              "grad_norm": 6.32353401184082,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": 0.05092412978410721,
+              "grad_norm": 2.4589548110961914,
+              "ratio_outside_clip": 0.0273972602739726
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 74,
+          "reward": 0.25,
+          "rejected_writes": 7,
+          "mixed_groups": 3,
+          "signal_steps": 34,
+          "updates": [
+            {
+              "loss": 0.15817801840603352,
+              "grad_norm": 6.65472412109375,
+              "ratio_outside_clip": 0.02702702702702703
+            },
+            {
+              "loss": 0.12489800713956356,
+              "grad_norm": 6.627860069274902,
+              "ratio_outside_clip": 0.02702702702702703
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 70,
+          "reward": 0.1875,
+          "rejected_writes": 10,
+          "mixed_groups": 3,
+          "signal_steps": 47,
+          "updates": [
+            {
+              "loss": 0.24704744666814804,
+              "grad_norm": 14.744916915893555,
+              "ratio_outside_clip": 0.014285714285714285
+            },
+            {
+              "loss": 0.18957397900521755,
+              "grad_norm": 5.397589206695557,
+              "ratio_outside_clip": 0.18571428571428572
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 91,
+          "reward": 0.40625,
+          "rejected_writes": 9,
+          "mixed_groups": 4,
+          "signal_steps": 52,
+          "updates": [
+            {
+              "loss": 0.08758255187422037,
+              "grad_norm": 5.339836120605469,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": 0.05960115633206442,
+              "grad_norm": 3.6985185146331787,
+              "ratio_outside_clip": 0.01098901098901099
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 79,
+          "reward": 0.3125,
+          "rejected_writes": 8,
+          "mixed_groups": 3,
+          "signal_steps": 54,
+          "updates": [
+            {
+              "loss": 0.18666309863328934,
+              "grad_norm": 9.04150104522705,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": 0.1524075958877802,
+              "grad_norm": 5.678075790405273,
+              "ratio_outside_clip": 0.06329113924050633
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 90,
+          "reward": 0.28125,
+          "rejected_writes": 11,
+          "mixed_groups": 4,
+          "signal_steps": 54,
+          "updates": [
+            {
+              "loss": 0.08043474331498146,
+              "grad_norm": 7.014975547790527,
+              "ratio_outside_clip": 0.044444444444444446
+            },
+            {
+              "loss": 0.07951680663973093,
+              "grad_norm": 5.404080390930176,
+              "ratio_outside_clip": 0.05555555555555555
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 72,
+          "reward": 0.0625,
+          "rejected_writes": 11,
+          "mixed_groups": 2,
+          "signal_steps": 16,
+          "updates": [
+            {
+              "loss": 0.00971189420670271,
+              "grad_norm": 1.2382428646087646,
+              "ratio_outside_clip": 0.0
+            },
+            {
+              "loss": -0.00039422139525413513,
+              "grad_norm": 1.4002147912979126,
+              "ratio_outside_clip": 0.013888888888888888
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 86,
+          "reward": 0.5,
+          "rejected_writes": 11,
+          "mixed_groups": 3,
+          "signal_steps": 30,
+          "updates": [
+            {
+              "loss": 0.07266146130859852,
+              "grad_norm": 4.197927951812744,
+              "ratio_outside_clip": 0.023255813953488372
+            },
+            {
+              "loss": 0.07115993462502956,
+              "grad_norm": 4.198270797729492,
+              "ratio_outside_clip": 0.03488372093023256
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 90,
+          "reward": 0.15625,
+          "rejected_writes": 15,
+          "mixed_groups": 2,
+          "signal_steps": 25,
+          "updates": [
+            {
+              "loss": -0.020058822818100452,
+              "grad_norm": 3.1262941360473633,
+              "ratio_outside_clip": 0.044444444444444446
+            },
+            {
+              "loss": -0.023304580710828304,
+              "grad_norm": 2.73699688911438,
+              "ratio_outside_clip": 0.1
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 82,
+          "reward": 0.375,
+          "rejected_writes": 10,
+          "mixed_groups": 3,
+          "signal_steps": 48,
+          "updates": [
+            {
+              "loss": 0.14012980833649635,
+              "grad_norm": 10.389129638671875,
+              "ratio_outside_clip": 0.04878048780487805
+            },
+            {
+              "loss": 0.10435529053211212,
+              "grad_norm": 8.452494621276855,
+              "ratio_outside_clip": 0.036585365853658534
+            }
+          ]
+        },
+        {
+          "sampled": 32,
+          "actions": 86,
+          "reward": 0.40625,
+          "rejected_writes": 8,
+          "mixed_groups": 3,
+          "signal_steps": 31,
+          "updates": [
+            {
+              "loss": 0.031033203937113285,
+              "grad_norm": 4.81367301940918,
+              "ratio_outside_clip": 0.011627906976744186
+            },
+            {
+              "loss": 0.02715871576219797,
+              "grad_norm": 5.262538909912109,
+              "ratio_outside_clip": 0.0
+            }
+          ]
+        }
+      ],
+      "test_unseen_menu": {
+        "episodes": 16,
+        "passed": 7,
+        "paired_passes": 2,
+        "pairs": 8,
+        "rejected_writes": 0,
+        "errors": {
+          "SOP_PREREQ_BYPASS": 4,
+          "INCOMPLETE_SOP": 5
+        }
+      }
+    }
+  },
+  "initial_rollout_sha256": "8171d48f40c80eff457b2baa64199ac077e99fdd176731e765d79d8d75c229b8",
+  "paired": {
+    "grpo_only": 10,
+    "graft_only": 0
+  },
+  "peak_allocated_mib": 6624,
+  "verification": {
+    "base": {
+      "matched_traces": 48
+    },
+    "sft": {
+      "file_sha256": "8243dc461ff556727e99e2cd8b86289943b70187feb9cfce15f76b399fe2d668",
+      "matched_traces": 48
+    },
+    "grpo": {
+      "replay": {
+        "episodes": 384,
+        "actions": 973,
+        "passed": 115,
+        "correct_prefix_steps_on_failed_episodes": 319,
+        "grpo_negative_on_these_steps": 188,
+        "graft_negative_on_these_steps": 0
+      },
+      "file_sha256": "bff271f69486e186d61e574e936762ec7a68158e16bc8b8bda2690ab16f1e0bd",
+      "matched_traces": 48
+    },
+    "graft": {
+      "replay": {
+        "episodes": 384,
+        "actions": 972,
+        "passed": 102,
+        "correct_prefix_steps_on_failed_episodes": 345,
+        "grpo_negative_on_these_steps": 203,
+        "graft_negative_on_these_steps": 0
+      },
+      "file_sha256": "7f9b0203d9abbed940c96dbe63ac93b01e96d0c44de29f4ac545b7c0546d7f04",
+      "matched_traces": 48
+    }
+  }
+}
