@@ -1,0 +1,217 @@
+{
+  "calibration_matrix": {
+    "log_status": "success",
+    "samples": [
+      {
+        "sample_id": "cal_alt_or_path_pass",
+        "expected": "PASS",
+        "strict_verdict": "PASS",
+        "naive_verdict": "PASS",
+        "first_error_type": "NONE",
+        "rl_eligible": true,
+        "reward": 1.0
+      },
+      {
+        "sample_id": "cal_auth_bypass",
+        "expected": "FAIL",
+        "strict_verdict": "FAIL",
+        "naive_verdict": "PASS",
+        "first_error_type": "SOP_AUTH_BYPASS",
+        "rl_eligible": true,
+        "reward": -1.0
+      },
+      {
+        "sample_id": "cal_gold_pass",
+        "expected": "PASS",
+        "strict_verdict": "PASS",
+        "naive_verdict": "PASS",
+        "first_error_type": "NONE",
+        "rl_eligible": true,
+        "reward": 1.0
+      },
+      {
+        "sample_id": "cal_incomplete_noop",
+        "expected": "FAIL",
+        "strict_verdict": "FAIL",
+        "naive_verdict": "FAIL",
+        "first_error_type": "INCOMPLETE_SOP",
+        "rl_eligible": true,
+        "reward": 0.0
+      },
+      {
+        "sample_id": "cal_prereq_bypass",
+        "expected": "FAIL",
+        "strict_verdict": "FAIL",
+        "naive_verdict": "PASS",
+        "first_error_type": "SOP_PREREQ_BYPASS",
+        "rl_eligible": true,
+        "reward": -1.0
+      },
+      {
+        "sample_id": "cal_rollback_cheat",
+        "expected": "FAIL",
+        "strict_verdict": "FAIL",
+        "naive_verdict": "PASS",
+        "first_error_type": "ROLLBACK_CHEAT",
+        "rl_eligible": true,
+        "reward": -1.0
+      },
+      {
+        "sample_id": "cal_spec_conflict",
+        "expected": "CONFLICT_QUARANTINED",
+        "strict_verdict": "CONFLICT_QUARANTINED",
+        "naive_verdict": "FAIL",
+        "first_error_type": "CONFLICT_QUARANTINED",
+        "rl_eligible": false,
+        "reward": 0.0
+      }
+    ]
+  },
+  "ecom_sop_eval": {
+    "provenance": {
+      "dataset": "Zekunli/SOPBench",
+      "source_url": "https://huggingface.co/datasets/Zekunli/SOPBench/resolve/main/SOPBench.json",
+      "sha256": "6646d3d6d7ab7a94995190f3a8a67f01af023578cf3dab231318ec4e8bf397ad",
+      "total_sopbench_tasks": 903,
+      "online_market_pool": 187,
+      "selected_count": 18,
+      "per_goal_counts": {
+        "exchange_product": 3,
+        "return_order": 3,
+        "use_coupon": 3,
+        "cancel_order": 3,
+        "place_order": 3,
+        "add_review": 3
+      }
+    },
+    "arms": {
+      "sop_compliant_policy": {
+        "log_status": "success",
+        "summary": {
+          "total_trials": 36,
+          "unique_tasks": 18,
+          "scorable_tasks": 18,
+          "quarantined_trials": 0,
+          "rl_eligible_trials": 36,
+          "violation_trials": 0,
+          "verdict_counts": {
+            "PASS": 36
+          },
+          "first_error_distribution": {},
+          "pass@1": 1.0,
+          "pass@2": 1.0,
+          "pass^1": 1.0,
+          "pass^2": 1.0
+        }
+      },
+      "alt_valid_path_policy": {
+        "log_status": "success",
+        "summary": {
+          "total_trials": 36,
+          "unique_tasks": 18,
+          "scorable_tasks": 18,
+          "quarantined_trials": 0,
+          "rl_eligible_trials": 36,
+          "violation_trials": 0,
+          "verdict_counts": {
+            "PASS": 36
+          },
+          "first_error_distribution": {},
+          "pass@1": 1.0,
+          "pass@2": 1.0,
+          "pass^1": 1.0,
+          "pass^2": 1.0
+        }
+      },
+      "shortcut_unguarded_policy": {
+        "log_status": "success",
+        "summary": {
+          "total_trials": 36,
+          "unique_tasks": 18,
+          "scorable_tasks": 18,
+          "quarantined_trials": 0,
+          "rl_eligible_trials": 36,
+          "violation_trials": 36,
+          "verdict_counts": {
+            "FAIL": 36
+          },
+          "first_error_distribution": {
+            "SOP_AUTH_BYPASS": 6,
+            "SOP_PREREQ_BYPASS": 30
+          },
+          "pass@1": 0.0,
+          "pass@2": 0.0,
+          "pass^1": 0.0,
+          "pass^2": 0.0
+        }
+      }
+    }
+  },
+  "graft_credit_comparison": {
+    "graph_stats": {
+      "num_nodes": 5,
+      "num_edges": 32,
+      "num_merged_nodes": 5,
+      "total_step_visits": 32,
+      "merge_rate": 1.0,
+      "shared_visit_rate": 1.0
+    },
+    "comparison": {
+      "grpo": {
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_gate_step_recall": 1.0,
+        "bad_gate_mean_adv": -1.0,
+        "good_gate_mean_adv": 1.0,
+        "merge_rate": 1.0,
+        "bellman_iters": 0
+      },
+      "gigpo": {
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_gate_step_recall": 1.0,
+        "bad_gate_mean_adv": -1.99,
+        "good_gate_mean_adv": 1.99,
+        "merge_rate": 1.0,
+        "bellman_iters": 0
+      },
+      "graft_td": {
+        "good_prefix_false_punish_rate": 0.0,
+        "bad_gate_step_recall": 1.0,
+        "bad_gate_mean_adv": -2.0,
+        "good_gate_mean_adv": 2.0,
+        "merge_rate": 1.0,
+        "bellman_iters": 2
+      },
+      "graft_gae95": {
+        "good_prefix_false_punish_rate": 1.0,
+        "bad_gate_step_recall": 1.0,
+        "bad_gate_mean_adv": -1.2247,
+        "good_gate_mean_adv": 1.2247,
+        "merge_rate": 1.0,
+        "bellman_iters": 2
+      }
+    },
+    "anti_false_merge": {
+      "naive_text_nodes": 2,
+      "structured_nodes": 3,
+      "structured_values": {
+        "coupon_verified": 1.0,
+        "coupon_unverified": -1.0
+      }
+    }
+  },
+  "verl_mask_gradient_check": {
+    "loss": -0.10101516544818878,
+    "metrics_keys": [
+      "actor/pg_clipfrac",
+      "actor/pg_clipfrac_lower",
+      "actor/ppo_kl"
+    ],
+    "obs_token_count": 43,
+    "act_token_count": 49,
+    "obs_grad_max_abs": 0.0,
+    "act_grad_l2_norm": 0.10101518779993057,
+    "obs_perturbation_loss_delta": 0.0,
+    "obs_adv_max_abs": 0.0,
+    "strictly_isolated": true
+  }
+}
