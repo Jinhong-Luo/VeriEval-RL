@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="438" viewBox="0 0 1040 438">
+<title>五项主比较，盲测通过率差及配对区间</title>
+<rect width="1040" height="438" rx="16" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#183149">
+<text x="34" y="44" font-size="25" font-weight="bold">盲测通过率差 · 五项主比较</text>
+<text x="34" y="76" font-size="16">单位为百分点　｜　点为配对差值，横线为 95% 区间　｜　右侧表示前者更高</text>
+<path d="M275.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="275.0" y="377" text-anchor="middle" font-size="14">-15</text>
+<path d="M350.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="350.0" y="377" text-anchor="middle" font-size="14">-10</text>
+<path d="M425.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="425.0" y="377" text-anchor="middle" font-size="14">-5</text>
+<path d="M500.0 105v248" stroke="#365475" stroke-width="1.4"/>
+<text x="500.0" y="377" text-anchor="middle" font-size="14">0</text>
+<path d="M575.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="575.0" y="377" text-anchor="middle" font-size="14">5</text>
+<path d="M650.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="650.0" y="377" text-anchor="middle" font-size="14">10</text>
+<path d="M725.0 105v248" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="725.0" y="377" text-anchor="middle" font-size="14">15</text>
+<text x="34" y="132" font-size="18">随机菜单 − 固定菜单</text>
+<path d="M325.0 126H572.56" stroke="#50698b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="452.5" cy="126" r="7" fill="#50698b" stroke="white" stroke-width="1.4"/>
+<text x="760" y="132" fill="#50698b" font-size="17">-3.17　[-11.67, 4.84]</text>
+<text x="34" y="183" font-size="18">PROVE − 普通示范</text>
+<path d="M517.44 177H680.0" stroke="#087a6c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="597.5" cy="177" r="7" fill="#087a6c" stroke="white" stroke-width="1.4"/>
+<text x="760" y="183" fill="#087a6c" font-size="17">+6.50　[1.16, 12.00]</text>
+<text x="34" y="234" font-size="18">加入审计　B − A</text>
+<path d="M477.44 228H522.5" stroke="#50698b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="500.0" cy="228" r="7" fill="#50698b" stroke="white" stroke-width="1.4"/>
+<text x="760" y="234" fill="#50698b" font-size="17">+0.00　[-1.50, 1.50]</text>
+<text x="34" y="285" font-size="18">违规负分　C − B</text>
+<path d="M500.0 279H500.0" stroke="#50698b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="500.0" cy="279" r="7" fill="#50698b" stroke="white" stroke-width="1.4"/>
+<text x="760" y="285" fill="#50698b" font-size="17">+0.00　[0.00, 0.00]</text>
+<text x="34" y="336" font-size="18">冲突隔离　D − C</text>
+<path d="M467.5 330H550.0" stroke="#50698b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="507.5" cy="330" r="7" fill="#50698b" stroke="white" stroke-width="1.4"/>
+<text x="760" y="336" fill="#50698b" font-size="17">+0.50　[-2.17, 3.33]</text>
+<text x="34" y="414" font-size="15">每组 120 题 × 5 种子 · 分层配对重采样 5,000 次 · 奖励实验采用主温度 1.2</text></g></svg>

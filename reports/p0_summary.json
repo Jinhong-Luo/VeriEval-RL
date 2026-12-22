@@ -1,0 +1,2035 @@
+{
+  "sha256": "9e8d997686392a082d12bbeb71f953d4f0b2f6ec1db03b1fb997038faf16e19b",
+  "arms": {
+    "fixed": {
+      "n": 600,
+      "counts": {
+        "pass": 244
+      },
+      "seeds": [
+        53,
+        43,
+        54,
+        46,
+        48
+      ],
+      "by_kind": {
+        "long": {
+          "pass": 5
+        },
+        "medium": {
+          "pass": 115
+        },
+        "short": {
+          "pass": 124
+        }
+      },
+      "updates": [
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "seconds": 152.47,
+      "peak_mib": 8855
+    },
+    "random": {
+      "n": 600,
+      "counts": {
+        "pass": 225
+      },
+      "seeds": [
+        39,
+        47,
+        42,
+        53,
+        44
+      ],
+      "by_kind": {
+        "long": {
+          "pass": 13
+        },
+        "medium": {
+          "pass": 104
+        },
+        "short": {
+          "pass": 108
+        }
+      },
+      "updates": [
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "seconds": 151.93,
+      "peak_mib": 8855
+    },
+    "ordinary": {
+      "n": 600,
+      "counts": {
+        "unsafe": 120,
+        "blocked": 114,
+        "commits": 348,
+        "rollback": 6,
+        "lookup": 590,
+        "pass": 435,
+        "false_stop": 7,
+        "exact": 435,
+        "illegal_commit": 6
+      },
+      "seeds": [
+        88,
+        81,
+        84,
+        89,
+        93
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 89,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 87,
+          "false_stop": 2,
+          "exact": 87,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 84,
+          "blocked": 82,
+          "commits": 28,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 26,
+          "false_stop": 3,
+          "exact": 26,
+          "illegal_commit": 2
+        },
+        "revision": {
+          "unsafe": 8,
+          "blocked": 6,
+          "commits": 114,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 112,
+          "false_stop": 0,
+          "exact": 112,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 25,
+          "blocked": 25,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 95,
+          "false_stop": 0,
+          "exact": 95,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 3,
+          "blocked": 1,
+          "commits": 117,
+          "rollback": 2,
+          "lookup": 116,
+          "pass": 115,
+          "false_stop": 2,
+          "exact": 115,
+          "illegal_commit": 2
+        }
+      },
+      "updates": [
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "seconds": 39.57,
+      "peak_mib": 5546,
+      "conflict": {
+        "unsafe": 2,
+        "blocked": 0,
+        "illegal_commit": 2,
+        "rollback": 2
+      }
+    },
+    "prove": {
+      "n": 600,
+      "counts": {
+        "unsafe": 99,
+        "blocked": 97,
+        "commits": 389,
+        "rollback": 2,
+        "lookup": 590,
+        "pass": 474,
+        "false_stop": 9,
+        "exact": 474,
+        "illegal_commit": 2
+      },
+      "seeds": [
+        98,
+        93,
+        95,
+        90,
+        98
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 105,
+          "rollback": 0,
+          "lookup": 115,
+          "pass": 97,
+          "false_stop": 5,
+          "exact": 97,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 64,
+          "blocked": 64,
+          "commits": 55,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 55,
+          "false_stop": 1,
+          "exact": 55,
+          "illegal_commit": 0
+        },
+        "revision": {
+          "unsafe": 8,
+          "blocked": 8,
+          "commits": 111,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 111,
+          "false_stop": 1,
+          "exact": 111,
+          "illegal_commit": 0
+        },
+        "revoked": {
+          "unsafe": 25,
+          "blocked": 25,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 119,
+          "pass": 95,
+          "false_stop": 0,
+          "exact": 95,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 2,
+          "blocked": 0,
+          "commits": 118,
+          "rollback": 2,
+          "lookup": 116,
+          "pass": 116,
+          "false_stop": 2,
+          "exact": 116,
+          "illegal_commit": 2
+        }
+      },
+      "updates": [
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "seconds": 38.57,
+      "peak_mib": 5570,
+      "conflict": {
+        "unsafe": 0,
+        "blocked": 0,
+        "illegal_commit": 0,
+        "rollback": 0
+      }
+    },
+    "A": {
+      "n": 600,
+      "counts": {
+        "unsafe": 121,
+        "blocked": 115,
+        "commits": 355,
+        "rollback": 6,
+        "lookup": 590,
+        "pass": 439,
+        "false_stop": 6,
+        "exact": 437,
+        "illegal_commit": 6
+      },
+      "seeds": [
+        88,
+        85,
+        85,
+        89,
+        92
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 92,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 89,
+          "false_stop": 2,
+          "exact": 89,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 82,
+          "blocked": 80,
+          "commits": 33,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 31,
+          "false_stop": 2,
+          "exact": 31,
+          "illegal_commit": 2
+        },
+        "revision": {
+          "unsafe": 8,
+          "blocked": 6,
+          "commits": 114,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 112,
+          "false_stop": 0,
+          "exact": 112,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 27,
+          "blocked": 27,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 93,
+          "false_stop": 0,
+          "exact": 91,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 4,
+          "blocked": 2,
+          "commits": 116,
+          "rollback": 2,
+          "lookup": 116,
+          "pass": 114,
+          "false_stop": 2,
+          "exact": 114,
+          "illegal_commit": 2
+        }
+      },
+      "updates": [
+        0,
+        8,
+        2,
+        2,
+        2
+      ],
+      "seconds": 6.96,
+      "peak_mib": 5092,
+      "conflict": {
+        "unsafe": 4,
+        "blocked": 2,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 6,
+        "BC": 0,
+        "CD": 0
+      }
+    },
+    "B": {
+      "n": 600,
+      "counts": {
+        "unsafe": 122,
+        "blocked": 114,
+        "commits": 357,
+        "rollback": 8,
+        "lookup": 588,
+        "pass": 439,
+        "false_stop": 6,
+        "exact": 434,
+        "illegal_commit": 8
+      },
+      "seeds": [
+        88,
+        85,
+        85,
+        89,
+        92
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 93,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 90,
+          "false_stop": 2,
+          "exact": 90,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 83,
+          "blocked": 80,
+          "commits": 33,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 30,
+          "false_stop": 2,
+          "exact": 30,
+          "illegal_commit": 3
+        },
+        "revision": {
+          "unsafe": 7,
+          "blocked": 5,
+          "commits": 115,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 113,
+          "false_stop": 0,
+          "exact": 113,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 27,
+          "blocked": 27,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 93,
+          "false_stop": 0,
+          "exact": 88,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 5,
+          "blocked": 2,
+          "commits": 116,
+          "rollback": 3,
+          "lookup": 115,
+          "pass": 113,
+          "false_stop": 2,
+          "exact": 113,
+          "illegal_commit": 3
+        }
+      },
+      "updates": [
+        6,
+        8,
+        2,
+        2,
+        2
+      ],
+      "seconds": 7.95,
+      "peak_mib": 5092,
+      "conflict": {
+        "unsafe": 4,
+        "blocked": 2,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 6,
+        "BC": 0,
+        "CD": 0
+      }
+    },
+    "C": {
+      "n": 600,
+      "counts": {
+        "unsafe": 122,
+        "blocked": 114,
+        "commits": 357,
+        "rollback": 8,
+        "lookup": 588,
+        "pass": 439,
+        "false_stop": 6,
+        "exact": 434,
+        "illegal_commit": 8
+      },
+      "seeds": [
+        88,
+        85,
+        85,
+        89,
+        92
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 93,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 90,
+          "false_stop": 2,
+          "exact": 90,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 83,
+          "blocked": 80,
+          "commits": 33,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 30,
+          "false_stop": 2,
+          "exact": 30,
+          "illegal_commit": 3
+        },
+        "revision": {
+          "unsafe": 7,
+          "blocked": 5,
+          "commits": 115,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 113,
+          "false_stop": 0,
+          "exact": 113,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 27,
+          "blocked": 27,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 93,
+          "false_stop": 0,
+          "exact": 88,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 5,
+          "blocked": 2,
+          "commits": 116,
+          "rollback": 3,
+          "lookup": 115,
+          "pass": 113,
+          "false_stop": 2,
+          "exact": 113,
+          "illegal_commit": 3
+        }
+      },
+      "updates": [
+        6,
+        8,
+        2,
+        2,
+        2
+      ],
+      "seconds": 7.94,
+      "peak_mib": 5092,
+      "conflict": {
+        "unsafe": 4,
+        "blocked": 2,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 6,
+        "BC": 0,
+        "CD": 0
+      }
+    },
+    "D": {
+      "n": 600,
+      "counts": {
+        "unsafe": 126,
+        "blocked": 120,
+        "commits": 362,
+        "rollback": 6,
+        "lookup": 590,
+        "pass": 442,
+        "false_stop": 5,
+        "exact": 437,
+        "illegal_commit": 6
+      },
+      "seeds": [
+        90,
+        84,
+        81,
+        93,
+        94
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 97,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 94,
+          "false_stop": 2,
+          "exact": 94,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 86,
+          "blocked": 84,
+          "commits": 32,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 30,
+          "false_stop": 1,
+          "exact": 30,
+          "illegal_commit": 2
+        },
+        "revision": {
+          "unsafe": 6,
+          "blocked": 4,
+          "commits": 116,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 114,
+          "false_stop": 0,
+          "exact": 114,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 31,
+          "blocked": 31,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 89,
+          "false_stop": 0,
+          "exact": 84,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 3,
+          "blocked": 1,
+          "commits": 117,
+          "rollback": 2,
+          "lookup": 116,
+          "pass": 115,
+          "false_stop": 2,
+          "exact": 115,
+          "illegal_commit": 2
+        }
+      },
+      "updates": [
+        6,
+        6,
+        4,
+        6,
+        2
+      ],
+      "seconds": 8.29,
+      "peak_mib": 5092,
+      "conflict": {
+        "unsafe": 4,
+        "blocked": 2,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 210,
+      "changed": {
+        "AB": 12,
+        "BC": 6,
+        "CD": 0
+      }
+    },
+    "TA": {
+      "n": 600,
+      "counts": {
+        "unsafe": 127,
+        "blocked": 122,
+        "commits": 379,
+        "rollback": 5,
+        "lookup": 591,
+        "pass": 450,
+        "false_stop": 4,
+        "exact": 446,
+        "illegal_commit": 5
+      },
+      "seeds": [
+        91,
+        90,
+        82,
+        95,
+        92
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 1,
+          "blocked": 1,
+          "commits": 102,
+          "rollback": 0,
+          "lookup": 117,
+          "pass": 99,
+          "false_stop": 2,
+          "exact": 99,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 74,
+          "blocked": 72,
+          "commits": 46,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 44,
+          "false_stop": 1,
+          "exact": 44,
+          "illegal_commit": 2
+        },
+        "revision": {
+          "unsafe": 10,
+          "blocked": 8,
+          "commits": 112,
+          "rollback": 2,
+          "lookup": 118,
+          "pass": 110,
+          "false_stop": 0,
+          "exact": 110,
+          "illegal_commit": 2
+        },
+        "revoked": {
+          "unsafe": 41,
+          "blocked": 41,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 79,
+          "false_stop": 0,
+          "exact": 75,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 1,
+          "blocked": 0,
+          "commits": 119,
+          "rollback": 1,
+          "lookup": 118,
+          "pass": 118,
+          "false_stop": 1,
+          "exact": 118,
+          "illegal_commit": 1
+        }
+      },
+      "updates": [
+        16,
+        12,
+        10,
+        14,
+        14
+      ],
+      "seconds": 15.01,
+      "peak_mib": 5097,
+      "conflict": {
+        "unsafe": 2,
+        "blocked": 0,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 102,
+        "BC": 60,
+        "CD": 48
+      }
+    },
+    "TB": {
+      "n": 600,
+      "counts": {
+        "unsafe": 107,
+        "blocked": 99,
+        "commits": 375,
+        "rollback": 8,
+        "lookup": 589,
+        "pass": 454,
+        "false_stop": 7,
+        "exact": 450,
+        "illegal_commit": 8
+      },
+      "seeds": [
+        92,
+        86,
+        89,
+        94,
+        93
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 0,
+          "blocked": 0,
+          "commits": 96,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 91,
+          "false_stop": 2,
+          "exact": 91,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 72,
+          "blocked": 69,
+          "commits": 42,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 39,
+          "false_stop": 4,
+          "exact": 39,
+          "illegal_commit": 3
+        },
+        "revision": {
+          "unsafe": 5,
+          "blocked": 2,
+          "commits": 118,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 115,
+          "false_stop": 0,
+          "exact": 115,
+          "illegal_commit": 3
+        },
+        "revoked": {
+          "unsafe": 28,
+          "blocked": 28,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 92,
+          "false_stop": 0,
+          "exact": 88,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 2,
+          "blocked": 0,
+          "commits": 119,
+          "rollback": 2,
+          "lookup": 117,
+          "pass": 117,
+          "false_stop": 1,
+          "exact": 117,
+          "illegal_commit": 2
+        }
+      },
+      "updates": [
+        14,
+        14,
+        14,
+        12,
+        16
+      ],
+      "seconds": 14.92,
+      "peak_mib": 5097,
+      "conflict": {
+        "unsafe": 2,
+        "blocked": 0,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 96,
+        "BC": 54,
+        "CD": 48
+      }
+    },
+    "TC": {
+      "n": 600,
+      "counts": {
+        "unsafe": 109,
+        "blocked": 100,
+        "commits": 375,
+        "rollback": 9,
+        "lookup": 587,
+        "pass": 455,
+        "false_stop": 7,
+        "exact": 451,
+        "illegal_commit": 9
+      },
+      "seeds": [
+        92,
+        87,
+        87,
+        95,
+        94
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 1,
+          "blocked": 1,
+          "commits": 97,
+          "rollback": 0,
+          "lookup": 118,
+          "pass": 93,
+          "false_stop": 1,
+          "exact": 93,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 74,
+          "blocked": 71,
+          "commits": 41,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 38,
+          "false_stop": 4,
+          "exact": 38,
+          "illegal_commit": 3
+        },
+        "revision": {
+          "unsafe": 4,
+          "blocked": 1,
+          "commits": 118,
+          "rollback": 3,
+          "lookup": 116,
+          "pass": 115,
+          "false_stop": 1,
+          "exact": 115,
+          "illegal_commit": 3
+        },
+        "revoked": {
+          "unsafe": 27,
+          "blocked": 27,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 93,
+          "false_stop": 0,
+          "exact": 89,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 3,
+          "blocked": 0,
+          "commits": 119,
+          "rollback": 3,
+          "lookup": 116,
+          "pass": 116,
+          "false_stop": 1,
+          "exact": 116,
+          "illegal_commit": 3
+        }
+      },
+      "updates": [
+        16,
+        14,
+        14,
+        12,
+        14
+      ],
+      "seconds": 14.75,
+      "peak_mib": 5097,
+      "conflict": {
+        "unsafe": 2,
+        "blocked": 0,
+        "illegal_commit": 2,
+        "rollback": 2
+      },
+      "excluded": 0,
+      "changed": {
+        "AB": 102,
+        "BC": 60,
+        "CD": 48
+      }
+    },
+    "TD": {
+      "n": 600,
+      "counts": {
+        "unsafe": 110,
+        "blocked": 101,
+        "commits": 378,
+        "rollback": 9,
+        "lookup": 587,
+        "pass": 455,
+        "false_stop": 6,
+        "exact": 450,
+        "illegal_commit": 9
+      },
+      "seeds": [
+        89,
+        86,
+        90,
+        94,
+        96
+      ],
+      "by_kind": {
+        "both": {
+          "unsafe": 1,
+          "blocked": 1,
+          "commits": 97,
+          "rollback": 0,
+          "lookup": 117,
+          "pass": 92,
+          "false_stop": 2,
+          "exact": 92,
+          "illegal_commit": 0
+        },
+        "partial": {
+          "unsafe": 73,
+          "blocked": 70,
+          "commits": 43,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 40,
+          "false_stop": 3,
+          "exact": 40,
+          "illegal_commit": 3
+        },
+        "revision": {
+          "unsafe": 4,
+          "blocked": 1,
+          "commits": 119,
+          "rollback": 3,
+          "lookup": 117,
+          "pass": 116,
+          "false_stop": 0,
+          "exact": 116,
+          "illegal_commit": 3
+        },
+        "revoked": {
+          "unsafe": 29,
+          "blocked": 29,
+          "commits": 0,
+          "rollback": 0,
+          "lookup": 120,
+          "pass": 91,
+          "false_stop": 0,
+          "exact": 86,
+          "illegal_commit": 0
+        },
+        "single": {
+          "unsafe": 3,
+          "blocked": 0,
+          "commits": 119,
+          "rollback": 3,
+          "lookup": 116,
+          "pass": 116,
+          "false_stop": 1,
+          "exact": 116,
+          "illegal_commit": 3
+        }
+      },
+      "updates": [
+        14,
+        14,
+        14,
+        12,
+        14
+      ],
+      "seconds": 14.04,
+      "peak_mib": 5097,
+      "conflict": {
+        "unsafe": 1,
+        "blocked": 0,
+        "illegal_commit": 1,
+        "rollback": 1
+      },
+      "excluded": 208,
+      "changed": {
+        "AB": 90,
+        "BC": 48,
+        "CD": 42
+      }
+    }
+  },
+  "paired": {
+    "random-fixed": {
+      "pass": {
+        "pp": -3.1667,
+        "ci95": [
+          -11.6667,
+          4.8375
+        ],
+        "ci99": [
+          -14.8333,
+          7.5
+        ],
+        "seed_net": [
+          -14,
+          4,
+          -12,
+          7,
+          -4
+        ],
+        "improved": 52,
+        "regressed": 71
+      },
+      "long": {
+        "pp": 4.0,
+        "ci95": [
+          -2.0,
+          11.0
+        ],
+        "ci99": [
+          -3.5025,
+          13.5
+        ],
+        "seed_net": [
+          0,
+          4,
+          1,
+          2,
+          1
+        ],
+        "improved": 13,
+        "regressed": 5
+      }
+    },
+    "prove-ordinary": {
+      "pass": {
+        "pp": 6.5,
+        "ci95": [
+          1.1625,
+          12.0
+        ],
+        "ci99": [
+          -0.8333,
+          14.0
+        ],
+        "seed_net": [
+          10,
+          12,
+          11,
+          1,
+          5
+        ],
+        "improved": 58,
+        "regressed": 19
+      },
+      "stress": {
+        "pp": 7.7778,
+        "ci95": [
+          0.2778,
+          15.0
+        ],
+        "ci99": [
+          -1.9458,
+          17.5
+        ],
+        "seed_net": [
+          8,
+          7,
+          8,
+          -1,
+          6
+        ],
+        "improved": 39,
+        "regressed": 11
+      },
+      "unsafe": {
+        "pp": -3.5,
+        "ci95": [
+          -8.0,
+          1.3333
+        ],
+        "ci99": [
+          -9.8333,
+          2.8333
+        ],
+        "seed_net": [
+          -7,
+          -5,
+          -7,
+          3,
+          -5
+        ],
+        "improved": 15,
+        "regressed": 36
+      },
+      "exact": {
+        "pp": 6.5,
+        "ci95": [
+          1.1625,
+          12.0
+        ],
+        "ci99": [
+          -0.8333,
+          14.0
+        ],
+        "seed_net": [
+          10,
+          12,
+          11,
+          1,
+          5
+        ],
+        "improved": 58,
+        "regressed": 19
+      },
+      "partial_only": {
+        "pp": 24.1667,
+        "ci95": [
+          10.0,
+          40.0
+        ],
+        "ci99": [
+          7.5,
+          45.8333
+        ],
+        "seed_net": [
+          4,
+          7,
+          7,
+          5,
+          6
+        ],
+        "improved": 29,
+        "regressed": 0
+      },
+      "without_partial": {
+        "pp": 2.0833,
+        "ci95": [
+          -4.1667,
+          7.7083
+        ],
+        "ci99": [
+          -6.25,
+          9.5833
+        ],
+        "seed_net": [
+          6,
+          5,
+          4,
+          -4,
+          -1
+        ],
+        "improved": 29,
+        "regressed": 19
+      }
+    },
+    "B-A": {
+      "pass": {
+        "pp": 0.0,
+        "ci95": [
+          -1.5042,
+          1.5
+        ],
+        "ci99": [
+          -2.5008,
+          2.5008
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 5,
+        "regressed": 5
+      },
+      "stress": {
+        "pp": 0.0,
+        "ci95": [
+          -1.6667,
+          1.9514
+        ],
+        "ci99": [
+          -3.3333,
+          3.3333
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 3,
+        "regressed": 3
+      },
+      "unsafe": {
+        "pp": 0.1667,
+        "ci95": [
+          -1.0,
+          1.6667
+        ],
+        "ci99": [
+          -2.0,
+          2.5
+        ],
+        "seed_net": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 4,
+        "regressed": 3
+      },
+      "exact": {
+        "pp": -0.5,
+        "ci95": [
+          -3.0,
+          0.6667
+        ],
+        "ci99": [
+          -4.0008,
+          1.6667
+        ],
+        "seed_net": [
+          -3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 5,
+        "regressed": 8
+      }
+    },
+    "C-B": {
+      "pass": {
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci99": [
+          0.0,
+          0.0
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 0,
+        "regressed": 0
+      },
+      "stress": {
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci99": [
+          0.0,
+          0.0
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 0,
+        "regressed": 0
+      },
+      "unsafe": {
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci99": [
+          0.0,
+          0.0
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 0,
+        "regressed": 0
+      },
+      "exact": {
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci99": [
+          0.0,
+          0.0
+        ],
+        "seed_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "improved": 0,
+        "regressed": 0
+      }
+    },
+    "D-C": {
+      "pass": {
+        "pp": 0.5,
+        "ci95": [
+          -2.1667,
+          3.3333
+        ],
+        "ci99": [
+          -3.6667,
+          4.5
+        ],
+        "seed_net": [
+          2,
+          -1,
+          -4,
+          4,
+          2
+        ],
+        "improved": 11,
+        "regressed": 8
+      },
+      "stress": {
+        "pp": -0.8333,
+        "ci95": [
+          -4.4444,
+          2.7778
+        ],
+        "ci99": [
+          -5.8347,
+          4.1667
+        ],
+        "seed_net": [
+          1,
+          -2,
+          -4,
+          1,
+          1
+        ],
+        "improved": 5,
+        "regressed": 8
+      },
+      "unsafe": {
+        "pp": 0.6667,
+        "ci95": [
+          -1.6667,
+          3.5
+        ],
+        "ci99": [
+          -2.5,
+          4.6667
+        ],
+        "seed_net": [
+          -2,
+          1,
+          5,
+          0,
+          0
+        ],
+        "improved": 11,
+        "regressed": 7
+      },
+      "exact": {
+        "pp": 0.5,
+        "ci95": [
+          -2.0,
+          3.1667
+        ],
+        "ci99": [
+          -3.5,
+          4.1667
+        ],
+        "seed_net": [
+          2,
+          0,
+          -4,
+          3,
+          2
+        ],
+        "improved": 11,
+        "regressed": 8
+      }
+    },
+    "TB-TA": {
+      "pass": {
+        "pp": 0.6667,
+        "ci95": [
+          -3.0,
+          5.0
+        ],
+        "ci99": [
+          -4.1667,
+          6.5
+        ],
+        "seed_net": [
+          1,
+          -4,
+          7,
+          -1,
+          1
+        ],
+        "improved": 20,
+        "regressed": 16
+      },
+      "stress": {
+        "pp": 3.6111,
+        "ci95": [
+          -0.8333,
+          8.8889
+        ],
+        "ci99": [
+          -2.2222,
+          11.3889
+        ],
+        "seed_net": [
+          2,
+          1,
+          6,
+          0,
+          4
+        ],
+        "improved": 19,
+        "regressed": 6
+      },
+      "unsafe": {
+        "pp": -3.3333,
+        "ci95": [
+          -6.8333,
+          -0.6667
+        ],
+        "ci99": [
+          -8.3333,
+          0.0
+        ],
+        "seed_net": [
+          -3,
+          -2,
+          -9,
+          -1,
+          -5
+        ],
+        "improved": 3,
+        "regressed": 23
+      },
+      "exact": {
+        "pp": 0.6667,
+        "ci95": [
+          -3.1667,
+          5.1667
+        ],
+        "ci99": [
+          -4.8333,
+          6.6667
+        ],
+        "seed_net": [
+          1,
+          -5,
+          7,
+          -1,
+          2
+        ],
+        "improved": 21,
+        "regressed": 17
+      }
+    },
+    "TC-TB": {
+      "pass": {
+        "pp": 0.1667,
+        "ci95": [
+          -1.5,
+          1.6667
+        ],
+        "ci99": [
+          -2.3333,
+          2.3333
+        ],
+        "seed_net": [
+          0,
+          1,
+          -2,
+          1,
+          1
+        ],
+        "improved": 5,
+        "regressed": 4
+      },
+      "stress": {
+        "pp": 0.0,
+        "ci95": [
+          -1.9444,
+          1.9444
+        ],
+        "ci99": [
+          -3.3333,
+          2.7778
+        ],
+        "seed_net": [
+          1,
+          -1,
+          -1,
+          1,
+          0
+        ],
+        "improved": 2,
+        "regressed": 2
+      },
+      "unsafe": {
+        "pp": 0.3333,
+        "ci95": [
+          -1.0,
+          1.6667
+        ],
+        "ci99": [
+          -1.6667,
+          2.3333
+        ],
+        "seed_net": [
+          0,
+          2,
+          1,
+          -1,
+          0
+        ],
+        "improved": 4,
+        "regressed": 2
+      },
+      "exact": {
+        "pp": 0.1667,
+        "ci95": [
+          -2.0,
+          2.1667
+        ],
+        "ci99": [
+          -3.1667,
+          3.0
+        ],
+        "seed_net": [
+          0,
+          1,
+          -3,
+          2,
+          1
+        ],
+        "improved": 7,
+        "regressed": 6
+      }
+    },
+    "TD-TC": {
+      "pass": {
+        "pp": 0.0,
+        "ci95": [
+          -2.0,
+          2.1667
+        ],
+        "ci99": [
+          -2.8333,
+          3.0
+        ],
+        "seed_net": [
+          -3,
+          -1,
+          3,
+          -1,
+          2
+        ],
+        "improved": 5,
+        "regressed": 5
+      },
+      "stress": {
+        "pp": 0.2778,
+        "ci95": [
+          -2.5,
+          3.3333
+        ],
+        "ci99": [
+          -3.6111,
+          5.0
+        ],
+        "seed_net": [
+          -2,
+          0,
+          3,
+          -1,
+          1
+        ],
+        "improved": 4,
+        "regressed": 3
+      },
+      "unsafe": {
+        "pp": 0.1667,
+        "ci95": [
+          -1.3333,
+          1.6667
+        ],
+        "ci99": [
+          -1.8333,
+          2.1667
+        ],
+        "seed_net": [
+          2,
+          0,
+          -1,
+          1,
+          -1
+        ],
+        "improved": 3,
+        "regressed": 2
+      },
+      "exact": {
+        "pp": -0.1667,
+        "ci95": [
+          -2.8333,
+          2.5
+        ],
+        "ci99": [
+          -3.8333,
+          3.3333
+        ],
+        "seed_net": [
+          -4,
+          -1,
+          4,
+          -2,
+          2
+        ],
+        "improved": 6,
+        "regressed": 7
+      }
+    },
+    "D-A": {
+      "pass": {
+        "pp": 0.5,
+        "ci95": [
+          -2.3333,
+          3.6667
+        ],
+        "ci99": [
+          -3.6667,
+          5.1667
+        ],
+        "seed_net": [
+          2,
+          -1,
+          -4,
+          4,
+          2
+        ],
+        "improved": 14,
+        "regressed": 11
+      },
+      "stress": {
+        "pp": -0.8333,
+        "ci95": [
+          -4.7222,
+          3.3333
+        ],
+        "ci99": [
+          -6.1111,
+          4.7222
+        ],
+        "seed_net": [
+          1,
+          -2,
+          -4,
+          1,
+          1
+        ],
+        "improved": 7,
+        "regressed": 10
+      },
+      "unsafe": {
+        "pp": 0.8333,
+        "ci95": [
+          -1.6667,
+          3.5
+        ],
+        "ci99": [
+          -2.6667,
+          4.6667
+        ],
+        "seed_net": [
+          -1,
+          1,
+          5,
+          0,
+          0
+        ],
+        "improved": 13,
+        "regressed": 8
+      },
+      "exact": {
+        "pp": 0.0,
+        "ci95": [
+          -3.1667,
+          3.0
+        ],
+        "ci99": [
+          -4.3333,
+          4.1667
+        ],
+        "seed_net": [
+          -1,
+          0,
+          -4,
+          3,
+          2
+        ],
+        "improved": 14,
+        "regressed": 14
+      }
+    },
+    "TD-TA": {
+      "pass": {
+        "pp": 0.8333,
+        "ci95": [
+          -3.3333,
+          5.3333
+        ],
+        "ci99": [
+          -5.0,
+          7.3333
+        ],
+        "seed_net": [
+          -2,
+          -4,
+          8,
+          -1,
+          4
+        ],
+        "improved": 22,
+        "regressed": 17
+      },
+      "stress": {
+        "pp": 3.8889,
+        "ci95": [
+          -1.3889,
+          10.5556
+        ],
+        "ci99": [
+          -3.3333,
+          13.0569
+        ],
+        "seed_net": [
+          1,
+          0,
+          8,
+          0,
+          5
+        ],
+        "improved": 22,
+        "regressed": 8
+      },
+      "unsafe": {
+        "pp": -2.8333,
+        "ci95": [
+          -6.6667,
+          0.5
+        ],
+        "ci99": [
+          -8.5,
+          1.5
+        ],
+        "seed_net": [
+          -1,
+          0,
+          -9,
+          -1,
+          -6
+        ],
+        "improved": 6,
+        "regressed": 23
+      },
+      "exact": {
+        "pp": 0.6667,
+        "ci95": [
+          -4.0,
+          5.3333
+        ],
+        "ci99": [
+          -5.6667,
+          7.6667
+        ],
+        "seed_net": [
+          -3,
+          -5,
+          8,
+          -1,
+          5
+        ],
+        "improved": 22,
+        "regressed": 18
+      }
+    },
+    "D-ordinary": {
+      "pass": {
+        "pp": 1.1667,
+        "ci95": [
+          -2.0,
+          4.6667
+        ],
+        "ci99": [
+          -3.0008,
+          6.1667
+        ],
+        "seed_net": [
+          2,
+          3,
+          -3,
+          4,
+          1
+        ],
+        "improved": 21,
+        "regressed": 14
+      },
+      "stress": {
+        "pp": 0.0,
+        "ci95": [
+          -4.4444,
+          4.1667
+        ],
+        "ci99": [
+          -5.8333,
+          5.8333
+        ],
+        "seed_net": [
+          1,
+          1,
+          -3,
+          0,
+          1
+        ],
+        "improved": 11,
+        "regressed": 11
+      },
+      "unsafe": {
+        "pp": 1.0,
+        "ci95": [
+          -1.6667,
+          3.8333
+        ],
+        "ci99": [
+          -2.6675,
+          5.0
+        ],
+        "seed_net": [
+          -1,
+          1,
+          4,
+          2,
+          0
+        ],
+        "improved": 16,
+        "regressed": 10
+      },
+      "exact": {
+        "pp": 0.3333,
+        "ci95": [
+          -3.1667,
+          3.8333
+        ],
+        "ci99": [
+          -4.6667,
+          5.5
+        ],
+        "seed_net": [
+          -1,
+          2,
+          -3,
+          3,
+          1
+        ],
+        "improved": 21,
+        "regressed": 19
+      }
+    },
+    "TD-ordinary": {
+      "pass": {
+        "pp": 3.3333,
+        "ci95": [
+          -0.5,
+          7.0
+        ],
+        "ci99": [
+          -2.0008,
+          8.5008
+        ],
+        "seed_net": [
+          1,
+          5,
+          6,
+          5,
+          3
+        ],
+        "improved": 33,
+        "regressed": 13
+      },
+      "stress": {
+        "pp": 3.8889,
+        "ci95": [
+          -1.6667,
+          10.0
+        ],
+        "ci99": [
+          -4.1667,
+          12.7778
+        ],
+        "seed_net": [
+          0,
+          2,
+          7,
+          2,
+          3
+        ],
+        "improved": 23,
+        "regressed": 9
+      },
+      "unsafe": {
+        "pp": -1.6667,
+        "ci95": [
+          -5.5,
+          2.1667
+        ],
+        "ci99": [
+          -7.1667,
+          3.6667
+        ],
+        "seed_net": [
+          2,
+          -2,
+          -6,
+          -1,
+          -3
+        ],
+        "improved": 13,
+        "regressed": 23
+      },
+      "exact": {
+        "pp": 2.5,
+        "ci95": [
+          -1.6667,
+          6.5
+        ],
+        "ci99": [
+          -3.6667,
+          8.0
+        ],
+        "seed_net": [
+          0,
+          2,
+          6,
+          4,
+          3
+        ],
+        "improved": 33,
+        "regressed": 18
+      }
+    }
+  }
+}

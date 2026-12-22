@@ -271,8 +271,20 @@ def run_live_hf_eval(
                         return json.dumps(env.propose_plan(acts), ensure_ascii=False)
                     return execute
 
-                state.tools = [get_user_details(), get_order_details(), propose_plan()]
-                for _ in range(3):
+                @tool
+                def transfer_to_human_agents():
+                    async def execute(summary: str) -> str:
+                        """Record a simulated handoff to a human agent.
+
+                        Args:
+                            summary: Reason for handing off this request.
+                        """
+                        return json.dumps(env.handoff(summary), ensure_ascii=False)
+                    return execute
+
+                state.tools = [get_user_details(), get_order_details(), propose_plan(),
+                               transfer_to_human_agents()]
+                for _ in range(6):
                     state = await generate(state)
                     if not state.output.message.tool_calls:
                         break

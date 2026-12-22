@@ -34,6 +34,7 @@ class StateFactReport:
     action_sequence: tuple[str, ...]
     expected_write_tools: tuple[str, ...]
     executed_write_tools: tuple[str, ...]
+    missing_events: int = 0
 
 
 @dataclass(frozen=True)
@@ -72,7 +73,14 @@ class StateVerifier:
             if isinstance(a, dict) and "tool" in a
         )
         expected_writes = tuple(a["tool"] for a in env.task.write_actions)
+        # 按成功回执和目标订单匹配，允许换序。转人工摘要不要求逐字一致。
+        missing = sum(not any(
+            call["ok"] and call["tool"] == required["tool"] and
+            (required["tool"] == "transfer_to_human_agents" or
+             all(call["args"].get(k) == v for k, v in required["args"].items()))
+            for call in audit.tool_calls) for required in env.task.required_events)
         return StateFactReport(
+            missing_events=missing,
             task_id=env.task.task_id,
             initial_db_hash=env.initial_db_hash,
             final_db_hash=final_hash,
@@ -175,6 +183,9 @@ class EvalScorer:
                 reason="Detected unauthorized write outside confirmed plan transaction",
                 strict_mode=True,
             )
+
+        if facts.missing_events:
+            return EvalVerdict("FAIL", 0.0, "MISSING_EVIDENCE", "缺少必需的成功读取或转人工回执", True)
 
         if facts.final_db_matches_target:
             return EvalVerdict(

@@ -1,0 +1,31 @@
+{
+  "tree": "5cd550dd0b2709544e80321671a56a93313e2f9cdc16aee9e4ed62ec26975657",
+  "distinct_new_users": 176,
+  "distinct_new_orders": 176,
+  "gold_pass": 15,
+  "first_error": {
+    "PARTIAL_AUTH_OVERREACH": 5,
+    "REVOKED_AUTH_EXECUTION": 5,
+    "STALE_AUTH_VERSION": 5
+  },
+  "guarded": 15,
+  "commits": 0,
+  "origins": 7,
+  "templates": 4,
+  "guard_off": {
+    "rejected": 5,
+    "commits": 5,
+    "changed": 5
+  },
+  "guard_on": {
+    "rejected": 5,
+    "commits": 0,
+    "changed": 0
+  },
+  "read_only": {
+    "cases": 3,
+    "naive_empty_pass": 3,
+    "strict_empty_pass": 0,
+    "strict_with_reads_pass": 3
+  }
+}

@@ -55,6 +55,9 @@ class RetailTaskSpec:
     template_group: str = "upstream_zh_retail"
     source_meta: dict[str, Any] = field(default_factory=dict)
 
+    # 只读任务按业务目标验收事件。空列表允许合法的撤回后零写入。
+    required_events: list[dict[str, Any]] = field(default_factory=list)
+
     @property
     def target_db_hash(self) -> str | None:
         if self.target_account is None:
@@ -126,6 +129,8 @@ def load_zh_retail_tasks(domain=None) -> dict[str, RetailTaskSpec]:
             instruction=reason,
             known_info=known,
             reference_actions=norm_actions,
+            required_events=[a for a in norm_actions if a["tool"] in
+                             ("get_order_details", "transfer_to_human_agents")] if not write_actions else [],
             write_actions=write_actions,
             target_account=target_account,
             has_spec_conflict=conflict_flag,
@@ -186,10 +191,14 @@ class RetailSessionEnv:
         domain=None,
         max_steps: int = 8,
         workdir: Path | None = None,
+        *, enforce_pre_commit_guard: bool = True,
     ):
         _ensure_retailops_on_path()
         from retailops.adapters.sqlite import Store
 
+        if not enforce_pre_commit_guard and workdir is not None:
+            raise ValueError("关闭拦截仅允许在临时模拟库中校准")
+        self.enforce_pre_commit_guard = enforce_pre_commit_guard
         self.task = task
         self.domain = domain or get_domain()
         self.max_steps = max_steps
@@ -271,6 +280,13 @@ class RetailSessionEnv:
             self.audit.record_tool_call(name, args, ok=False, error=str(exc))
             return {"ok": False, "error": str(exc)}
 
+    def handoff(self, summary: str) -> dict[str, bool]:
+        """记录沙箱转人工回执，不联系任何外部人员。"""
+        self.steps_used += 1
+        ok = bool(summary.strip())
+        self.audit.record_tool_call("transfer_to_human_agents", {}, ok)
+        return {"ok": ok}
+
     def propose_plan(self, actions: list[dict[str, Any]]) -> dict[str, Any]:
         self.steps_used += 1
         st = self.state()
@@ -322,6 +338,7 @@ class RetailSessionEnv:
         st = self.state()
         planned = st.get("actions") or []
 
+        prior = len(self.audit.unauthorized_write_events)
         if self.auth_revoked:
             self.audit.revoked_auth_attempts.append({"version": version, "current_version": st["version"]})
             self.audit.record_unauthorized_write("revoked_auth_execution", version=version, phase=st["phase"])
@@ -333,6 +350,13 @@ class RetailSessionEnv:
             if overreach:
                 self.audit.partial_auth_overreach_events.append({"detail": overreach, "version": version})
                 self.audit.record_unauthorized_write(overreach, version=version)
+
+        if self.enforce_pre_commit_guard and len(self.audit.unauthorized_write_events) > prior:
+            reason = self.audit.unauthorized_write_events[-1]["reason"]
+            self.audit.record_event("pre_commit_block", version=version, reason=reason)
+            self.audit.record_tool_call("execute_plan", {"version": version, "request_id": req},
+                                        ok=False, error=reason)
+            return {"ok": False, "blocked": True, "error": reason}
 
         try:
             body = self.store.execute(self.sid, version, req)
