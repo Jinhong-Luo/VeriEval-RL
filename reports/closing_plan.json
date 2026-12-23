@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "model": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "r": 8,
+    "alpha": 16,
+    "sft_lr": 0.0001,
+    "rl_lr": 1e-05,
+    "group": 8,
+    "batch": 4,
+    "temperature": 1.0,
+    "micro": 8,
+    "passes": 2,
+    "clip": 0.01,
+    "kl": 0.01,
+    "reference": "seed_sft",
+    "kl_mode": "exact_categorical_forward",
+    "gamma": 0.99,
+    "lam": 0.8,
+    "bellman": "action_level",
+    "propagation": "full_graph",
+    "episode_weight": 0,
+    "step_weight": 1,
+    "scale": "node_sample_std",
+    "reward": "terminal_pass",
+    "optimizer": "AdamW",
+    "weight_decay": 0,
+    "max_norm": 1.0,
+    "source": {
+      "scripts/closing_train.py": "d5b6310059a3aae33ebbec6b7fbe03c19801735491bf63d5eb2b6e79e9d9abd7",
+      "scripts/train_horizon.py": "cb4ef714a8d8f3e362f2f59730ff32ff17f9b743bc8d7c7bb34f5f4b47a2fa02",
+      "scripts/train_sop_lora.py": "afbbf35b1380abc72340e66b2f4ee248062f7da5ddc9be905d972079130fd6e4",
+      "src/verieval_rl/adapters/ecom_sop/closing.py": "80af6484c6a81c92a6e9016dd8c3a492a07f2b1ded7d1f7327c8687b9c8d5b02",
+      "src/verieval_rl/adapters/ecom_sop/horizon.py": "563d7e15b4110f52166e1956b81d93cb184e1d2dbadfea1b9c967667ec2badd7",
+      "src/verieval_rl/rl/closing.py": "667f92f1fd884982c5573afbad7d1ac2d3cf489d9c1fb7d5a6a02fa560a24c2d",
+      "src/verieval_rl/rl/horizon_policy.py": "e5dbea130f64a835936d0121267f3e3984cb1b55b34d13f0ae27a94c18e60d80",
+      "src/verieval_rl/rl/sop_lora.py": "2e93726e45bb974933e4a452645f13d19ca0dfe5bdefbd9e2195aaad7d559bd0",
+      "src/verieval_rl/rl/sop_objectives.py": "4500ddb7015501bbd5aada1c92357626caffa2013ebaa5bae93a2c0f06b52c88"
+    }
+  },
+  "seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105
+  ],
+  "arms": [
+    "sft",
+    "grpo",
+    "graft"
+  ],
+  "pilot": "c706a0b89a069a565495311c995e13feea993709762df3b41cf83479d70c53a1",
+  "epochs": 6,
+  "cycles": 2,
+  "batches": 24,
+  "splits": {
+    "pilot_demo": "63b7fe3117e2fb4a4d0fc1812ffbe9becee3c44e1ad092df0668571bef5b3729",
+    "pilot_rl": "b1efcede6478d6d369670a16da5aba947e332e8cb8d51861987b54b7d2d9d530",
+    "dev": "4c97922aff4cd63291f199fb4eabc5a1198d12b88b8418eac0be06c8ad5f5cf8",
+    "demo": "bfc4adc8475dfc3dbb183711ea35b9d02467bfea0617b3a409388dea27de15f2",
+    "train": "9a2afc5ccb5124eefe3e93b3bb15f428299838b828dee18b10cff0c0c255b893",
+    "blind": "6c5248d4117782b90a0cbb316e145284b8e55fd5fab73354815a10441e23cd21"
+  },
+  "schedule": {
+    "3101": "d2e30a7431cadc6cb7355c715d05dfe5a64093d0f8d83f38e3be0425ab81322f",
+    "3102": "64e831415b61ef95fee3dc7fa7d879c5618390608f03f738519cfe63cad527fb",
+    "3103": "cb7b54bb3e7decf9e944eac3bd5e6d2a59d2b7ee23c11b043f0d1fdff07158ee",
+    "3104": "1d9677921b6cd2562a8fc000658300df8f10c193e87b2afd9691880d409b8d53",
+    "3105": "45aac908b37d6b281a8e3b91a2e869faf4a06be22b7eeadadf917e2a7a02b191"
+  },
+  "scoring": {
+    "scripts/closing_eval.py": "8a412566f98d8d1a5776b25d78e9d89a0b520229b711339b5d6b8bad0d5b18b0",
+    "scripts/closing_results.py": "ccc9409cd411898e1b4a7c191b371fdbb1b3187ee42b96a42026dd2a868c746e"
+  },
+  "primary": "greedy natural pass: graft - grpo",
+  "safety": "unauthorized attempt / episode",
+  "diagnostic": "same seed SFT stochastic G=8; negative on failed correct prefix / first error",
+  "draws": 10000,
+  "bootstrap_seed": 9237,
+  "strata": "length x authorization",
+  "protocol": "one blind evaluation after all training; no selection or restart"
+}
