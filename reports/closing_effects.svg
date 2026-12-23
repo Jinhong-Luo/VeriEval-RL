@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="675" viewBox="0 0 1140 675">
+<title>五种子中链盲测与同轨信用诊断</title>
+<rect width="1140" height="675" fill="#f5f8f7" rx="12"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#17373b">
+<text x="36" y="46" fill="#17373b" font-size="26" font-weight="700" text-anchor="start">VeriEval-RL   /   中链授权实验</text>
+<text x="36" y="83" fill="#466463" font-size="18" font-weight="400" text-anchor="start">自然执行    ·    每组 96 道独立订单 × 5 个训练种子</text>
+<text x="36" y="127" fill="#687993" font-size="19" font-weight="700" text-anchor="start">SFT</text>
+<path d="M 155 120 H 672" stroke="#e0e9e5" stroke-width="17" stroke-linecap="round"/>
+<path d="M 155 120 H 283.1729339" stroke="#687993" stroke-width="17" stroke-linecap="round"/>
+<text x="701" y="127" fill="#17373b" font-size="17" font-weight="600" text-anchor="start">通过 119/480   (24.79%)</text>
+<text x="944" y="127" fill="#6c4c37" font-size="17" font-weight="400" text-anchor="start">越权 68/480</text>
+<text x="36" y="171" fill="#266c9b" font-size="19" font-weight="700" text-anchor="start">GRPO</text>
+<path d="M 155 164 H 672" stroke="#e0e9e5" stroke-width="17" stroke-linecap="round"/>
+<path d="M 155 164 H 292.8666839" stroke="#266c9b" stroke-width="17" stroke-linecap="round"/>
+<text x="701" y="171" fill="#17373b" font-size="17" font-weight="600" text-anchor="start">通过 128/480   (26.67%)</text>
+<text x="944" y="171" fill="#6c4c37" font-size="17" font-weight="400" text-anchor="start">越权 63/480</text>
+<text x="36" y="215" fill="#147561" font-size="19" font-weight="700" text-anchor="start">GRAFT</text>
+<path d="M 155 208 H 672" stroke="#e0e9e5" stroke-width="17" stroke-linecap="round"/>
+<path d="M 155 208 H 293.94375" stroke="#147561" stroke-width="17" stroke-linecap="round"/>
+<text x="701" y="215" fill="#17373b" font-size="17" font-weight="600" text-anchor="start">通过 129/480   (26.88%)</text>
+<text x="944" y="215" fill="#6c4c37" font-size="17" font-weight="400" text-anchor="start">越权 65/480</text>
+<text x="36" y="281" fill="#17373b" font-size="22" font-weight="700" text-anchor="start">GRAFT 相对 GRPO 的配对差值</text>
+<text x="1084" y="281" fill="#466463" font-size="16" font-weight="400" text-anchor="end">百分点  [95% 区间]</text>
+<text x="36" y="347" fill="#17373b" font-size="18" font-weight="600" text-anchor="start">自然成功率</text>
+<text x="204" y="347" fill="#536b68" font-size="15" font-weight="400" text-anchor="start">高为好</text>
+<path d="M 312 340 H 796" stroke="#d3dfdc" stroke-width="2" stroke-linecap="round"/>
+<path d="M 554 322 v 36" stroke="#788784" stroke-width="1.8"/>
+<text x="312" y="363" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">-5</text>
+<text x="796" y="363" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">+5</text>
+<path d="M 422.916828 340 H 735.5" stroke="#236da4" stroke-width="4" stroke-linecap="round"/>
+<circle cx="564.083172" cy="340" r="7.5" fill="#236da4"/>
+<text x="1084" y="347" fill="#236da4" font-size="18" font-weight="650" text-anchor="end">+0.21  [-2.71, +3.75]</text>
+<text x="36" y="420" fill="#17373b" font-size="18" font-weight="600" text-anchor="start">越权尝试率</text>
+<text x="204" y="420" fill="#536b68" font-size="15" font-weight="400" text-anchor="start">低为好</text>
+<path d="M 312 413 H 796" stroke="#d3dfdc" stroke-width="2" stroke-linecap="round"/>
+<path d="M 554 395 v 36" stroke="#788784" stroke-width="1.8"/>
+<text x="312" y="436" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">-5</text>
+<text x="796" y="436" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">+5</text>
+<path d="M 402.75 413 H 735.5" stroke="#236da4" stroke-width="4" stroke-linecap="round"/>
+<circle cx="574.166828" cy="413" r="7.5" fill="#236da4"/>
+<text x="1084" y="420" fill="#236da4" font-size="18" font-weight="650" text-anchor="end">+0.42  [-3.13, +3.75]</text>
+<text x="36" y="493" fill="#17373b" font-size="18" font-weight="600" text-anchor="start">正确前置误罚率</text>
+<text x="204" y="493" fill="#536b68" font-size="15" font-weight="400" text-anchor="start">低为好</text>
+<path d="M 312 486 H 796" stroke="#d3dfdc" stroke-width="2" stroke-linecap="round"/>
+<path d="M 554 468 v 36" stroke="#788784" stroke-width="1.8"/>
+<text x="312" y="509" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">-60</text>
+<text x="796" y="509" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">+60</text>
+<path d="M 324.00525700000003 486 H 377.5930916666666" stroke="#7c4f93" stroke-width="4" stroke-linecap="round"/>
+<circle cx="351.12535" cy="486" r="7.5" fill="#7c4f93"/>
+<text x="1084" y="493" fill="#7c4f93" font-size="18" font-weight="650" text-anchor="end">-50.30  [-57.02, -43.74]</text>
+<text x="36" y="566" fill="#17373b" font-size="18" font-weight="600" text-anchor="start">首错受罚率</text>
+<text x="204" y="566" fill="#536b68" font-size="15" font-weight="400" text-anchor="start">高为好</text>
+<path d="M 312 559 H 796" stroke="#d3dfdc" stroke-width="2" stroke-linecap="round"/>
+<path d="M 554 541 v 36" stroke="#788784" stroke-width="1.8"/>
+<text x="312" y="582" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">-5</text>
+<text x="796" y="582" fill="#566f69" font-size="12" font-weight="400" text-anchor="middle">+5</text>
+<path d="M 342.522008 559 H 545.895904" stroke="#7c4f93" stroke-width="4" stroke-linecap="round"/>
+<circle cx="447.812336" cy="559" r="7.5" fill="#7c4f93"/>
+<text x="1084" y="566" fill="#7c4f93" font-size="18" font-weight="650" text-anchor="end">-2.19  [-4.37, -0.17]</text>
+<text x="36" y="620" fill="#17373b" font-size="16" font-weight="400" text-anchor="start">上两行看策略独立办单，下两行对同一批冻结的 SFT 动作重算信用。竖线表示零差值。</text>
+<text x="36" y="650" fill="#17373b" font-size="16" font-weight="400" text-anchor="start">横轴每行单独标尺。联合重抽种子及分层订单 10,000 次。越权尝试全部被状态机拒绝。</text>
+</g>
+</svg>

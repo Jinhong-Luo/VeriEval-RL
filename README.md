@@ -1,5 +1,7 @@
 # VeriEval-RL
 
+[Final evaluation and project conclusions (中文封版报告)](docs/GRAFT_FINAL.md) · [Frozen protocol](reports/closing_plan.json) · [Paired results](reports/closing_effects.svg). On 96 new synthetic orders across five seeds, GRAFT reduced negative credit on correct prefixes but also penalized fewer first errors. Natural completion was 129/480 versus 128/480 for GRPO, with a paired 95% interval spanning zero. This concludes the planned experiments.
+
 [Long-horizon error recovery (中文实验报告)](docs/LONG_RECOVERY.md) compares standard and correction demonstrations with the same supervised actions across five seeds. The [frozen-policy diagnosis](docs/RECOVERY_DIAGNOSIS.md) examines repeated checks, duplicate proposals and requests for authorization before a proposal exists. The [paired results](reports/recovery.svg) distinguish immediate recovery after a forced error from completion of the entire order.
 
 [Agentic RL experiments (中文实验报告)](docs/AGENTIC_RL.md) compare Qwen2.5-1.5B LoRA policies on synthetic retail workflows. The [three-turn replay](docs/SOP_CREDIT.md) and [paired decision probes](docs/SOP_BEHAVIOR.md) examine why fewer penalties on correct steps can coexist with lower task success. The [five-seed comparison](reports/sop_warm.md) covers 3–10 required actions, reversible mistakes and changes in authorization. These experiments use a constrained four-option policy.
