@@ -1,5 +1,8 @@
 # VeriEval-RL
 
+**[从会话中途恢复工具环境](docs/TRAJECTORY_REPLAY.md)** · 本分支新增 τ-Bench 轨迹切分、快照恢复和独立复算。114 条模拟会话的 985 个切点中，直接重置数据库匹配 866 个，恢复增量快照匹配 985 个。报告附 7 类注错、断点恢复测试和不依赖私有会话的[公开参考动作验证](scripts/check_public_replay.py)。
+
+
 Verifiable evaluation, leakage-free environment data synthesis, and step-level credit assignment for **multi-turn retail tool-calling agents**, built directly over **Inspect AI**, **verl**, and a strictly read-only adapter to **RetailOps-Agent**.
 
 ## Architecture

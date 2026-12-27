@@ -1,0 +1,180 @@
+{
+  "batch": "VE-SHLAB",
+  "calibration": {
+    "bound_miss": 0,
+    "bound_reject": 0,
+    "negative": 6673,
+    "pairs_miss": 4703,
+    "pairs_reject": 0,
+    "positive": 1970,
+    "time_miss": 2733,
+    "time_reject": 0
+  },
+  "checksums": {
+    "FROZEN.sha256": "33f53947d6d4c01946f329a632fd8849d1b6c693d18ad3ac541faaf1d9a53d54",
+    "formal/audit.json": "3daccc182237b16019103fa31d253ccf1cd8b6d5ca8c3ea6e351fbc2dfd10d4e",
+    "formal/plan.json": "cbcabf346a3af55ebc6eaf5e683065cd35016bd6494710d240b0db51487cd10e",
+    "formal/summary.json": "20ca463eb27ff8834c13fdb9449147ddbc04d41e9bc8fc279d0bc32eab4c3923"
+  },
+  "intersection": {
+    "both": 108,
+    "final_only": 21,
+    "initial_only": 758,
+    "neither": 98
+  },
+  "mismatch": {
+    "db": 0,
+    "next": 0,
+    "responses": 0
+  },
+  "revision": "e341c75fe03df782e323a94bb6cde8a657f4baae",
+  "runtime": {
+    "api_calls": 0,
+    "audit_s": 124.891,
+    "deps": {
+      "loguru": "0.7.3",
+      "pydantic": "2.14.2"
+    },
+    "device": "CPU",
+    "python": "3.12.3",
+    "replay_s": 171.04,
+    "wall_s": 295.94,
+    "workers": 2
+  },
+  "sessions_with_mismatch": {
+    "final": 96,
+    "initial": 50
+  },
+  "source": "55e2d2e1cd011457167fdd79d45e43c662950ab07a44db6d97f6a6e078f6bae0",
+  "summary": {
+    "all": {
+      "calls": 994,
+      "cuts": 985,
+      "errors": 21,
+      "final": 129,
+      "initial": 866,
+      "matched": 994,
+      "multi": 5,
+      "next": 985,
+      "restored": 985,
+      "writes": 162
+    },
+    "checks": {
+      "bad_reply": {
+        "bound": 0,
+        "n": 871,
+        "pairs": 871,
+        "time": 871
+      },
+      "clean": {
+        "bound": 985,
+        "n": 985,
+        "pairs": 985,
+        "time": 985
+      },
+      "empty": {
+        "bound": 0,
+        "n": 985,
+        "pairs": 0,
+        "time": 0
+      },
+      "equivalent": {
+        "bound": 985,
+        "n": 985,
+        "pairs": 985,
+        "time": 985
+      },
+      "future_group": {
+        "bound": 0,
+        "n": 985,
+        "pairs": 985,
+        "time": 0
+      },
+      "label_in_input": {
+        "bound": 0,
+        "n": 985,
+        "pairs": 985,
+        "time": 985
+      },
+      "late_event": {
+        "bound": 0,
+        "n": 985,
+        "pairs": 985,
+        "time": 0
+      },
+      "unanswered": {
+        "bound": 0,
+        "n": 985,
+        "pairs": 0,
+        "time": 0
+      },
+      "wrong_db": {
+        "bound": 0,
+        "n": 877,
+        "pairs": 877,
+        "time": 877
+      }
+    },
+    "plan": "116e318e7a2391fa68a15cf868a3b095abdfd0280dc7c09d7076df8a0ff33bba",
+    "prior_write": {
+      "calls": 119,
+      "cuts": 119,
+      "errors": 0,
+      "final": 21,
+      "initial": 0,
+      "matched": 119,
+      "multi": 0,
+      "next": 119,
+      "restored": 119,
+      "writes": 66
+    },
+    "sessions": 114,
+    "test": {
+      "calls": 331,
+      "cuts": 327,
+      "errors": 5,
+      "final": 40,
+      "initial": 292,
+      "matched": 331,
+      "multi": 2,
+      "next": 327,
+      "restored": 327,
+      "writes": 52
+    },
+    "timing": {
+      "advance": {
+        "median_us": 430.508,
+        "p95_us": 25009.418
+      },
+      "build": {
+        "median_us": 140.177,
+        "p95_us": 406.158
+      },
+      "probes": {
+        "median_us": 1057.987,
+        "p95_us": 2646.27
+      },
+      "restore": {
+        "median_us": 50672.371,
+        "p95_us": 82736.699
+      },
+      "strict": {
+        "median_us": 51216.649,
+        "p95_us": 84378.291
+      }
+    },
+    "train": {
+      "calls": 663,
+      "cuts": 658,
+      "errors": 16,
+      "final": 89,
+      "initial": 574,
+      "matched": 663,
+      "multi": 3,
+      "next": 658,
+      "restored": 658,
+      "writes": 110
+    }
+  },
+  "tau_revision": "989d3285ae669e49503324bdb9981bf14fccedeb"
+}
