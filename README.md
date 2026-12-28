@@ -1,3 +1,8 @@
+> **Branch `feat/spreadsheet-evaluation` — Office Agent Spreadsheet Preservation & Formula Differential Evaluation**
+> - Core implementation: `src/verieval_rl/office/` (`dataset.py`, `fixtures.py`, `judge.py`, `recalc.py`)
+> - Experiment & calibration report: [docs/OFFICE_EVALUATION.md](docs/OFFICE_EVALUATION.md)
+> - Quick check: `PYTHONPATH=src pytest -q tests/test_office.py`
+
 # VeriEval-RL
 
 Verifiable evaluation, leakage-free environment data synthesis, and step-level credit assignment for **multi-turn retail tool-calling agents**, built directly over **Inspect AI**, **verl**, and a strictly read-only adapter to **RetailOps-Agent**.
